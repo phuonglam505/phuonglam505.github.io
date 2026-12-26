@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VN File Renamer (v1.0.0) — Tính năng đầy đủ, Mô phỏng &amp; Tải về · phuonglam.io.vn</title>
-  <meta name="description" content="Khám phá đầy đủ tính năng và trải nghiệm mô phỏng đổi tên tệp &amp; thư mục hàng loạt chuẩn tiếng Việt (NFC/NFD, chống trùng tên, Hoàn tác Undo) của VN File Renamer v1.0.0 (~420 KB)." />
+  <title>VN File Renamer (v1.0.0) — Chi tiết tính năng, Hình ảnh &amp; Tải về · phuonglam.io.vn</title>
+  <meta name="description" content="Giới thiệu đầy đủ tính năng và bộ hình ảnh thực tế của VN File Renamer v1.0.0 (~420 KB, C++ Win32 thuần): bỏ dấu tiếng Việt NFC/NFD, xóa kí tự đặc biệt, 5 chế độ hoa/thường, rút gọn tên, chống trùng &amp; Hoàn tác Undo." />
   <link rel="icon" type="image/png" href="assets/logo-renamer.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261226-7" />
+  <link rel="stylesheet" href="style.css?v=20261226-8" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -68,140 +68,111 @@
           </div>
 
           <div class="sc-actions">
-            <a href="#mo-phong" class="btn btn-glass">Mô phỏng đổi tên ↓</a>
             <a href="#tai-ve" class="btn btn-blue">Tải file chạy ngay ↓</a>
-            <a href="https://github.com/phuonglam505/vn-file-renamer" target="_blank" rel="noopener" class="btn btn-glass">Trang dự án ↗</a>
+            <a href="https://github.com/phuonglam505/vn-file-renamer" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
           </div>
         </div>
 
         <p class="sc-lead">
-          Phần mềm đổi tên tệp và thư mục hàng loạt dành cho người Việt, biên dịch bằng <strong>C++ Win32 API thuần</strong> kèm thư viện tĩnh (<code>/MT</code>) — chỉ nặng ~420 KB, chạy ngay trên cả Windows Server 2008 và Windows 7 sạch mà không cần cài <code>.NET Framework</code> hay Visual C++ Runtime.
+          Phần mềm đổi tên tệp và thư mục hàng loạt dành cho người Việt, biên dịch bằng <strong>C++ Win32 API thuần</strong> kèm thư viện tĩnh (<code>/MT</code>) — chỉ nặng ~420 KB, chạy ngay trên cả Windows Server 2008 và Windows 7 sạch mà không cần cài đặt <code>.NET Framework</code> hay Visual C++ Runtime.
         </p>
 
-        <div class="media-bar">
-          <span class="media-note">Giao diện Win32 DPI-aware · Xem trước trực tiếp, kéo thả &amp; Hoàn tác 1 chạm</span>
-          <button type="button" class="zoom-btn" id="studioZoom">⤢ Phóng to</button>
-        </div>
-
-        <div class="studio-frame">
-          <img id="studioImg" src="assets/thumb-renamer.png" alt="Giao diện phần mềm VN File Renamer v1.0.0" />
-        </div>
-
-        <!-- ============================================================== -->
-        <!-- INTERACTIVE FULL BATCH RENAMER SIMULATOR (+ EXECUTE + UNDO!)   -->
-        <!-- ============================================================== -->
-        <section class="sim-panel" id="mo-phong">
-          <div class="sim-header">
-            <div>
-              <h2>Mô phỏng đầy đủ phần mềm VN File Renamer</h2>
-              <p>Tùy chỉnh quy tắc, thêm tên tệp/thư mục của riêng bạn, bỏ tick từng dòng, bấm <strong>Thực hiện đổi tên</strong> và thử ngay nút <strong>Hoàn tác (Undo)</strong>.</p>
+        <!-- Visual Feature-by-Feature Showcase (All Real Visuals & Crisp UI Closeups) -->
+        <div class="story-list">
+          <!-- Visual 1: Full Product Banner -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">01 · Giao diện tổng quan Win32 Portable</span>
+                <h2>Đổi tên hàng nghìn tệp &amp; thư mục nhanh, nhẹ, không cần cài đặt</h2>
+                <p>Giao diện Win32 thuần sắc nét (DPI-aware), hỗ trợ kéo thả trực tiếp thư mục hoặc nhiều tệp từ File Explorer vào cửa sổ để xem trước và đổi tên ngay lập tức.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/thumb-renamer.png" data-zoom-cap="Giao diện tổng quan VN File Renamer v1.0.0 trên Windows">⤢ Phóng to</button>
             </div>
-            <span class="sim-badge">Interactive Batch Demo</span>
-          </div>
-
-          <div class="rn-toolbar">
-            <label class="chk"><input type="checkbox" id="rnStripVn" checked /> Bỏ dấu tiếng Việt (gồm đ/Đ)</label>
-            <label class="chk"><input type="checkbox" id="rnStripSpec" checked /> Xóa kí tự đặc biệt</label>
-            <label class="chk"><input type="checkbox" id="rnLowerExt" checked /> Đuôi file chữ thường</label>
-
-            <div class="rn-field">
-              <label for="rnSep">Thay bằng:</label>
-              <select id="rnSep">
-                <option value="_" selected>Gạch dưới (_)</option>
-                <option value="-">Gạch ngang (-)</option>
-                <option value=" ">Khoảng trắng ( )</option>
-                <option value="">Nối liền</option>
-              </select>
+            <div class="story-frame">
+              <img src="assets/thumb-renamer.png" alt="Giao diện tổng quan VN File Renamer v1.0.0" data-zoom-src="assets/thumb-renamer.png" data-zoom-cap="Giao diện tổng quan VN File Renamer v1.0.0 trên Windows" />
             </div>
+          </section>
 
-            <div class="rn-field">
-              <label for="rnCase">Hoa/thường:</label>
-              <select id="rnCase">
-                <option value="keep" selected>Giữ nguyên</option>
-                <option value="lower">chữ thường</option>
-                <option value="upper">CHỮ IN HOA</option>
-                <option value="title">Viết Hoa Từng Từ</option>
-                <option value="sentence">Viết hoa đầu câu</option>
-              </select>
+          <!-- Visual 2: Options & Rules Panel Closeup -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">02 · Bộ quy tắc chuẩn hóa tiếng Việt toàn diện</span>
+                <h2>Bỏ dấu NFC/NFD, xóa kí tự lạ, 5 kiểu hoa/thường &amp; rút gọn giữ đuôi file</h2>
+                <p>Cận cảnh thanh tùy chọn trực quan của phần mềm — chỉ cần tích chọn các quy tắc cần dùng, mọi thay đổi được cập nhật ngay trên bảng xem trước bên dưới.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/renamer-options.png" data-zoom-cap="Cận cảnh thanh Tùy chọn đổi tên trên VN File Renamer">⤢ Phóng to</button>
             </div>
-
-            <div class="rn-field">
-              <label class="chk"><input type="checkbox" id="rnTrunc" /> Rút gọn tối đa:</label>
-              <input type="number" id="rnMaxLen" min="8" max="80" value="28" aria-label="Số kí tự tối đa" />
-              <select id="rnTruncMode" aria-label="Kiểu rút gọn">
-                <option value="word" selected>Cắt cuối ưu tiên nguyên từ</option>
-                <option value="hard">Cắt đúng số kí tự</option>
-                <option value="middle">Giữ phần đầu &amp; cuối</option>
-              </select>
+            <div class="story-frame">
+              <img src="assets/renamer-options.png" alt="Cận cảnh thanh tùy chọn đổi tên trên VN File Renamer" loading="lazy" data-zoom-src="assets/renamer-options.png" data-zoom-cap="Cận cảnh thanh Tùy chọn đổi tên trên VN File Renamer" />
             </div>
-
-            <label class="chk"><input type="checkbox" id="rnOnlyChanged" /> Chỉ hiện mục có thay đổi</label>
-          </div>
-
-          <div class="rn-add-row">
-            <input type="text" id="rnCustomInput" placeholder="Nhập thêm tên tệp hoặc thư mục để thử (VD: Hồ sơ dự thầu #02 - Hà Nội.PDF)..." />
-            <button type="button" class="btn btn-glass btn-sm" id="rnAddBtn">+ Thêm vào danh sách</button>
-            <button type="button" class="btn btn-glass btn-sm" id="rnResetBtn">Khôi phục mẫu</button>
-          </div>
-
-          <div class="rn-table-wrap">
-            <table class="rn-table">
-              <thead>
-                <tr>
-                  <th style="width:36px"><input type="checkbox" id="rnSelectAll" checked aria-label="Chọn tất cả" /></th>
-                  <th>Loại</th>
-                  <th>Tên cũ</th>
-                  <th>Tên mới (Xem trước)</th>
-                  <th>Trạng thái</th>
-                </tr>
-              </thead>
-              <tbody id="rnBody"></tbody>
-            </table>
-          </div>
-
-          <div class="rn-footer">
-            <span id="rnSummary">Tổng: 8 mục</span>
-            <div class="rn-actions">
-              <button type="button" class="btn btn-glass btn-sm" id="rnUndoBtn" disabled>↩ Hoàn tác (Undo)</button>
-              <button type="button" class="btn btn-blue btn-sm" id="rnApplyBtn">Thực hiện đổi tên</button>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>Bỏ dấu chuẩn NFC &amp; NFD (gồm <code>đ</code>/<code>Đ</code>)</strong>
+                <p>Xử lý trọn vẹn mọi nguyên âm có dấu, kể cả tệp dùng bảng mã tổ hợp NFD tải từ macOS hay Google Drive.</p>
+              </div>
+              <div class="story-point">
+                <strong>Xóa kí tự đặc biệt &amp; Chống tên cấm</strong>
+                <p>Thay dấu câu/khoảng trắng thừa bằng <code>_</code>, <code>-</code>, khoảng trắng hoặc nối liền; tự bảo vệ khỏi tên cấm Windows (<code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1–9</code>).</p>
+              </div>
+              <div class="story-point">
+                <strong>5 kiểu Hoa/Thường &amp; Rút gọn 3 kiểu</strong>
+                <p><em>Giữ nguyên, chữ thường, CHỮ IN HOA, Viết Hoa Từng Từ, Viết hoa đầu câu</em>; rút gọn độ dài (cắt cuối nguyên từ / cắt cứng / giữ đầu &amp; cuối) luôn giữ nguyên đuôi <code>.ext</code> và không tách nhầm thư mục <code>v1.2.3</code>.</p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- Complete Feature Breakdown -->
-        <h2 class="detail-sec-title">Toàn bộ tính năng của VN File Renamer (v1.0.0)</h2>
-        <div class="feature-grid">
-          <div class="feature-box">
-            <strong>Bỏ dấu tiếng Việt chuẩn NFC &amp; NFD</strong>
-            <p>Chuyển đổi trọn vẹn mọi nguyên âm có dấu và chữ <code>đ</code>/<code>Đ</code>, xử lý chính xác cả bảng mã dựng sẵn (NFC) lẫn tổ hợp (NFD từ macOS / Google Drive).</p>
-          </div>
-          <div class="feature-box">
-            <strong>Xóa kí tự đặc biệt &amp; Chống tên cấm Windows</strong>
-            <p>Loại bỏ dấu câu, kí tự lạ, khoảng trắng thừa; thay bằng <code>_</code>, <code>-</code>, khoảng trắng hoặc nối liền. Tự bảo vệ khỏi tên cấm Windows (<code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1–9</code>, <code>LPT1–9</code>).</p>
-          </div>
-          <div class="feature-box">
-            <strong>5 Chế độ Hoa/Thường &amp; Giữ tên thư mục</strong>
-            <p>Hỗ trợ <em>Giữ nguyên</em>, <code>chữ thường</code>, <code>CHỮ IN HOA</code>, <code>Viết Hoa Từng Từ</code>, <code>Viết hoa đầu câu</code>, giữ đuôi tệp chữ thường mà không tách nhầm thư mục có dấu chấm như <code>v1.2.3</code>.</p>
-          </div>
-          <div class="feature-box">
-            <strong>Rút gọn tên thông minh (3 kiểu)</strong>
-            <p>Giới hạn độ dài phần tên gốc nhưng <strong>luôn giữ nguyên phần mở rộng <code>.ext</code></strong>: cắt cuối ưu tiên nguyên từ, cắt đúng số kí tự, hoặc giữ phần đầu &amp; cuối (tiện giữ ngày tháng, mã số).</p>
-          </div>
-          <div class="feature-box">
-            <strong>Chống trùng tên, Đệ quy &amp; Đường dẫn dài</strong>
-            <p>Tự động gắn <code>_1</code>, <code>_2</code> ngay khi xem trước; đổi tên đệ quy thư mục con từ cấp sâu trở ra; đổi tên chỉ khác hoa/thường an toàn qua 2 bước trên NTFS/SMB; hỗ trợ đường dẫn dài <code>\\?\</code>.</p>
-          </div>
-          <div class="feature-box">
-            <strong>Hoàn tác (Undo) 1 chạm &amp; 28 Kiểm thử</strong>
-            <p>Lưu lịch sử đợt đổi tên gần nhất để khôi phục nguyên trạng chỉ với 1 bấm; mã nguồn kèm bộ 28 kịch bản kiểm thử đơn vị và thực tế trên ổ đĩa.</p>
-          </div>
+          <!-- Visual 3: Live Preview, Duplicate Handling & Undo Closeup -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">03 · Xem trước trực tiếp, Chống trùng tên &amp; Hoàn tác (Undo)</span>
+                <h2>Kiểm soát từng dòng trước khi đổi &amp; Khôi phục nguyên trạng 1 chạm</h2>
+                <p>Cận cảnh bảng xem trước phân loại màu: tự động phát hiện và gắn hậu tố <code>_1</code>, <code>_2</code> cho các tệp bị trùng tên (như <code>Bao_cao_1.txt</code>), cho phép bỏ tick từng mục và quay lại tên cũ bằng nút <strong>Hoàn tác (Undo)</strong>.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/renamer-preview.png" data-zoom-cap="Cận cảnh bảng Xem trước trực tiếp, tự chống trùng tên (_1) và nút Hoàn tác (Undo)">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/renamer-preview.png" alt="Cận cảnh bảng xem trước và nút Hoàn tác trên VN File Renamer" loading="lazy" data-zoom-src="assets/renamer-preview.png" data-zoom-cap="Cận cảnh bảng Xem trước trực tiếp, tự chống trùng tên (_1) và nút Hoàn tác (Undo)" />
+            </div>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>Phân loại màu &amp; Lọc mục thay đổi</strong>
+                <p>Tách rõ màu cho mục sẵn sàng đổi tên, mục trùng tên cần thêm số và mục không đổi; tích chọn <em>Chỉ hiện mục có thay đổi</em> để rà soát nhanh.</p>
+              </div>
+              <div class="story-point">
+                <strong>Đệ quy thư mục con &amp; Đường dẫn dài</strong>
+                <p>Đổi tên đệ quy từ cấp sâu trở ra, đổi tên chỉ khác hoa/thường an toàn qua 2 bước trên ổ NTFS/SMB và hỗ trợ đường dẫn dài <code>\\?\</code>.</p>
+              </div>
+              <div class="story-point">
+                <strong>Hoàn tác (Undo) 1 chạm</strong>
+                <p>Lưu lịch sử đợt đổi tên gần nhất để khôi phục lại 100% tên gốc chỉ bằng 1 lần bấm nút <strong>Hoàn tác (Undo)</strong>.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Visual 4: Visual Workflow Illustration -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">04 · Chuẩn hóa kho lưu trữ &amp; Tương thích máy cũ</span>
+                <h2>Một tệp ~420 KB duy nhất cho mọi máy văn phòng &amp; máy chủ Windows</h2>
+                <p>Biến các thư mục tài liệu lộn xộn thành hệ thống tên tệp đồng nhất, dễ tìm kiếm và không lỗi đường dẫn khi đồng bộ hoặc sao lưu lên máy chủ — đã vượt qua 28 kịch bản kiểm thử tự động trên ổ đĩa thật.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/renamer-workflow.jpg" data-zoom-cap="Minh họa quy trình chuẩn hóa kho tệp và thư mục bằng VN File Renamer">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/renamer-workflow.jpg" alt="Minh họa quy trình chuẩn hóa tệp của VN File Renamer" loading="lazy" data-zoom-src="assets/renamer-workflow.jpg" data-zoom-cap="Minh họa quy trình chuẩn hóa kho tệp và thư mục bằng VN File Renamer" />
+            </div>
+          </section>
         </div>
 
         <!-- Download Section -->
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
             <h2>Tải file chạy trực tiếp (v1.0.0)</h2>
-            <p>Portable 1 tệp duy nhất (~420 KB) — tải về nhấp đúp chạy ngay trên mọi máy Windows từ Server 2008 / Win 7 đến Win 11.</p>
+            <p>Portable 1 tệp duy nhất (~420 KB) — chạy ngay trên mọi máy Windows từ Server 2008 / Win 7 đến Win 11 không cần .NET.</p>
           </div>
 
           <div class="dl-buttons">
@@ -235,7 +206,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261226-7"></script>
-  <script src="sim-renamer.js?v=20261226-7"></script>
+  <script src="script.js?v=20261226-8"></script>
 </body>
 </html>

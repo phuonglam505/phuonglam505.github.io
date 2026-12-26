@@ -127,6 +127,13 @@
     if (studioZoom) studioZoom.addEventListener("click", () => openLightbox(curSrc, curCap));
   }
 
+  // Click-to-zoom Lightbox for all full visual feature showcase images & wallpaper tiles
+  document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+    el.addEventListener("click", () => {
+      openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap || el.getAttribute("alt") || "");
+    });
+  });
+
   // ------------------------------------------------------------------------
   // 4. Mini Rename Tester (vn-file-renamer.html)
   // ------------------------------------------------------------------------

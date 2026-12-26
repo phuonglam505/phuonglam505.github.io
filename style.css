@@ -872,3 +872,96 @@ code {
 @media (max-width: 920px) {
   .al-sim-grid, .al-conv-grid, .ex-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ==========================================================================
+   Visual Feature Showcase Blocks & Heritage Wallpaper Gallery
+   ========================================================================== */
+.story-list { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem; }
+
+.story-block {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+.story-block:first-child { padding-top: 0; border-top: none; }
+
+.story-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 0.9rem;
+}
+.story-num {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sky);
+  background: rgba(59, 130, 246, 0.13);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+.story-head h2 { margin: 0 0 0.25rem; font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; }
+.story-head p { margin: 0; font-size: 0.9rem; color: var(--muted); max-width: 72ch; }
+
+.story-frame {
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--frame-bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-media);
+  margin-bottom: 1rem;
+}
+.story-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 11px;
+  cursor: zoom-in;
+  transition: transform 0.22s ease;
+}
+.story-frame img:hover { transform: scale(1.005); }
+
+.story-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+.story-points-2 { grid-template-columns: repeat(2, 1fr); }
+.story-point {
+  background: var(--panel-inset);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 0.95rem 1.05rem;
+}
+.story-point strong { display: block; font-size: 0.89rem; color: var(--text); margin-bottom: 0.25rem; }
+.story-point p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+/* Heritage Wallpaper Strip (8 of 30 built-in Vietnamese artworks) */
+.wp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.wp-item {
+  margin: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--frame-bg);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.wp-item:hover { transform: translateY(-2px); border-color: var(--gold); }
+.wp-item img { width: 100%; height: auto; display: block; border-radius: 9px; }
+
+@media (max-width: 900px) {
+  .story-points, .story-points-2 { grid-template-columns: 1fr; }
+  .wp-grid { grid-template-columns: repeat(2, 1fr); }
+}
