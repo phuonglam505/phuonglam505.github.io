@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Âm Lịch Việt Nam (v2.4.1) — Chi tiết tính năng &amp; Tải về · phuonglam.io.vn</title>
-  <meta name="description" content="Chi tiết tính năng và tải phần mềm Âm Lịch Việt Nam v2.4.1 cho Windows 10/11 &amp; Ubuntu Linux: lịch bloc UTC+7, 4 hình dáng, 15 khung viền cổ điển, 30 ảnh di sản, thời tiết 5 ngày, nhắc việc &amp; hiệu ứng lễ hội." />
+  <title>Âm Lịch Việt Nam (v2.4.1) — Tính năng đầy đủ, Mô phỏng &amp; Tải về · phuonglam.io.vn</title>
+  <meta name="description" content="Khám phá đầy đủ tính năng và trải nghiệm mô phỏng trực tiếp Âm Lịch Việt Nam v2.4.1 cho Windows 10/11 &amp; Ubuntu: 4 hình dáng, đồng hồ La Mã, 15 khung viền, 30 ảnh nền, thời tiết 5 ngày, đổi ngày Âm ↔ Dương, nhắc việc &amp; hiệu ứng lễ hội." />
   <link rel="icon" type="image/png" href="assets/logo-amlich.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261226-6" />
+  <link rel="stylesheet" href="style.css?v=20261226-7" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -62,25 +62,26 @@
             <div>
               <div class="sc-title-row">
                 <h1>Âm Lịch Việt Nam</h1>
-                <span class="ver-pill">v2.4.1</span>
+                <span class="ver-pill">v2.4.1 · 94 Unit Tests</span>
               </div>
-              <p class="sc-sub">Windows 10/11 &amp; Ubuntu Linux (22.04 / 24.04 / 26.04) · C# .NET 9</p>
+              <p class="sc-sub">Windows 10/11 (.NET 9 WPF) &amp; Ubuntu Linux 22.04 / 24.04 / 26.04 (Avalonia UI)</p>
             </div>
           </div>
 
           <div class="sc-actions">
+            <a href="#mo-phong" class="btn btn-glass">Trải nghiệm mô phỏng ↓</a>
             <a href="#tai-ve" class="btn btn-gold">Tải file cài đặt ↓</a>
-            <a href="https://github.com/phuonglam505/AmLichVietNam" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
+            <a href="https://github.com/phuonglam505/AmLichVietNam" target="_blank" rel="noopener" class="btn btn-glass">Trang dự án ↗</a>
           </div>
         </div>
 
         <p class="sc-lead">
-          Ứng dụng lịch bloc Âm – Dương Việt Nam đặt trực tiếp trên màn hình Desktop theo thuật toán thiên văn chuẩn Việt Nam (<strong>UTC+7</strong>). Ghim gọn trên nền Desktop kể cả khi bấm <code>Win + D</code>, tối ưu siêu nhẹ CPU &amp; RAM và được kiểm thử tự động bởi 94 bài kiểm thử đơn vị.
+          Ứng dụng lịch bloc Âm – Dương Việt Nam đặt trực tiếp trên màn hình Desktop theo thuật toán thiên văn chuẩn Việt Nam (<strong>UTC+7</strong>). Ghim gọn trên nền Desktop kể cả khi bấm <code>Win + D</code>, hiển thị ngày Âm ngay trên khay hệ thống (System Tray), tối ưu siêu nhẹ CPU &amp; RAM và chia sẻ file sao lưu JSON dùng chung giữa Windows &amp; Ubuntu.
         </p>
 
         <!-- Full-Width Uncropped 16:9 Studio Gallery -->
         <div class="media-bar">
-          <div class="tab-group" role="tablist" aria-label="Chọn giao diện xem trước">
+          <div class="tab-group" role="tablist" aria-label="Chọn ảnh giao diện thực tế">
             <button type="button" class="tab-pill active" role="tab" aria-selected="true" data-src="assets/thumb-amlich.png" data-cap="Lịch Bloc Đầy Đủ — Dương/Âm, Can Chi, Giờ Hoàng đạo, lịch tháng mở rộng, thời tiết 5 ngày &amp; nhắc việc">Lịch Đầy Đủ</button>
             <button type="button" class="tab-pill" role="tab" aria-selected="false" data-src="assets/amlich-banner-circle.png" data-cap="Hình Tròn Sơn Mài &amp; Trống Đồng — Đồng hồ kim giờ/phút và chữ số La Mã mờ">Hình Tròn · La Mã</button>
             <button type="button" class="tab-pill" role="tab" aria-selected="false" data-src="assets/amlich-banner-wide.png" data-cap="Bố Cục Ngang 2 Cột — Tối ưu màn hình rộng trên 30 ảnh nền di sản Việt Nam">Ngang 2 Cột</button>
@@ -93,39 +94,185 @@
           <img id="studioImg" src="assets/thumb-amlich.png" alt="Lịch Bloc Đầy Đủ — Âm Lịch Việt Nam" />
         </div>
 
-        <h2 class="detail-sec-title">Tính năng nổi bật</h2>
+        <!-- ============================================================== -->
+        <!-- INTERACTIVE SIMULATOR: Widget Customizer + Converter + Festive -->
+        <!-- ============================================================== -->
+        <section class="sim-panel" id="mo-phong">
+          <div class="sim-header">
+            <div>
+              <h2>Mô phỏng trực tiếp phần mềm Âm Lịch Việt Nam</h2>
+              <p>Tùy chỉnh hình dáng, chủ đề màu, chế độ hiển thị, cỡ lịch và bật thử 4 hiệu ứng lễ hội ngay trên trình duyệt.</p>
+            </div>
+            <span class="sim-badge">Interactive Demo · UTC+7</span>
+          </div>
+
+          <div class="al-sim-grid">
+            <div class="al-controls">
+              <div class="ctrl-block">
+                <label>1. Hình dáng lịch (4 kiểu)</label>
+                <div class="btn-group-wrap" id="alShapeBtns">
+                  <button type="button" class="opt-pill active" data-val="vertical">Chữ nhật Đứng</button>
+                  <button type="button" class="opt-pill" data-val="circle">Hình Tròn · La Mã</button>
+                  <button type="button" class="opt-pill" data-val="wide">Ngang 2 cột</button>
+                  <button type="button" class="opt-pill" data-val="octagon">Bát giác 8 cạnh</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block">
+                <label>2. Chủ đề màu sắc</label>
+                <div class="btn-group-wrap" id="alThemeBtns">
+                  <button type="button" class="opt-pill active" data-val="lacquer">Sơn Mài Đỏ Vàng</button>
+                  <button type="button" class="opt-pill" data-val="jade">Ngọc Bích</button>
+                  <button type="button" class="opt-pill" data-val="obsidian">Trầm Hương Đêm</button>
+                  <button type="button" class="opt-pill" data-val="paper">Giấy Dó Sáng</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block">
+                <label>3. Chế độ hiển thị (4 mức)</label>
+                <div class="btn-group-wrap" id="alModeBtns">
+                  <button type="button" class="opt-pill active" data-val="full">Đầy đủ</button>
+                  <button type="button" class="opt-pill" data-val="auspicious">Hoàng đạo</button>
+                  <button type="button" class="opt-pill" data-val="weather">Thời tiết 5 ngày</button>
+                  <button type="button" class="opt-pill" data-val="compact">Gọn</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block">
+                <label>4. Kích cỡ hiển thị</label>
+                <div class="btn-group-wrap" id="alSizeBtns">
+                  <button type="button" class="opt-pill" data-val="sm">Nhỏ (88%)</button>
+                  <button type="button" class="opt-pill active" data-val="md">Vừa (100%)</button>
+                  <button type="button" class="opt-pill" data-val="lg">Lớn (112%)</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block">
+                <label>5. Hiệu ứng lễ hội toàn màn hình (4 dịp)</label>
+                <div class="btn-group-wrap" id="alFestiveBtns">
+                  <button type="button" class="opt-pill active" data-val="none">Tắt</button>
+                  <button type="button" class="opt-pill" data-val="tet">🎆 Tết (Pháo hoa + Mai/Đào)</button>
+                  <button type="button" class="opt-pill" data-val="national">🎇 30/4 &amp; 2/9</button>
+                  <button type="button" class="opt-pill" data-val="midautumn">🏮 Trung Thu</button>
+                  <button type="button" class="opt-pill" data-val="christmas">❄️ Giáng Sinh</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Simulated Desktop Stage -->
+            <div class="al-stage">
+              <canvas id="alFestiveCanvas" class="al-festive-canvas" aria-hidden="true"></canvas>
+
+              <div class="al-widget theme-lacquer size-md" id="alWidget">
+                <div class="al-roman-ring" aria-hidden="true">
+                  <span class="r12">XII</span><span class="r3">III</span><span class="r6">VI</span><span class="r9">IX</span>
+                  <div class="al-hand al-hand-h" id="alHandH"></div>
+                  <div class="al-hand al-hand-m" id="alHandM"></div>
+                </div>
+
+                <div class="al-w-head">
+                  <span>ÂM LỊCH VIỆT NAM</span>
+                  <span id="alWClock">--:--</span>
+                </div>
+
+                <div class="al-w-dates">
+                  <div class="al-w-d">
+                    <small>Dương lịch</small>
+                    <strong id="alWSolDay">--</strong>
+                    <span id="alWSolSub">Thg -- · ----</span>
+                  </div>
+                  <div class="sep" aria-hidden="true"></div>
+                  <div class="al-w-d">
+                    <small>Âm lịch</small>
+                    <strong class="lun-num" id="alWLunDay">--</strong>
+                    <span id="alWLunSub">Thg -- ----</span>
+                  </div>
+                </div>
+
+                <div class="al-w-extra" id="alWAuspicious">
+                  <div id="alWCanChi">Ngày — · Tháng —</div>
+                  <div id="alWLucky">Giờ tốt: —</div>
+                </div>
+
+                <div class="al-w-extra" id="alWWeather">
+                  <div>☁️ 28°C · Nhiều mây · Dự báo 5 ngày (Open-Meteo)</div>
+                  <div class="al-weather-strip">
+                    <div class="al-weather-day">T7<b>29°</b>20%</div>
+                    <div class="al-weather-day">CN<b>30°</b>10%</div>
+                    <div class="al-weather-day">T2<b>28°</b>45%</div>
+                    <div class="al-weather-day">T3<b>27°</b>60%</div>
+                    <div class="al-weather-day">T4<b>29°</b>15%</div>
+                  </div>
+                </div>
+
+                <div class="al-w-extra" id="alWReminder">
+                  <div class="al-w-rem">🔔 Nhắc việc Âm lịch: Cúng Rằm tháng Chạp · Còn 27 ngày</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Bidirectional Lunar <-> Solar Converter -->
+          <div class="al-conv-grid">
+            <div class="sub-card">
+              <h3>Đổi ngày Dương → Âm (UTC+7)</h3>
+              <div class="conv-row">
+                <input type="date" id="alConvSolarIn" min="1900-01-31" max="2100-12-31" />
+                <button type="button" class="opt-pill" id="alConvTodayBtn">Hôm nay</button>
+              </div>
+              <div class="conv-out" id="alConvS2LOut">—</div>
+            </div>
+
+            <div class="sub-card">
+              <h3>Đổi ngày Âm → Dương (Hỗ trợ tháng nhuận)</h3>
+              <div class="conv-row">
+                <input type="number" id="alLD" min="1" max="30" value="1" style="width:66px" aria-label="Ngày Âm" />
+                <input type="number" id="alLM" min="1" max="12" value="1" style="width:66px" aria-label="Tháng Âm" />
+                <input type="number" id="alLY" min="1900" max="2100" value="2027" style="width:86px" aria-label="Năm Âm" />
+                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:var(--muted)"><input type="checkbox" id="alLLeap" /> Nhuận</label>
+              </div>
+              <div class="conv-out" id="alConvL2SOut">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Complete Feature Breakdown -->
+        <h2 class="detail-sec-title">Toàn bộ tính năng của Âm Lịch Việt Nam (v2.4.1)</h2>
         <div class="feature-grid">
           <div class="feature-box">
             <strong>4 hình dáng &amp; 4 chế độ hiển thị</strong>
-            <p>Đứng, Bát giác 8 cạnh, Ngang 2 cột và Hình Tròn có đồng hồ kim giờ/phút &amp; số La Mã mờ. Chuyển linh hoạt giữa chế độ Gọn, Hoàng đạo, Thời tiết và Đầy đủ.</p>
+            <p>Chữ nhật Đứng, Bát giác 8 cạnh, Ngang 2 cột cân đối và Hình Tròn đồng hồ kim La Mã. 4 mức: Gọn, Hoàng đạo (Mệnh ngày, Giờ tốt, Tuổi xung), Thời tiết và Đầy đủ lịch tháng.</p>
           </div>
           <div class="feature-box">
             <strong>7 chủ đề màu &amp; 15 khung viền Việt Nam</strong>
-            <p>Gồm 11 họa tiết cổ điển (Trống Đồng Đông Sơn, Hoa Sen, Cung Đình Huế, Sơn Mài, Chữ Thọ, Hồi Văn, Trúc Lâm, Hoa Mai...) và 4 khung hiện đại.</p>
+            <p>Gồm 4 khung hiện đại và 11 họa tiết cổ điển được vẽ sắc nét:</p>
+            <div class="chip-strip">
+              <span>Trống Đồng</span><span>Hoa Sen</span><span>Cung Đình Huế</span><span>Sơn Mài</span><span>Hồi Văn</span><span>Chữ Thọ</span><span>Trúc Lâm</span><span>Hoa Mai</span><span>Kim Tiền</span><span>Mây Trời</span><span>Cuốn Thư</span>
+            </div>
           </div>
           <div class="feature-box">
             <strong>30 ảnh nền di sản &amp; Kính nhám mờ</strong>
-            <p>Đổi ngẫu nhiên mỗi ngày hoặc chọn cố định, chỉnh riêng độ mờ nền và độ rõ chữ, hỗ trợ Frosted Glass và 3 cỡ Nhỏ (88%) / Vừa (100%) / Lớn (112%).</p>
+            <p>Đổi ngẫu nhiên mỗi ngày hoặc chọn cố định, chỉnh riêng độ mờ nền &amp; độ rõ chữ, hỗ trợ Frosted Glass và 3 cỡ lịch Nhỏ (88%) / Vừa (100%) / Lớn (112%).</p>
           </div>
           <div class="feature-box">
-            <strong>Lịch Âm chuẩn UTC+7 &amp; Đổi ngày</strong>
-            <p>Đầy đủ Can Chi, 24 Tiết khí, Ngày/Giờ Hoàng đạo, Mệnh ngày, Tuổi xung, công cụ đổi ngày Âm ↔ Dương (có tháng nhuận) và đếm ngược Tết Nguyên Đán, ngày Rằm.</p>
+            <strong>Thiên văn chuẩn UTC+7 &amp; Tra cứu</strong>
+            <p>Đầy đủ Can Chi ngày/tháng/năm, 24 Tiết khí, Ngày/Giờ Hoàng đạo, Tuổi xung, ngày lễ Việt Nam, đổi ngày Âm ↔ Dương (có tháng nhuận) và đếm ngược Tết, ngày Rằm.</p>
           </div>
           <div class="feature-box">
             <strong>Nhắc việc Âm/Dương &amp; Thời tiết 5 ngày</strong>
-            <p>Hỗ trợ nhắc lịch Âm hằng tháng/hằng năm (Rằm, Mùng 1, ngày giỗ), hoãn 5p/15p, Không làm phiền, mở nhanh Google Calendar và dự báo thời tiết 5 ngày (Open-Meteo).</p>
+            <p>Hỗ trợ nhắc lịch Dương &amp; Âm (một lần, hằng tháng Rằm/Mùng 1, hằng năm ngày giỗ), chọn nhanh giờ/phút, Hoãn 5p/15p, Không làm phiền, mở nhanh Google Calendar và thời tiết 5 ngày (Open-Meteo).</p>
           </div>
           <div class="feature-box">
-            <strong>Hiệu ứng lễ hội &amp; Sao lưu 1 file JSON</strong>
-            <p>Pháo hoa Tết &amp; 30/4, đèn lồng Trung Thu, tuyết Giáng Sinh kèm âm thanh chân thực và nút tắt nhanh; sao lưu/khôi phục 1 file JSON dùng chung Windows &amp; Ubuntu.</p>
+            <strong>Hiệu ứng lễ hội &amp; Sao lưu Windows ↔ Ubuntu</strong>
+            <p>4 hiệu ứng toàn màn hình (Tết, 30/4 &amp; 2/9, Trung Thu, Giáng Sinh) có âm thanh &amp; thanh âm lượng, tắt nhanh bằng <code>Esc</code>; sao lưu/khôi phục 1 file JSON dùng chung Windows &amp; Ubuntu.</p>
           </div>
         </div>
 
         <!-- Download Section -->
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
-            <h2>Tải file cài đặt (v2.4.1)</h2>
-            <p>Hoàn toàn miễn phí, tải trực tiếp từ GitHub Releases chính thức.</p>
+            <h2>Tải file cài đặt chính thức (v2.4.1)</h2>
+            <p>Miễn phí 100%, không quảng cáo, tải trực tiếp từ GitHub Releases.</p>
           </div>
 
           <div class="dl-buttons">
@@ -171,6 +318,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261226-6"></script>
+  <script src="script.js?v=20261226-7"></script>
+  <script src="sim-amlich.js?v=20261226-7"></script>
 </body>
 </html>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Excel Doctor (v5.0.0) — Chi tiết tính năng &amp; Tải về · phuonglam.io.vn</title>
-  <meta name="description" content="Chi tiết tính năng và tải Excel Doctor v5.0.0: sửa lỗi file Excel bị nặng giảm 80–95% dung lượng trong 0.23 giây, bộ 6 tiện ích OOXML 1-click, 8 ngôn ngữ, 100% offline." />
+  <title>Excel Doctor (v5.0.0) — Tính năng đầy đủ, Mô phỏng &amp; Tải về · phuonglam.io.vn</title>
+  <meta name="description" content="Khám phá toàn bộ tính năng và trải nghiệm mô phỏng chẩn đoán OOXML + tối ưu file Excel bị nặng giảm 80–95% dung lượng cùng 6 tiện ích Excel 1-click trên Excel Doctor v5.0.0." />
   <link rel="icon" type="image/png" href="assets/logo-excel.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261226-6" />
+  <link rel="stylesheet" href="style.css?v=20261226-7" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -69,13 +69,14 @@
           </div>
 
           <div class="sc-actions">
-            <a href="#tai-ve" class="btn btn-emerald">Tải file cài đặt ↓</a>
-            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
+            <a href="#mo-phong" class="btn btn-glass">Mô phỏng trực tiếp ↓</a>
+            <a href="#tai-ve" class="btn btn-emerald">Tải file chạy ngay ↓</a>
+            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">Trang dự án ↗</a>
           </div>
         </div>
 
         <p class="sc-lead">
-          Chẩn đoán chính xác nguyên nhân làm file Excel (<code>.xlsx</code> / <code>.xlsm</code>) bị nặng, mở chậm hoặc đơ máy và tối ưu dung lượng giảm 80–95% chỉ trong vài trăm mili-giây. Chạy độc lập 1 file <code>.exe</code> (Portable), <strong>100% offline</strong> và không bao giờ ghi đè file gốc.
+          Chẩn đoán chính xác nguyên nhân làm file Excel (<code>.xlsx</code> / <code>.xlsm</code>) bị nặng, mở chậm hoặc đơ máy và tối ưu dung lượng giảm tới 80–95% chỉ trong ~0.23 giây cùng bộ <strong>6 tiện ích OOXML 1-click</strong>. Chạy độc lập 1 file <code>.exe</code>, <strong>100% offline</strong>, không bao giờ ghi đè file gốc.
         </p>
 
         <!-- Full-Width Uncropped 1600x949 Studio Gallery -->
@@ -92,19 +93,110 @@
           <img id="studioImg" src="assets/thumb-excel.png" alt="Excel Doctor v5.0 — Chẩn đoán OOXML &amp; Tối ưu" />
         </div>
 
-        <h2 class="detail-sec-title">Tính năng nổi bật</h2>
+        <!-- ============================================================== -->
+        <!-- INTERACTIVE SIMULATOR: OOXML Analyzer + Optimizer + 6 Tools    -->
+        <!-- ============================================================== -->
+        <section class="sim-panel" id="mo-phong">
+          <div class="sim-header">
+            <div>
+              <h2>Mô phỏng Chẩn đoán OOXML &amp; Tối ưu Excel Doctor</h2>
+              <p>Chọn một file Excel mẫu bị nặng bên dưới, thử 4 chế độ thông minh hoặc tùy chọn xử lý rồi bấm chạy mô phỏng để xem kết quả.</p>
+            </div>
+            <span class="sim-badge">Interactive OOXML Demo</span>
+          </div>
+
+          <div class="ex-sim-top">
+            <div class="btn-group-wrap" id="exSampleBtns" aria-label="Chọn file Excel mẫu">
+              <button type="button" class="opt-pill active" data-sample="finance">📄 BaoCao_TaiChinh_2026.xlsx (7.30 MB)</button>
+              <button type="button" class="opt-pill" data-sample="hr">📄 BangLuong_10Nam.xlsm (14.80 MB)</button>
+              <button type="button" class="opt-pill" data-sample="bid">📄 HoSo_DuThau_4K.xlsx (26.40 MB)</button>
+            </div>
+          </div>
+
+          <div class="ex-grid">
+            <!-- Left: Live OOXML Diagnosis -->
+            <div class="ex-box">
+              <h3>1. Kết quả phân tích cấu trúc OOXML</h3>
+              <div class="ex-kpi-row">
+                <div class="ex-kpi"><span>Dung lượng gốc</span><strong id="exSize">—</strong></div>
+                <div class="ex-kpi"><span>Shapes / Ẩn 0×0</span><strong id="exShapes">—</strong></div>
+                <div class="ex-kpi"><span>Ghost cells / Styles</span><strong id="exGhost">—</strong></div>
+              </div>
+              <div class="ex-bars" id="exBars"></div>
+            </div>
+
+            <!-- Right: Presets + Options + Run Simulation -->
+            <div class="ex-box">
+              <h3>2. Chọn chế độ đề xuất &amp; chạy tối ưu</h3>
+              <div class="btn-group-wrap" id="exPresetBtns">
+                <button type="button" class="opt-pill" data-preset="safe">🛡️ An toàn</button>
+                <button type="button" class="opt-pill active" data-preset="balanced">⚖️ Cân bằng</button>
+                <button type="button" class="opt-pill" data-preset="max">⚡ Siêu nhẹ</button>
+                <button type="button" class="opt-pill" data-preset="data">📊 Chỉ giữ bảng</button>
+              </div>
+
+              <div class="ex-opts">
+                <label><input type="checkbox" id="exOptImg" checked /> Nén ảnh đa luồng (tự bảo toàn nền trong suốt PNG)</label>
+                <label><input type="checkbox" id="exOptPhantom" checked /> Xóa Phantom Objects ẩn (0×0) &amp; Form Controls thừa</label>
+                <label><input type="checkbox" id="exOptGhost" checked /> Cắt vùng Ghost cells, dọn Styles rác &amp; <code>#REF!</code></label>
+                <label><input type="checkbox" id="exOptOle" /> Gỡ OLE Embeddings (PDF/Word nhúng) &amp; CustomXML</label>
+                <label><input type="checkbox" id="exOptStripMedia" /> Gỡ toàn bộ hình ảnh &amp; Drawings (chỉ giữ số liệu &amp; công thức)</label>
+              </div>
+
+              <button type="button" class="btn btn-emerald" id="exRunBtn">▶ Chạy mô phỏng Tối ưu (Rust đa luồng)</button>
+
+              <div class="ex-result" id="exResult">
+                <div class="ex-result-head">
+                  <span id="exOutFile">Sẵn sàng tối ưu → tạo file mới *_fixed.xlsx</span>
+                  <strong id="exSavedPct">—</strong>
+                </div>
+                <div class="ex-prog"><div id="exProgBar"></div></div>
+                <div class="ex-log" id="exLog">Nhấn nút phía trên để mô phỏng quá trình xử lý OOXML trong RAM.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 6 Utilities 1-Click Preview -->
+          <div class="ex-util-sim">
+            <label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--dim);margin-bottom:0.5rem">3. Thử nhanh bộ 6 Tiện ích Excel (1-click)</label>
+            <div class="btn-group-wrap" id="exUtilBtns">
+              <button type="button" class="opt-pill active" data-util="split">1. Tách từng Sheet</button>
+              <button type="button" class="opt-pill" data-util="media">2. Trích xuất Media &amp; OLE</button>
+              <button type="button" class="opt-pill" data-util="unhide">3. Hiện toàn bộ Sheet ẩn</button>
+              <button type="button" class="opt-pill" data-util="values">4. Công thức → Giá trị</button>
+              <button type="button" class="opt-pill" data-util="links">5. Xóa Hyperlinks</button>
+              <button type="button" class="opt-pill" data-util="merge">6. Gộp nhiều Workbook</button>
+            </div>
+            <div class="ex-util-out" id="exUtilOut"></div>
+          </div>
+        </section>
+
+        <!-- Complete Feature Breakdown -->
+        <h2 class="detail-sec-title">Toàn bộ tính năng của Excel Doctor (v5.0.0)</h2>
         <div class="feature-grid">
           <div class="feature-box">
-            <strong>4 Chế độ Đề xuất Thông minh</strong>
-            <p><em>An toàn</em>, <em>Cân bằng</em> (nén ảnh 1600px tự giữ nền trong suốt PNG), <em>Siêu nhẹ</em> và <em>Chỉ giữ bảng</em> — dọn Phantom Objects 0×0, Ghost cells, Styles rác, <code>#REF!</code>, <code>printerSettings</code> và OLE.</p>
+            <strong>Phân tích OOXML 1 lần trong RAM</strong>
+            <p>Đọc tuần tự cấu trúc <code>.xlsx</code>/<code>.xlsm</code> (chạy mượt ngay cả qua ổ mạng LAN <code>X:\...</code>), thống kê KPI và biểu đồ tỷ trọng từng thành phần gây nặng.</p>
           </div>
           <div class="feature-box">
-            <strong>Nén ảnh đa luồng &amp; Xử lý hàng loạt</strong>
-            <p>Nén song song toàn bộ nhân CPU bằng Rayon / WIC, đọc cấu trúc OOXML vào RAM chạy mượt ngay cả qua ổ mạng LAN, hỗ trợ kéo thả quét cả thư mục.</p>
+            <strong>Nén ảnh đa luồng giữ nền Alpha PNG</strong>
+            <p>Nén song song toàn bộ nhân CPU bằng Rayon (Rust) / WIC (.NET), tự chuyển ảnh PNG/BMP/TIFF không trong suốt sang JPEG và bảo toàn 100% logo nền trong suốt.</p>
           </div>
           <div class="feature-box">
-            <strong>Bộ 6 Tiện ích Excel 1-click</strong>
-            <p>Tách từng Sheet thành file riêng, trích xuất Media &amp; OLE Embeddings, hiện toàn bộ Sheet ẩn (cả <code>veryHidden</code>), chuyển Công thức → Giá trị, xóa Hyperlinks và gộp nhiều Workbook.</p>
+            <strong>Dọn sạch 5 loại rác ẩn sâu</strong>
+            <p>Xóa Phantom Objects 0×0, cắt Ghost cells &amp; Dimension thừa, dọn <code>styles.xml</code> (chống lỗi <em>Too many different cell formats</em>), gỡ <code>#REF!</code>, <code>printerSettings</code>, <code>CustomXML</code> và <code>OLE</code>.</p>
+          </div>
+          <div class="feature-box">
+            <strong>Xử lý hàng loạt (Batch) &amp; Chọn từng Sheet</strong>
+            <p>Kéo thả nhiều file hoặc quét cả thư mục cùng lúc; cho phép tick chọn lọc từng trang tính riêng lẻ và nhận diện ngay các sheet đang <code>hidden</code> / <code>veryHidden</code>.</p>
+          </div>
+          <div class="feature-box">
+            <strong>Bộ 6 Tiện ích Excel toàn diện</strong>
+            <p>Chọn file 1 lần duy nhất để tách Sheet thành file riêng, trích xuất ảnh/PDF nhúng, hiện Sheet ẩn sâu, đổi công thức thành giá trị, xóa siêu liên kết hoặc gộp nhiều Workbook.</p>
+          </div>
+          <div class="feature-box">
+            <strong>8 Ngôn ngữ &amp; An toàn 100% Offline</strong>
+            <p>Hỗ trợ Tiếng Việt, English, 中文, 日本語, 한국어, Français, Deutsch, Español. Không kết nối mạng, luôn xuất sang file mới (<code>_fixed</code>, <code>_values</code>, <code>_merged</code>...) không ghi đè file gốc.</p>
           </div>
         </div>
 
@@ -114,15 +206,16 @@
             <thead>
               <tr>
                 <th>Tiêu chí</th>
-                <th>Bản Rust + Slint (v5.0 — Khuyên dùng)</th>
-                <th>Bản .NET WPF (v4.0 — Hỗ trợ Win 7)</th>
+                <th>🚀 Bản Rust + Slint (v5.0 — Khuyên dùng)</th>
+                <th>🛡️ Bản .NET WPF (v4.0 — Hỗ trợ Win 7)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Dung lượng file <code>.exe</code> độc lập</td><td><strong>18.1 MB</strong></td><td>66.6 MB (gói sẵn .NET 6)</td></tr>
-              <tr><td>Thời gian xử lý lõi (<code>--max</code>)</td><td><strong>0.23 – 0.31 giây</strong></td><td>0.65 giây</td></tr>
-              <tr><td>Dung lượng sau tối ưu</td><td><strong>0.96 MB (-86.9%)</strong></td><td>0.87 MB (-88.0%)</td></tr>
-              <tr><td>Hệ điều hành hỗ trợ</td><td>Windows 10 / 11 (64-bit)</td><td>Windows 7 SP1 / 8 / 10 / 11 (64-bit)</td></tr>
+              <tr><td>Dung lượng file <code>.exe</code> độc lập</td><td><strong>18.07 MB</strong> (nhẹ hơn 3.7x)</td><td>66.63 MB (gói sẵn .NET 6)</td></tr>
+              <tr><td>Thời gian lõi tối ưu (<code>--max</code>)</td><td><strong>0.23 – 0.31 giây</strong></td><td>0.65 giây</td></tr>
+              <tr><td>Tổng thời gian khởi chạy + xuất file</td><td><strong>0.59 giây</strong></td><td>1.88 giây</td></tr>
+              <tr><td>Dung lượng sau tối ưu (từ 7.30 MB)</td><td><strong>0.96 MB (-86.9%)</strong></td><td>0.87 MB (-88.0%)</td></tr>
+              <tr><td>Hệ điều hành hỗ trợ</td><td>Windows 10 / 11 (64-bit)</td><td><strong>Windows 7 SP1 / 8 / 10 / 11 (64-bit)</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -131,7 +224,7 @@
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
             <h2>Tải file chạy trực tiếp (Portable — không cần cài đặt)</h2>
-            <p>Chọn phiên bản phù hợp với Windows của bạn, nhấp đúp để chạy ngay. Hỗ trợ sẵn 8 ngôn ngữ (ưu tiên Tiếng Việt &amp; English).</p>
+            <p>Tải về nhấp đúp để dùng ngay, không cần cài đặt thêm môi trường hay runtime.</p>
           </div>
 
           <div class="dl-buttons">
@@ -165,6 +258,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261226-6"></script>
+  <script src="script.js?v=20261226-7"></script>
+  <script src="sim-excel.js?v=20261226-7"></script>
 </body>
 </html>
