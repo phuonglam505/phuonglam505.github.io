@@ -185,7 +185,7 @@
       if (lm === 1 && ld === 1) out.push("Mùng 1 Tết Nguyên Đán");
       else if (lm === 1 && ld === 2) out.push("Mùng 2 Tết Nguyên Đán");
       else if (lm === 1 && ld === 3) out.push("Mùng 3 Tết Nguyên Đán");
-      else if (lm === 1 && ld === 15) out.push("Rằm tháng Giêng (Tết Nguyên Tiêu)");
+      else if (lm === 1 && ld === 15) out.push("Rằm tháng Giêng");
       else if (lm === 3 && ld === 10) out.push("Giỗ Tổ Hùng Vương");
       else if (lm === 4 && ld === 15) out.push("Lễ Phật Đản");
       else if (lm === 5 && ld === 5) out.push("Tết Đoan Ngọ");
@@ -204,7 +204,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Render Today / Selected Day & Monthly Grid
+  // 2. Render Lunar Calendar Widget (Today + Month)
   // ------------------------------------------------------------------------
   const todayDate = new Date();
   const todayObj = { d: todayDate.getDate(), m: todayDate.getMonth() + 1, y: todayDate.getFullYear() };
@@ -212,9 +212,7 @@
   let viewYear = todayObj.y;
   let viewMonth = todayObj.m;
 
-  function isSameDay(a, b) {
-    return a.d === b.d && a.m === b.m && a.y === b.y;
-  }
+  const isSameDay = (a, b) => a.d === b.d && a.m === b.m && a.y === b.y;
 
   function renderDayDetail(target) {
     selected = { ...target };
@@ -248,7 +246,6 @@
       holEl.hidden = true;
     }
 
-    // Countdowns always anchored to real today
     const tLunar = solarToLunar(todayObj.d, todayObj.m, todayObj.y);
     let tetYear = tLunar.year;
     let tetSolar = lunarToSolar(1, 1, tetYear, false);
@@ -277,7 +274,7 @@
   function renderMonthGrid() {
     document.getElementById("monthHeading").textContent = `Tháng ${viewMonth} / ${viewYear}`;
     const first = new Date(viewYear, viewMonth - 1, 1);
-    const startOffset = (first.getDay() + 6) % 7; // Monday = 0
+    const startOffset = (first.getDay() + 6) % 7;
     const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
     const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
 
@@ -289,21 +286,16 @@
       const d = cellDate.getDate();
       const m = cellDate.getMonth() + 1;
       const y = cellDate.getFullYear();
-      const isOther = m !== viewMonth;
-      const isSun = cellDate.getDay() === 0;
       const lunar = solarToLunar(d, m, y);
-      const isSpecial = lunar.day === 1 || lunar.day === 15;
-      const lunarLabel = lunar.day === 1
-        ? `1/${lunar.month}${lunar.leap ? "N" : ""}`
-        : String(lunar.day);
+      const lunarLabel = lunar.day === 1 ? `1/${lunar.month}${lunar.leap ? "N" : ""}` : String(lunar.day);
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = [
         "day-cell",
-        isOther ? "is-other" : "",
-        isSun ? "is-sun" : "",
-        isSpecial ? "is-special" : "",
+        m !== viewMonth ? "is-other" : "",
+        cellDate.getDay() === 0 ? "is-sun" : "",
+        lunar.day === 1 || lunar.day === 15 ? "is-special" : "",
         isSameDay({ d, m, y }, todayObj) ? "is-today" : "",
         isSameDay({ d, m, y }, selected) ? "is-selected" : ""
       ].filter(Boolean).join(" ");
@@ -321,7 +313,7 @@
   }
 
   function switchCalTab(tab) {
-    document.querySelectorAll(".cal-tab").forEach((b) => {
+    document.querySelectorAll(".seg-btn").forEach((b) => {
       const active = b.dataset.caltab === tab;
       b.classList.toggle("active", active);
       b.setAttribute("aria-selected", String(active));
@@ -331,28 +323,24 @@
     if (tab === "month") renderMonthGrid();
   }
 
-  document.querySelectorAll(".cal-tab").forEach((b) => {
+  document.querySelectorAll(".seg-btn").forEach((b) => {
     b.addEventListener("click", () => switchCalTab(b.dataset.caltab));
   });
-
   document.getElementById("btnBackToday").addEventListener("click", () => {
     viewYear = todayObj.y;
     viewMonth = todayObj.m;
     renderDayDetail(todayObj);
   });
-
   document.getElementById("btnPrevMonth").addEventListener("click", () => {
     viewMonth--;
     if (viewMonth < 1) { viewMonth = 12; viewYear--; }
     renderMonthGrid();
   });
-
   document.getElementById("btnNextMonth").addEventListener("click", () => {
     viewMonth++;
     if (viewMonth > 12) { viewMonth = 1; viewYear++; }
     renderMonthGrid();
   });
-
   document.getElementById("btnMonthToday").addEventListener("click", () => {
     viewYear = todayObj.y;
     viewMonth = todayObj.m;
@@ -371,31 +359,126 @@
   setInterval(updateClock, 1000);
 
   // ------------------------------------------------------------------------
-  // 3. Light / Dark Theme Toggle
+  // 3. App Preview Tabs & Lightbox
   // ------------------------------------------------------------------------
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
+  const AMLICH_VIEWS = {
+    circle: { img: "assets/amlich-circle.png", banner: "assets/amlich-banner-circle.png", cap: "Hình Tròn tích hợp đồng hồ kim giờ/phút & số La Mã mờ" },
+    full: { img: "assets/amlich-full.png", banner: "assets/thumb-amlich.png", cap: "Chữ nhật Đứng đầy đủ: lịch tháng mở rộng, thời tiết 5 ngày & nhắc việc" },
+    wide: { img: "assets/amlich-wide.png", banner: "assets/amlich-banner-wide.png", cap: "Bố cục Ngang 2 cột gọn gàng cho màn hình rộng & 30 ảnh di sản" },
+    octagon: { img: "assets/amlich-octagon.png", banner: "assets/amlich-banner-octagon.png", cap: "Hình Bát Giác chế độ Hoàng đạo: Mệnh ngày, Giờ tốt & Tuổi xung" }
+  };
+  let curAmLich = "circle";
 
-  function applyTheme(t) {
-    root.setAttribute("data-theme", t);
-    themeIcon.textContent = t === "light" ? "🌙" : "☀️";
-    try { localStorage.setItem("lamhp-theme", t); } catch {}
-  }
-
-  try {
-    const saved = localStorage.getItem("lamhp-theme");
-    if (saved === "light" || saved === "dark") applyTheme(saved);
-  } catch {}
-
-  themeBtn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    applyTheme(next);
+  document.querySelectorAll("[data-amlich]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.amlich;
+      if (!AMLICH_VIEWS[k]) return;
+      curAmLich = k;
+      document.querySelectorAll("[data-amlich]").forEach((b) => b.classList.toggle("active", b.dataset.amlich === k));
+      document.getElementById("amlichImg").src = AMLICH_VIEWS[k].img;
+      document.getElementById("amlichCap").textContent = AMLICH_VIEWS[k].cap;
+    });
   });
 
+  const EXCEL_VIEWS = {
+    dash: { img: "assets/thumb-excel.png", cap: "Chẩn đoán cấu trúc OOXML và tối ưu song song đa nhân (Rust v5.0)" },
+    util: { img: "assets/excel-utilities.png", cap: "Tab 6 Tiện ích Excel 1-click: Tách sheet, trích xuất Media, Unhide All, Gộp file..." },
+    wpf: { img: "assets/excel-wpf.png", cap: "Phiên bản .NET WPF v4.0 tương thích Windows 7 / 8 / 10 / 11" }
+  };
+  let curExcel = "dash";
+
+  document.querySelectorAll("[data-excel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.excel;
+      if (!EXCEL_VIEWS[k]) return;
+      curExcel = k;
+      document.querySelectorAll("[data-excel]").forEach((b) => b.classList.toggle("active", b.dataset.excel === k));
+      document.getElementById("excelImg").src = EXCEL_VIEWS[k].img;
+      document.getElementById("excelCap").textContent = EXCEL_VIEWS[k].cap;
+    });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCap = document.getElementById("lightboxCap");
+
+  function openLightbox(src, cap) {
+    lightboxImg.src = src;
+    lightboxImg.alt = cap;
+    lightboxCap.textContent = cap;
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("amlichZoom").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].banner, AMLICH_VIEWS[curAmLich].cap));
+  document.getElementById("amlichImg").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].banner, AMLICH_VIEWS[curAmLich].cap));
+  document.getElementById("excelZoom").addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
+  document.getElementById("excelImg").addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
+  document.getElementById("renamerZoom").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
+  document.getElementById("renamerImg").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
+
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
   // ------------------------------------------------------------------------
-  // 4. Mobile Menu
+  // 4. Compact VN File Renamer Live Tester
   // ------------------------------------------------------------------------
+  function updateMiniSim() {
+    const raw = document.getElementById("simInput").value.trim();
+    const stripVn = document.getElementById("simVn").checked;
+    const stripSpec = document.getElementById("simSpec").checked;
+    const toLower = document.getElementById("simLower").checked;
+
+    if (!raw) {
+      document.getElementById("simOutput").textContent = "—";
+      return;
+    }
+
+    let base = raw;
+    let ext = "";
+    const dot = raw.lastIndexOf(".");
+    if (dot > 0 && raw.length - dot <= 7) {
+      base = raw.slice(0, dot);
+      ext = raw.slice(dot).toLowerCase();
+    }
+    if (stripVn) {
+      base = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").normalize("NFC");
+    }
+    if (stripSpec) {
+      base = base.replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "");
+    }
+    if (toLower) base = base.toLocaleLowerCase("vi-VN");
+    document.getElementById("simOutput").textContent = (base || "unnamed") + ext;
+  }
+
+  ["simInput", "simVn", "simSpec", "simLower"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", updateMiniSim);
+    document.getElementById(id).addEventListener("change", updateMiniSim);
+  });
+  updateMiniSim();
+
+  // ------------------------------------------------------------------------
+  // 5. Copy Ubuntu Command & Mobile Menu
+  // ------------------------------------------------------------------------
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        btn.textContent = "Đã sao chép ✓";
+        setTimeout(() => { btn.textContent = "Sao chép"; }, 1600);
+      } catch {
+        btn.textContent = "Ctrl + C";
+      }
+    });
+  });
+
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   menuToggle.addEventListener("click", () => {
