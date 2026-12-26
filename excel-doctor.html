@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Doctor (v5.0.0) — Chi tiết tính năng &amp; Tải về · lamhp</title>
+  <meta name="description" content="Chi tiết tính năng và tải Excel Doctor v5.0.0: sửa lỗi file Excel bị nặng giảm 80–95% dung lượng trong 0.23 giây, bộ 6 tiện ích OOXML 1-click, 8 ngôn ngữ, 100% offline." />
+  <link rel="icon" type="image/png" href="assets/logo-excel.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261226-5" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand">
+        <img src="assets/avatar-lamhp.png" alt="Logo lamhp" width="34" height="34" />
+        <div class="brand-text">
+          <strong>lamhp</strong>
+          <span>Phần mềm nhỏ · Miễn phí</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="./">Trang chính</a>
+        <a href="am-lich.html">Âm Lịch Việt Nam</a>
+        <a href="excel-doctor.html" class="active">Excel Doctor</a>
+        <a href="vn-file-renamer.html">VN File Renamer</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Trang dự án ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="./">← Về trang chính</a>
+      <a href="am-lich.html">Âm Lịch Việt Nam</a>
+      <a href="excel-doctor.html">Excel Doctor</a>
+      <a href="vn-file-renamer.html">VN File Renamer</a>
+      <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
+      <a href="netcanvas.html">NetCanvas</a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="container">
+      <div class="back-bar">
+        <a href="./" class="back-link">← Về trang chính</a>
+      </div>
+
+      <article class="detail-card theme-emerald">
+        <div class="detail-header">
+          <div class="sc-brand">
+            <img src="assets/logo-excel.png" alt="Logo Excel Doctor" width="54" height="54" />
+            <div>
+              <div class="sc-title-row">
+                <h1>Excel Doctor</h1>
+                <span class="ver-pill">v5.0.0 · MIT License</span>
+              </div>
+              <p class="sc-sub">Windows 7 / 8 / 10 / 11 · Rust + Slint &amp; .NET WPF · 8 ngôn ngữ · 100% Offline</p>
+            </div>
+          </div>
+
+          <div class="sc-actions">
+            <a href="#tai-ve" class="btn btn-emerald">Tải file cài đặt ↓</a>
+            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
+          </div>
+        </div>
+
+        <p class="sc-lead">
+          Chẩn đoán chính xác nguyên nhân làm file Excel (<code>.xlsx</code> / <code>.xlsm</code>) bị nặng, mở chậm hoặc đơ máy và tối ưu dung lượng giảm 80–95% chỉ trong vài trăm mili-giây. Chạy độc lập 1 file <code>.exe</code> (Portable), <strong>100% offline</strong> và không bao giờ ghi đè file gốc.
+        </p>
+
+        <!-- Full-Width Uncropped 1600x949 Studio Gallery -->
+        <div class="media-bar">
+          <div class="tab-group" role="tablist" aria-label="Chọn giao diện Excel Doctor">
+            <button type="button" class="tab-pill active" role="tab" aria-selected="true" data-src="assets/thumb-excel.png" data-cap="Excel Doctor v5.0 (Rust + Slint) — Chẩn đoán OOXML &amp; Tối ưu file Excel bị nặng">Chẩn đoán &amp; Tối ưu (v5.0)</button>
+            <button type="button" class="tab-pill" role="tab" aria-selected="false" data-src="assets/excel-utilities.png" data-cap="Excel Doctor v5.0 — Tab 6 Tiện ích Excel toàn diện (1-click)">Bộ 6 Tiện ích 1-click</button>
+            <button type="button" class="tab-pill" role="tab" aria-selected="false" data-src="assets/excel-wpf.png" data-cap="Excel Doctor v4.0 (.NET WPF) — Tương thích Windows 7 / 8 / 10 / 11">Bản Win 7–11 (.NET WPF)</button>
+          </div>
+          <button type="button" class="zoom-btn" id="studioZoom">⤢ Phóng to</button>
+        </div>
+
+        <div class="studio-frame">
+          <img id="studioImg" src="assets/thumb-excel.png" alt="Excel Doctor v5.0 — Chẩn đoán OOXML &amp; Tối ưu" />
+        </div>
+
+        <h2 class="detail-sec-title">Tính năng nổi bật</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <strong>4 Chế độ Đề xuất Thông minh</strong>
+            <p><em>An toàn</em>, <em>Cân bằng</em> (nén ảnh 1600px tự giữ nền trong suốt PNG), <em>Siêu nhẹ</em> và <em>Chỉ giữ bảng</em> — dọn Phantom Objects 0×0, Ghost cells, Styles rác, <code>#REF!</code>, <code>printerSettings</code> và OLE.</p>
+          </div>
+          <div class="feature-box">
+            <strong>Nén ảnh đa luồng &amp; Xử lý hàng loạt</strong>
+            <p>Nén song song toàn bộ nhân CPU bằng Rayon / WIC, đọc cấu trúc OOXML vào RAM chạy mượt ngay cả qua ổ mạng LAN, hỗ trợ kéo thả quét cả thư mục.</p>
+          </div>
+          <div class="feature-box">
+            <strong>Bộ 6 Tiện ích Excel 1-click</strong>
+            <p>Tách từng Sheet thành file riêng, trích xuất Media &amp; OLE Embeddings, hiện toàn bộ Sheet ẩn (cả <code>veryHidden</code>), chuyển Công thức → Giá trị, xóa Hyperlinks và gộp nhiều Workbook.</p>
+          </div>
+        </div>
+
+        <h2 class="detail-sec-title">So sánh 2 phiên bản (Đo thực tế trên file mẫu 7.30 MB)</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Bản Rust + Slint (v5.0 — Khuyên dùng)</th>
+                <th>Bản .NET WPF (v4.0 — Hỗ trợ Win 7)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Dung lượng file <code>.exe</code> độc lập</td><td><strong>18.1 MB</strong></td><td>66.6 MB (gói sẵn .NET 6)</td></tr>
+              <tr><td>Thời gian xử lý lõi (<code>--max</code>)</td><td><strong>0.23 – 0.31 giây</strong></td><td>0.65 giây</td></tr>
+              <tr><td>Dung lượng sau tối ưu</td><td><strong>0.96 MB (-86.9%)</strong></td><td>0.87 MB (-88.0%)</td></tr>
+              <tr><td>Hệ điều hành hỗ trợ</td><td>Windows 10 / 11 (64-bit)</td><td>Windows 7 SP1 / 8 / 10 / 11 (64-bit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Download Section -->
+        <div class="dl-panel" id="tai-ve">
+          <div class="dl-panel-head">
+            <h2>Tải file chạy trực tiếp (Portable — không cần cài đặt)</h2>
+            <p>Chọn phiên bản phù hợp với Windows của bạn, nhấp đúp để chạy ngay. Hỗ trợ sẵn 8 ngôn ngữ (ưu tiên Tiếng Việt &amp; English).</p>
+          </div>
+
+          <div class="dl-buttons">
+            <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v5.0-Rust-Win10-11.exe" class="btn btn-emerald">
+              <span>Tải bản Rust v5.0 (Win 10/11)</span><small>18.1 MB</small>
+            </a>
+            <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v4.0-NET-Win7-11.exe" class="btn btn-blue">
+              <span>Tải bản Win 7–11 (.NET v4.0)</span><small>66.6 MB</small>
+            </a>
+            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">
+              Đến trang dự án GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Hồ Phương Lâm (lamhp)</strong> · <a href="mailto:hophuonglam@outlook.com">hophuonglam@outlook.com</a></p>
+      <a href="./">← Về trang chính</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261226-5"></script>
+</body>
+</html>

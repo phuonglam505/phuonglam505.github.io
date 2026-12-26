@@ -2,8 +2,144 @@
   "use strict";
 
   // ------------------------------------------------------------------------
-  // 1. Vietnamese Astronomical Lunar Calendar Engine (UTC+7)
+  // 1. Mobile Menu (shared across homepage & all detail pages)
   // ------------------------------------------------------------------------
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", () => {
+      const open = !mobileMenu.hidden;
+      mobileMenu.hidden = open;
+      menuToggle.setAttribute("aria-expanded", String(!open));
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileMenu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 2. Copy Buttons (used on detail pages like am-lich.html)
+  // ------------------------------------------------------------------------
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        btn.textContent = "Đã sao chép ✓";
+        setTimeout(() => { btn.textContent = "Sao chép"; }, 1600);
+      } catch {
+        btn.textContent = "Ctrl + C";
+      }
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // 3. Lightbox & Studio Preview Switchers (detail pages)
+  // ------------------------------------------------------------------------
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCap = document.getElementById("lightboxCap");
+
+  function openLightbox(src, cap) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = cap || "";
+    if (lightboxCap) lightboxCap.textContent = cap || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if (lightbox) {
+    const closeBtn = document.getElementById("lightboxClose");
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+  }
+
+  // Generic studio gallery switcher (reads data-src / data-cap from tab buttons)
+  const studioImg = document.getElementById("studioImg");
+  const studioZoom = document.getElementById("studioZoom");
+  if (studioImg) {
+    let curSrc = studioImg.getAttribute("src");
+    let curCap = studioImg.getAttribute("alt") || "";
+
+    document.querySelectorAll(".tab-pill[data-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSrc = btn.dataset.src;
+        const nextCap = btn.dataset.cap || btn.textContent.trim();
+        if (!nextSrc || nextSrc === curSrc) return;
+        curSrc = nextSrc;
+        curCap = nextCap;
+        document.querySelectorAll(".tab-pill[data-src]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        studioImg.classList.add("switching");
+        setTimeout(() => {
+          studioImg.src = curSrc;
+          studioImg.alt = curCap;
+          studioImg.classList.remove("switching");
+        }, 120);
+      });
+    });
+
+    studioImg.addEventListener("click", () => openLightbox(curSrc, curCap));
+    if (studioZoom) studioZoom.addEventListener("click", () => openLightbox(curSrc, curCap));
+  }
+
+  // ------------------------------------------------------------------------
+  // 4. Mini Rename Tester (vn-file-renamer.html)
+  // ------------------------------------------------------------------------
+  const simInput = document.getElementById("simInput");
+  if (simInput) {
+    const updateMiniSim = () => {
+      const raw = simInput.value.trim();
+      const stripVn = document.getElementById("simVn").checked;
+      const stripSpec = document.getElementById("simSpec").checked;
+      const toLower = document.getElementById("simLower").checked;
+      const outEl = document.getElementById("simOutput");
+      if (!raw) { outEl.textContent = "—"; return; }
+      let base = raw;
+      let ext = "";
+      const dot = raw.lastIndexOf(".");
+      if (dot > 0 && raw.length - dot <= 7) {
+        base = raw.slice(0, dot);
+        ext = raw.slice(dot).toLowerCase();
+      }
+      if (stripVn) {
+        base = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").normalize("NFC");
+      }
+      if (stripSpec) {
+        base = base.replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "");
+      }
+      if (toLower) base = base.toLocaleLowerCase("vi-VN");
+      outEl.textContent = (base || "unnamed") + ext;
+    };
+    ["simInput", "simVn", "simSpec", "simLower"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateMiniSim);
+        el.addEventListener("change", updateMiniSim);
+      }
+    });
+    updateMiniSim();
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. Vietnamese Astronomical Lunar Calendar Widget (index.html only)
+  // ------------------------------------------------------------------------
+  if (!document.getElementById("calClock")) return;
+
   const PI = Math.PI;
   const TZ = 7;
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -203,15 +339,11 @@
     return out.join(" · ");
   }
 
-  // ------------------------------------------------------------------------
-  // 2. Render Lunar Calendar Widget (Today + Month)
-  // ------------------------------------------------------------------------
   const todayDate = new Date();
   const todayObj = { d: todayDate.getDate(), m: todayDate.getMonth() + 1, y: todayDate.getFullYear() };
   let selected = { ...todayObj };
   let viewYear = todayObj.y;
   let viewMonth = todayObj.m;
-
   const isSameDay = (a, b) => a.d === b.d && a.m === b.m && a.y === b.y;
 
   function renderDayDetail(target) {
@@ -227,24 +359,18 @@
       ? `${wd} · Hôm nay`
       : `${wd}, ${pad2(target.d)}/${pad2(target.m)}/${target.y}`;
     document.getElementById("btnBackToday").hidden = isToday;
-
     document.getElementById("selSolarDay").textContent = pad2(target.d);
     document.getElementById("selSolarMY").textContent = `Tháng ${target.m} năm ${target.y}`;
     document.getElementById("selLunarDay").textContent = pad2(lunar.day);
     document.getElementById("selLunarMY").textContent =
       `Tháng ${lunar.month}${lunar.leap ? " (Nhuận)" : ""} năm ${yearCC}`;
-
     document.getElementById("selCanChi").textContent = `Ngày ${dayCC.text} · Tháng ${monthCC}`;
     document.getElementById("selLucky").textContent = getLuckyHours(dayCC.chiIdx);
 
     const hol = getHoliday(target.d, target.m, lunar.day, lunar.month, lunar.leap);
     const holEl = document.getElementById("selHoliday");
-    if (hol) {
-      holEl.hidden = false;
-      holEl.textContent = `★ ${hol}`;
-    } else {
-      holEl.hidden = true;
-    }
+    if (hol) { holEl.hidden = false; holEl.textContent = `★ ${hol}`; }
+    else { holEl.hidden = true; }
 
     const tLunar = solarToLunar(todayObj.d, todayObj.m, todayObj.y);
     let tetYear = tLunar.year;
@@ -307,7 +433,6 @@
       });
       frag.appendChild(btn);
     }
-
     grid.innerHTML = "";
     grid.appendChild(frag);
   }
@@ -327,25 +452,16 @@
     b.addEventListener("click", () => switchCalTab(b.dataset.caltab));
   });
   document.getElementById("btnBackToday").addEventListener("click", () => {
-    viewYear = todayObj.y;
-    viewMonth = todayObj.m;
-    renderDayDetail(todayObj);
+    viewYear = todayObj.y; viewMonth = todayObj.m; renderDayDetail(todayObj);
   });
   document.getElementById("btnPrevMonth").addEventListener("click", () => {
-    viewMonth--;
-    if (viewMonth < 1) { viewMonth = 12; viewYear--; }
-    renderMonthGrid();
+    viewMonth--; if (viewMonth < 1) { viewMonth = 12; viewYear--; } renderMonthGrid();
   });
   document.getElementById("btnNextMonth").addEventListener("click", () => {
-    viewMonth++;
-    if (viewMonth > 12) { viewMonth = 1; viewYear++; }
-    renderMonthGrid();
+    viewMonth++; if (viewMonth > 12) { viewMonth = 1; viewYear++; } renderMonthGrid();
   });
   document.getElementById("btnMonthToday").addEventListener("click", () => {
-    viewYear = todayObj.y;
-    viewMonth = todayObj.m;
-    renderDayDetail(todayObj);
-    renderMonthGrid();
+    viewYear = todayObj.y; viewMonth = todayObj.m; renderDayDetail(todayObj); renderMonthGrid();
   });
 
   function updateClock() {
@@ -357,149 +473,4 @@
   renderDayDetail(todayObj);
   updateClock();
   setInterval(updateClock, 1000);
-
-  // ------------------------------------------------------------------------
-  // 3. Full-Width Uncropped Studio Preview Switchers & Lightbox
-  // ------------------------------------------------------------------------
-  const AMLICH_VIEWS = {
-    full: { img: "assets/thumb-amlich.png", cap: "Âm Lịch Việt Nam — Lịch Bloc Đầy Đủ (lịch tháng mở rộng, thời tiết 5 ngày & nhắc việc)" },
-    circle: { img: "assets/amlich-banner-circle.png", cap: "Âm Lịch Việt Nam — Hình Tròn Sơn Mài & Đồng Hồ Kim La Mã" },
-    wide: { img: "assets/amlich-banner-wide.png", cap: "Âm Lịch Việt Nam — Bố Cục Ngang 2 Cột & 30 Ảnh Nền Di Sản" },
-    octagon: { img: "assets/amlich-banner-octagon.png", cap: "Âm Lịch Việt Nam — Hình Bát Giác Chế Độ Hoàng Đạo (Mệnh ngày, Giờ tốt, Tuổi xung)" }
-  };
-  let curAmLich = "full";
-  const amlichImg = document.getElementById("amlichImg");
-
-  document.querySelectorAll("[data-amlich]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const k = btn.dataset.amlich;
-      if (!AMLICH_VIEWS[k] || k === curAmLich) return;
-      curAmLich = k;
-      document.querySelectorAll("[data-amlich]").forEach((b) => b.classList.toggle("active", b.dataset.amlich === k));
-      amlichImg.classList.add("switching");
-      setTimeout(() => {
-        amlichImg.src = AMLICH_VIEWS[k].img;
-        amlichImg.alt = AMLICH_VIEWS[k].cap;
-        amlichImg.classList.remove("switching");
-      }, 120);
-    });
-  });
-
-  const EXCEL_VIEWS = {
-    dash: { img: "assets/thumb-excel.png", cap: "Excel Doctor v5.0 (Rust + Slint) — Chẩn đoán cấu trúc OOXML & Tối ưu file Excel bị nặng" },
-    util: { img: "assets/excel-utilities.png", cap: "Excel Doctor v5.0 — Bộ 6 Tiện ích Excel 1-click toàn diện" },
-    wpf: { img: "assets/excel-wpf.png", cap: "Excel Doctor v4.0 (.NET WPF) — Hỗ trợ Windows 7 / 8 / 10 / 11" }
-  };
-  let curExcel = "dash";
-  const excelImg = document.getElementById("excelImg");
-
-  document.querySelectorAll("[data-excel]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const k = btn.dataset.excel;
-      if (!EXCEL_VIEWS[k] || k === curExcel) return;
-      curExcel = k;
-      document.querySelectorAll("[data-excel]").forEach((b) => b.classList.toggle("active", b.dataset.excel === k));
-      excelImg.classList.add("switching");
-      setTimeout(() => {
-        excelImg.src = EXCEL_VIEWS[k].img;
-        excelImg.alt = EXCEL_VIEWS[k].cap;
-        excelImg.classList.remove("switching");
-      }, 120);
-    });
-  });
-
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCap = document.getElementById("lightboxCap");
-
-  function openLightbox(src, cap) {
-    lightboxImg.src = src;
-    lightboxImg.alt = cap;
-    lightboxCap.textContent = cap;
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  document.getElementById("amlichZoom").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].img, AMLICH_VIEWS[curAmLich].cap));
-  amlichImg.addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].img, AMLICH_VIEWS[curAmLich].cap));
-  document.getElementById("excelZoom").addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
-  excelImg.addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
-  document.getElementById("renamerZoom").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
-  document.getElementById("renamerImg").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
-
-  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
-
-  // ------------------------------------------------------------------------
-  // 4. Compact VN File Renamer Live Tester
-  // ------------------------------------------------------------------------
-  function updateMiniSim() {
-    const raw = document.getElementById("simInput").value.trim();
-    const stripVn = document.getElementById("simVn").checked;
-    const stripSpec = document.getElementById("simSpec").checked;
-    const toLower = document.getElementById("simLower").checked;
-
-    if (!raw) {
-      document.getElementById("simOutput").textContent = "—";
-      return;
-    }
-
-    let base = raw;
-    let ext = "";
-    const dot = raw.lastIndexOf(".");
-    if (dot > 0 && raw.length - dot <= 7) {
-      base = raw.slice(0, dot);
-      ext = raw.slice(dot).toLowerCase();
-    }
-    if (stripVn) {
-      base = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").normalize("NFC");
-    }
-    if (stripSpec) {
-      base = base.replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "");
-    }
-    if (toLower) base = base.toLocaleLowerCase("vi-VN");
-    document.getElementById("simOutput").textContent = (base || "unnamed") + ext;
-  }
-
-  ["simInput", "simVn", "simSpec", "simLower"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", updateMiniSim);
-    document.getElementById(id).addEventListener("change", updateMiniSim);
-  });
-  updateMiniSim();
-
-  // ------------------------------------------------------------------------
-  // 5. Copy Ubuntu Command & Mobile Menu
-  // ------------------------------------------------------------------------
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const el = document.getElementById(btn.dataset.copy);
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.textContent.trim());
-        btn.textContent = "Đã sao chép ✓";
-        setTimeout(() => { btn.textContent = "Sao chép"; }, 1600);
-      } catch {
-        btn.textContent = "Ctrl + C";
-      }
-    });
-  });
-
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileMenu = document.getElementById("mobileMenu");
-  menuToggle.addEventListener("click", () => {
-    const open = !mobileMenu.hidden;
-    mobileMenu.hidden = open;
-    menuToggle.setAttribute("aria-expanded", String(!open));
-  });
-  mobileMenu.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => {
-      mobileMenu.hidden = true;
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
 })();
