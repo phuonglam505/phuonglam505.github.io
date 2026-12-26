@@ -1,27 +1,32 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lamhp — Một vài phần mềm nhỏ cho máy tính</title>
-  <meta name="description" content="Góc chia sẻ một vài phần mềm tiện ích miễn phí do Hồ Phương Lâm (lamhp) tự viết: Âm Lịch Việt Nam, Excel Doctor, VN File Renamer, Tiện ích Word &amp; Excel và NetCanvas." />
+  <title>lamhp — Một vài phần mềm nhỏ &amp; Lịch Âm Việt Nam</title>
+  <meta name="description" content="Góc chia sẻ một vài phần mềm miễn phí cho Windows &amp; Ubuntu của Hồ Phương Lâm (lamhp): Âm Lịch Việt Nam, Excel Doctor, VN File Renamer, Tiện ích Word &amp; Excel và NetCanvas — tích hợp xem nhanh Lịch Âm Dương hôm nay." />
   <meta name="author" content="Hồ Phương Lâm" />
-  <meta name="theme-color" content="#0f1218" />
+  <meta name="theme-color" content="#0b0f17" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://phuonglam505.github.io/" />
-  <meta property="og:title" content="lamhp — Một vài phần mềm nhỏ cho máy tính" />
-  <meta property="og:description" content="Tổng hợp vài tiện ích nhỏ miễn phí cho Windows &amp; Ubuntu: Âm Lịch Việt Nam, Excel Doctor, VN File Renamer, Tiện ích Word &amp; Excel và NetCanvas." />
+  <meta property="og:title" content="lamhp — Một vài phần mềm nhỏ &amp; Lịch Âm Việt Nam" />
+  <meta property="og:description" content="Xem nhanh Lịch Âm – Dương Việt Nam (UTC+7) và tải các phần mềm miễn phí của Hồ Phương Lâm: Âm Lịch Việt Nam, Excel Doctor, VN File Renamer..." />
   <meta property="og:image" content="https://phuonglam505.github.io/assets/thumb-amlich.png" />
 
   <link rel="icon" type="image/png" href="assets/avatar-lamhp.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Header -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Modern Glass Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
@@ -40,7 +45,13 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/phuonglam505" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Chuyển giao diện sáng / tối" title="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <a href="https://github.com/phuonglam505" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -57,64 +68,168 @@
   </header>
 
   <main id="top">
-    <!-- Modest Intro -->
-    <section class="intro">
-      <div class="container intro-inner">
-        <div class="intro-head">
-          <img src="assets/avatar-lamhp.png" alt="Hồ Phương Lâm" class="intro-avatar" width="60" height="60" />
-          <div>
-            <h1>Một vài phần mềm nhỏ cho máy tính</h1>
-            <p class="intro-author">Hồ Phương Lâm (lamhp) · Windows &amp; Ubuntu</p>
+    <!-- Hero Bento: Modest Intro + Live Vietnamese Lunar Calendar -->
+    <section class="hero">
+      <div class="container hero-bento">
+        <!-- Left: Modest Personal Intro & Quick Project Links -->
+        <div class="intro-col">
+          <div class="author-pill">
+            <img src="assets/avatar-lamhp.png" alt="Hồ Phương Lâm" width="24" height="24" />
+            <span>Hồ Phương Lâm (lamhp) · Windows &amp; Ubuntu</span>
+          </div>
+
+          <h1>Một vài phần mềm nhỏ<br />cho công việc hằng ngày</h1>
+
+          <p class="intro-desc">
+            Chào bạn, đây là góc nhỏ mình tổng hợp các tiện ích tự viết trong quá trình làm việc văn phòng và dùng máy tính. Tất cả đều gọn nhẹ, miễn phí và công khai mã nguồn — mong sẽ hữu ích với bạn.
+          </p>
+
+          <div class="quick-list" aria-label="Chuyển nhanh đến các dự án">
+            <a href="https://phuonglam505.github.io/AmLichVietNam/" class="q-item q-amlich">
+              <img src="assets/logo-amlich.png" alt="" width="34" height="34" />
+              <div class="q-info">
+                <strong>Âm Lịch Việt Nam</strong>
+                <span>Lịch bloc Desktop · UTC+7 · Thời tiết &amp; nhắc việc</span>
+              </div>
+              <span class="q-ver">v2.4.1</span>
+              <span class="q-arrow">→</span>
+            </a>
+
+            <a href="https://phuonglam505.github.io/excel-doctor/" class="q-item q-excel">
+              <img src="assets/logo-excel.png" alt="" width="34" height="34" />
+              <div class="q-info">
+                <strong>Excel Doctor</strong>
+                <span>Kiểm tra &amp; giảm dung lượng file Excel nặng · 6 tiện ích</span>
+              </div>
+              <span class="q-ver">v5.0.0</span>
+              <span class="q-arrow">→</span>
+            </a>
+
+            <a href="https://phuonglam505.github.io/vn-file-renamer/" class="q-item q-renamer">
+              <img src="assets/logo-renamer.png" alt="" width="34" height="34" />
+              <div class="q-info">
+                <strong>VN File Renamer</strong>
+                <span>Đổi tên tệp &amp; thư mục hàng loạt · 420 KB · Win 7–11</span>
+              </div>
+              <span class="q-ver">v1.0.0</span>
+              <span class="q-arrow">→</span>
+            </a>
           </div>
         </div>
-        <p class="intro-desc">
-          Chào bạn, đây là nơi lưu trữ vài công cụ nhỏ mình tự làm trong quá trình làm việc văn phòng và sử dụng máy tính hằng ngày. Tất cả đều miễn phí, gọn nhẹ và chia sẻ kèm mã nguồn — mong sẽ giúp ích phần nào cho công việc của bạn.
-        </p>
 
-        <!-- Clean Quick-Jump Buttons -->
-        <div class="quick-nav" aria-label="Đi nhanh đến trang giới thiệu dự án">
-          <a href="https://phuonglam505.github.io/AmLichVietNam/" class="q-btn">
-            <img src="assets/logo-amlich.png" alt="" width="22" height="22" />
-            <span>Âm Lịch Việt Nam</span>
-            <span class="arrow">→</span>
-          </a>
-          <a href="https://phuonglam505.github.io/excel-doctor/" class="q-btn">
-            <img src="assets/logo-excel.png" alt="" width="22" height="22" />
-            <span>Excel Doctor</span>
-            <span class="arrow">→</span>
-          </a>
-          <a href="https://phuonglam505.github.io/vn-file-renamer/" class="q-btn">
-            <img src="assets/logo-renamer.png" alt="" width="22" height="22" />
-            <span>VN File Renamer</span>
-            <span class="arrow">→</span>
-          </a>
-        </div>
+        <!-- Right: Modern Vietnamese Lunar Calendar Widget -->
+        <aside class="cal-widget" aria-label="Lịch Âm Dương Việt Nam">
+          <div class="cal-top">
+            <div class="cal-top-left">
+              <span class="cal-dot"></span>
+              <span class="cal-clock" id="calClock">--:--:--</span>
+              <span class="cal-tz">UTC+7</span>
+            </div>
+            <div class="cal-switcher" role="tablist" aria-label="Chế độ xem lịch">
+              <button type="button" class="cal-tab active" role="tab" aria-selected="true" data-caltab="today">Hôm nay</button>
+              <button type="button" class="cal-tab" role="tab" aria-selected="false" data-caltab="month">Lịch tháng</button>
+            </div>
+          </div>
+
+          <!-- View 1: Today / Selected Day Detail -->
+          <div class="cal-pane" id="paneToday">
+            <div class="cal-day-banner">
+              <span class="cal-weekday" id="selWeekday">Đang tải...</span>
+              <button type="button" class="cal-reset-btn" id="btnBackToday" hidden>Về hôm nay</button>
+            </div>
+
+            <div class="cal-split">
+              <div class="cal-half">
+                <span class="cal-kicker">Dương lịch</span>
+                <div class="cal-num" id="selSolarDay">--</div>
+                <div class="cal-sub" id="selSolarMY">Tháng -- / ----</div>
+              </div>
+              <div class="cal-sep" aria-hidden="true"></div>
+              <div class="cal-half cal-lunar">
+                <span class="cal-kicker">Âm lịch Việt Nam</span>
+                <div class="cal-num cal-num-gold" id="selLunarDay">--</div>
+                <div class="cal-sub" id="selLunarMY">Tháng -- năm ----</div>
+              </div>
+            </div>
+
+            <div class="cal-holiday" id="selHoliday" hidden></div>
+
+            <div class="cal-details">
+              <div class="cal-row">
+                <span>Can Chi</span>
+                <strong id="selCanChi">—</strong>
+              </div>
+              <div class="cal-row">
+                <span>Giờ Hoàng đạo</span>
+                <strong id="selLucky">—</strong>
+              </div>
+            </div>
+
+            <div class="cal-countdowns">
+              <div class="cd-pill">
+                <span id="cdTetLabel">Tết Nguyên Đán</span>
+                <strong id="cdTetVal">-- ngày</strong>
+                <small id="cdTetDate">—</small>
+              </div>
+              <div class="cd-pill">
+                <span>Ngày Rằm tới</span>
+                <strong id="cdRamVal">-- ngày</strong>
+                <small id="cdRamDate">—</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Interactive Monthly Solar + Lunar Calendar -->
+          <div class="cal-pane" id="paneMonth" hidden>
+            <div class="month-nav">
+              <button type="button" class="m-btn" id="btnPrevMonth" aria-label="Tháng trước">‹</button>
+              <strong id="monthHeading">Tháng -- / ----</strong>
+              <div class="month-nav-right">
+                <button type="button" class="m-today-btn" id="btnMonthToday">Hôm nay</button>
+                <button type="button" class="m-btn" id="btnNextMonth" aria-label="Tháng sau">›</button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun">CN</span>
+            </div>
+            <div class="cal-grid" id="monthGrid"></div>
+            <div class="month-hint" id="monthSelectedInfo">Nhấp vào một ngày bất kỳ để xem Can Chi &amp; Giờ Hoàng đạo.</div>
+          </div>
+
+          <div class="cal-footer">
+            <span>Muốn ghim lịch này lên màn hình Desktop?</span>
+            <a href="https://phuonglam505.github.io/AmLichVietNam/">Xem bản Desktop →</a>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- 3 Main Projects with Web Pages -->
     <section class="section" id="du-an">
       <div class="container">
-        <div class="section-label">
-          <h2>Các dự án có trang giới thiệu</h2>
-          <p>Bấm vào từng phần mềm để xem chi tiết cách dùng và tải bản mới nhất.</p>
+        <div class="section-head">
+          <div>
+            <h2>Các dự án có trang giới thiệu</h2>
+            <p>Bấm vào từng phần mềm để xem ảnh chụp giao diện, hướng dẫn ngắn và tải bản mới nhất.</p>
+          </div>
         </div>
 
         <div class="project-grid">
-          <!-- Am Lich Viet Nam -->
           <article class="card">
             <a href="https://phuonglam505.github.io/AmLichVietNam/" class="card-thumb">
-              <img src="assets/thumb-amlich.png" alt="Âm Lịch Việt Nam" />
+              <img src="assets/thumb-amlich.png" alt="Âm Lịch Việt Nam" loading="lazy" />
+              <span class="thumb-tag">Win 10/11 &amp; Ubuntu</span>
             </a>
             <div class="card-body">
-              <div class="card-title">
-                <img src="assets/logo-amlich.png" alt="" width="34" height="34" />
+              <div class="card-head">
+                <img src="assets/logo-amlich.png" alt="" width="36" height="36" />
                 <div>
                   <h3>Âm Lịch Việt Nam</h3>
-                  <span class="meta">v2.4.1 · Windows 10/11 &amp; Ubuntu</span>
+                  <span>v2.4.1 · C# .NET 9</span>
                 </div>
               </div>
-              <p>Lịch bloc Âm – Dương đặt gọn trên màn hình Desktop theo múi giờ UTC+7, có xem thời tiết 5 ngày, đổi ngày Âm ↔ Dương, nhắc việc và tùy chọn khung viền truyền thống.</p>
+              <p>Lịch bloc Âm – Dương đặt gọn trên Desktop theo chuẩn UTC+7, có xem thời tiết 5 ngày, đổi ngày Âm ↔ Dương, nhắc việc lịch Âm và nhiều kiểu khung viền Việt Nam.</p>
               <div class="card-actions">
                 <a href="https://phuonglam505.github.io/AmLichVietNam/" class="btn btn-primary btn-sm">Xem giới thiệu →</a>
                 <a href="https://github.com/phuonglam505/AmLichVietNam/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Tải về</a>
@@ -122,20 +237,20 @@
             </div>
           </article>
 
-          <!-- Excel Doctor -->
           <article class="card">
             <a href="https://phuonglam505.github.io/excel-doctor/" class="card-thumb">
-              <img src="assets/thumb-excel.png" alt="Excel Doctor" />
+              <img src="assets/thumb-excel.png" alt="Excel Doctor" loading="lazy" />
+              <span class="thumb-tag">Win 7–11 · 100% Offline</span>
             </a>
             <div class="card-body">
-              <div class="card-title">
-                <img src="assets/logo-excel.png" alt="" width="34" height="34" />
+              <div class="card-head">
+                <img src="assets/logo-excel.png" alt="" width="36" height="36" />
                 <div>
                   <h3>Excel Doctor</h3>
-                  <span class="meta">v5.0.0 · Windows 7–11 · Offline</span>
+                  <span>v5.0.0 · Rust &amp; .NET WPF</span>
                 </div>
               </div>
-              <p>Hỗ trợ kiểm tra nguyên nhân khiến file Excel bị nặng, nén ảnh và dọn rác bên trong file (<code>.xlsx</code>/<code>.xlsm</code>), kèm 6 tiện ích nhỏ như tách sheet, gộp file, hiện sheet ẩn.</p>
+              <p>Kiểm tra nguyên nhân làm file Excel (<code>.xlsx</code>/<code>.xlsm</code>) bị nặng, nén ảnh và dọn rác OOXML an toàn không ghi đè file gốc, kèm 6 tiện ích nhỏ cho Excel.</p>
               <div class="card-actions">
                 <a href="https://phuonglam505.github.io/excel-doctor/" class="btn btn-primary btn-sm">Xem giới thiệu →</a>
                 <a href="https://github.com/phuonglam505/excel-doctor/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Tải về</a>
@@ -143,20 +258,20 @@
             </div>
           </article>
 
-          <!-- VN File Renamer -->
           <article class="card">
             <a href="https://phuonglam505.github.io/vn-file-renamer/" class="card-thumb">
-              <img src="assets/thumb-renamer.png" alt="VN File Renamer" />
+              <img src="assets/thumb-renamer.png" alt="VN File Renamer" loading="lazy" />
+              <span class="thumb-tag">420 KB · Win 7 / Server 2008 / Win 11</span>
             </a>
             <div class="card-body">
-              <div class="card-title">
-                <img src="assets/logo-renamer.png" alt="" width="34" height="34" />
+              <div class="card-head">
+                <img src="assets/logo-renamer.png" alt="" width="36" height="36" />
                 <div>
                   <h3>VN File Renamer</h3>
-                  <span class="meta">v1.0.0 · Win 7 / Server 2008 / Win 11</span>
+                  <span>v1.0.0 · C++ Win32 thuần</span>
                 </div>
               </div>
-              <p>Công cụ đổi tên tệp và thư mục hàng loạt gọn nhẹ (~420 KB, không cần .NET): bỏ dấu tiếng Việt, xóa kí tự đặc biệt, chỉnh hoa/thường, rút gọn tên và có hoàn tác (Undo).</p>
+              <p>Đổi tên tệp và thư mục hàng loạt không cần cài .NET: bỏ dấu tiếng Việt (NFC/NFD), xóa kí tự đặc biệt, chỉnh hoa/thường, rút gọn tên và có hoàn tác (Undo).</p>
               <div class="card-actions">
                 <a href="https://phuonglam505.github.io/vn-file-renamer/" class="btn btn-primary btn-sm">Xem giới thiệu →</a>
                 <a href="https://github.com/phuonglam505/vn-file-renamer/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Tải về</a>
@@ -167,12 +282,14 @@
       </div>
     </section>
 
-    <!-- Other Small Tools (Only Word/Excel Add-in & NetCanvas) -->
-    <section class="section section-muted" id="tien-ich-khac">
+    <!-- Other 2 Small Tools -->
+    <section class="section section-alt" id="tien-ich-khac">
       <div class="container">
-        <div class="section-label">
-          <h2>Một vài tiện ích khác trên GitHub</h2>
-          <p>Các công cụ nhỏ khác hiện đang lưu trực tiếp trên GitHub.</p>
+        <div class="section-head">
+          <div>
+            <h2>Một vài tiện ích khác trên GitHub</h2>
+            <p>Các công cụ nhỏ khác hiện chia sẻ trực tiếp qua trang GitHub Releases.</p>
+          </div>
         </div>
 
         <div class="other-grid">
@@ -181,7 +298,7 @@
               <h3>Tiện ích Word &amp; Excel</h3>
               <code>v202611.05</code>
             </div>
-            <p>Bộ Add-in tiếng Việt hỗ trợ một số thao tác soạn thảo và xử lý dữ liệu nhanh hơn trên Microsoft Word và Microsoft Excel bản Desktop.</p>
+            <p>Bộ Add-in tiếng Việt hỗ trợ một số thao tác soạn thảo và xử lý dữ liệu nhanh hơn cho Microsoft Word và Microsoft Excel bản Desktop.</p>
             <div class="other-foot">
               <span class="tech">Office Add-in · Windows</span>
               <div class="other-links">
@@ -196,7 +313,7 @@
               <h3>NetCanvas</h3>
               <code>v1.0.10</code>
             </div>
-            <p>Ứng dụng vẽ sơ đồ mạng và mặt bằng văn phòng, có kiểm tra thiết bị bằng ping, chia sẻ xem trong mạng LAN và xuất ảnh PNG/PDF.</p>
+            <p>Ứng dụng vẽ sơ đồ mạng và mặt bằng văn phòng, hỗ trợ kiểm tra thiết bị bằng ping, chia sẻ xem trong mạng LAN và xuất ảnh PNG/PDF.</p>
             <div class="other-foot">
               <span class="tech">Electron / JS · Windows</span>
               <div class="other-links">
