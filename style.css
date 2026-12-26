@@ -127,11 +127,13 @@ code {
 .text-btn {
   background: none;
   border: none;
-  padding: 0.2rem 0.4rem;
+  padding: 0.2rem 0.45rem;
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   border-radius: 6px;
 }
@@ -371,16 +373,17 @@ code {
 .cmd-note a { text-decoration: underline; }
 
 /* Media Panel */
-.media-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.65rem; }
+.media-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.65rem; }
 .m-tab {
   font-family: inherit;
-  font-size: 0.77rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.36rem 0.72rem;
+  padding: 0.32rem 0.58rem;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-gray);
   color: var(--text-secondary);
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -394,11 +397,10 @@ code {
   overflow: hidden;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10.5;
+  aspect-ratio: 16 / 9;
 }
-.media-stage-dark { background: #14161a; padding: 0.85rem; }
-.media-stage img { max-height: 100%; width: auto; object-fit: contain; cursor: zoom-in; transition: opacity 0.16s ease; }
-.media-stage:not(.media-stage-dark) img { width: 100%; height: 100%; object-fit: cover; }
+.media-stage-dark { aspect-ratio: auto; height: 340px; background: #14161a; padding: 0.85rem; }
+.media-stage img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: opacity 0.16s ease; }
 
 .media-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.55rem; font-size: 0.78rem; color: var(--text-muted); }
 
