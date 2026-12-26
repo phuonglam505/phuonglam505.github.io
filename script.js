@@ -2,6 +2,36 @@
   "use strict";
 
   // ------------------------------------------------------------------------
+  // 0. Light / Dark Theme Toggle (persisted across all pages)
+  // ------------------------------------------------------------------------
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+
+  function setTheme(theme) {
+    rootEl.setAttribute("data-theme", theme);
+    if (themeIcon) themeIcon.textContent = theme === "light" ? "🌙" : "☀️";
+    if (themeBtn) {
+      themeBtn.title = theme === "light" ? "Chuyển sang giao diện Tối" : "Chuyển sang giao diện Sáng";
+    }
+    try { localStorage.setItem("pl-theme", theme); } catch {}
+  }
+
+  let initialTheme = "dark";
+  try {
+    const saved = localStorage.getItem("pl-theme");
+    if (saved === "light" || saved === "dark") initialTheme = saved;
+  } catch {}
+  setTheme(initialTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      setTheme(next);
+    });
+  }
+
+  // ------------------------------------------------------------------------
   // 1. Mobile Menu (shared across homepage & all detail pages)
   // ------------------------------------------------------------------------
   const menuToggle = document.getElementById("menuToggle");
