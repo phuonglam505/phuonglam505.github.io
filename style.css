@@ -847,7 +847,7 @@ code {
 .rn-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); background: var(--surface-soft); }
 .rn-table tr:last-child td { border-bottom: none; }
 .rn-table .mono { font-family: var(--mono); font-size: 0.8rem; }
-.rn-tag { font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.48rem; border-radius: 6px; background: rgba(230, 194, 101, 0.16); color: var(--gold); }
+.rn-tag { display: inline-block; white-space: nowrap; font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.48rem; border-radius: 6px; background: rgba(230, 194, 101, 0.16); color: var(--gold); }
 .rn-tag-file { background: rgba(59, 130, 246, 0.15); color: var(--sky); }
 .rn-new { color: var(--sky); font-weight: 500; }
 .rn-dup { color: var(--gold); font-weight: 600; }
