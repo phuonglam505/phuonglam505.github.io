@@ -14,12 +14,12 @@
     if (themeBtn) {
       themeBtn.title = theme === "light" ? "Chuyển sang giao diện Tối" : "Chuyển sang giao diện Sáng";
     }
-    try { localStorage.setItem("pl-theme", theme); } catch {}
+    try { localStorage.setItem("pl-theme-v2", theme); } catch {}
   }
 
-  let initialTheme = "dark";
+  let initialTheme = "light";
   try {
-    const saved = localStorage.getItem("pl-theme");
+    const saved = localStorage.getItem("pl-theme-v2");
     if (saved === "light" || saved === "dark") initialTheme = saved;
   } catch {}
   setTheme(initialTheme);
