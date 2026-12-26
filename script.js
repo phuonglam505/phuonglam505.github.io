@@ -359,42 +359,52 @@
   setInterval(updateClock, 1000);
 
   // ------------------------------------------------------------------------
-  // 3. App Preview Tabs & Lightbox
+  // 3. Full-Width Uncropped Studio Preview Switchers & Lightbox
   // ------------------------------------------------------------------------
   const AMLICH_VIEWS = {
-    circle: { img: "assets/amlich-circle.png", banner: "assets/amlich-banner-circle.png", cap: "Hình Tròn tích hợp đồng hồ kim giờ/phút & số La Mã mờ" },
-    full: { img: "assets/amlich-full.png", banner: "assets/thumb-amlich.png", cap: "Chữ nhật Đứng đầy đủ: lịch tháng mở rộng, thời tiết 5 ngày & nhắc việc" },
-    wide: { img: "assets/amlich-wide.png", banner: "assets/amlich-banner-wide.png", cap: "Bố cục Ngang 2 cột gọn gàng cho màn hình rộng & 30 ảnh di sản" },
-    octagon: { img: "assets/amlich-octagon.png", banner: "assets/amlich-banner-octagon.png", cap: "Hình Bát Giác chế độ Hoàng đạo: Mệnh ngày, Giờ tốt & Tuổi xung" }
+    full: { img: "assets/thumb-amlich.png", cap: "Âm Lịch Việt Nam — Lịch Bloc Đầy Đủ (lịch tháng mở rộng, thời tiết 5 ngày & nhắc việc)" },
+    circle: { img: "assets/amlich-banner-circle.png", cap: "Âm Lịch Việt Nam — Hình Tròn Sơn Mài & Đồng Hồ Kim La Mã" },
+    wide: { img: "assets/amlich-banner-wide.png", cap: "Âm Lịch Việt Nam — Bố Cục Ngang 2 Cột & 30 Ảnh Nền Di Sản" },
+    octagon: { img: "assets/amlich-banner-octagon.png", cap: "Âm Lịch Việt Nam — Hình Bát Giác Chế Độ Hoàng Đạo (Mệnh ngày, Giờ tốt, Tuổi xung)" }
   };
-  let curAmLich = "circle";
+  let curAmLich = "full";
+  const amlichImg = document.getElementById("amlichImg");
 
   document.querySelectorAll("[data-amlich]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.dataset.amlich;
-      if (!AMLICH_VIEWS[k]) return;
+      if (!AMLICH_VIEWS[k] || k === curAmLich) return;
       curAmLich = k;
       document.querySelectorAll("[data-amlich]").forEach((b) => b.classList.toggle("active", b.dataset.amlich === k));
-      document.getElementById("amlichImg").src = AMLICH_VIEWS[k].img;
-      document.getElementById("amlichCap").textContent = AMLICH_VIEWS[k].cap;
+      amlichImg.classList.add("switching");
+      setTimeout(() => {
+        amlichImg.src = AMLICH_VIEWS[k].img;
+        amlichImg.alt = AMLICH_VIEWS[k].cap;
+        amlichImg.classList.remove("switching");
+      }, 120);
     });
   });
 
   const EXCEL_VIEWS = {
-    dash: { img: "assets/thumb-excel.png", cap: "Chẩn đoán cấu trúc OOXML và tối ưu song song đa nhân (Rust v5.0)" },
-    util: { img: "assets/excel-utilities.png", cap: "Tab 6 Tiện ích Excel 1-click: Tách sheet, trích xuất Media, Unhide All, Gộp file..." },
-    wpf: { img: "assets/excel-wpf.png", cap: "Phiên bản .NET WPF v4.0 tương thích Windows 7 / 8 / 10 / 11" }
+    dash: { img: "assets/thumb-excel.png", cap: "Excel Doctor v5.0 (Rust + Slint) — Chẩn đoán cấu trúc OOXML & Tối ưu file Excel bị nặng" },
+    util: { img: "assets/excel-utilities.png", cap: "Excel Doctor v5.0 — Bộ 6 Tiện ích Excel 1-click toàn diện" },
+    wpf: { img: "assets/excel-wpf.png", cap: "Excel Doctor v4.0 (.NET WPF) — Hỗ trợ Windows 7 / 8 / 10 / 11" }
   };
   let curExcel = "dash";
+  const excelImg = document.getElementById("excelImg");
 
   document.querySelectorAll("[data-excel]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.dataset.excel;
-      if (!EXCEL_VIEWS[k]) return;
+      if (!EXCEL_VIEWS[k] || k === curExcel) return;
       curExcel = k;
       document.querySelectorAll("[data-excel]").forEach((b) => b.classList.toggle("active", b.dataset.excel === k));
-      document.getElementById("excelImg").src = EXCEL_VIEWS[k].img;
-      document.getElementById("excelCap").textContent = EXCEL_VIEWS[k].cap;
+      excelImg.classList.add("switching");
+      setTimeout(() => {
+        excelImg.src = EXCEL_VIEWS[k].img;
+        excelImg.alt = EXCEL_VIEWS[k].cap;
+        excelImg.classList.remove("switching");
+      }, 120);
     });
   });
 
@@ -414,10 +424,10 @@
     document.body.style.overflow = "";
   }
 
-  document.getElementById("amlichZoom").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].banner, AMLICH_VIEWS[curAmLich].cap));
-  document.getElementById("amlichImg").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].banner, AMLICH_VIEWS[curAmLich].cap));
+  document.getElementById("amlichZoom").addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].img, AMLICH_VIEWS[curAmLich].cap));
+  amlichImg.addEventListener("click", () => openLightbox(AMLICH_VIEWS[curAmLich].img, AMLICH_VIEWS[curAmLich].cap));
   document.getElementById("excelZoom").addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
-  document.getElementById("excelImg").addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
+  excelImg.addEventListener("click", () => openLightbox(EXCEL_VIEWS[curExcel].img, EXCEL_VIEWS[curExcel].cap));
   document.getElementById("renamerZoom").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
   document.getElementById("renamerImg").addEventListener("click", () => openLightbox("assets/thumb-renamer.png", "VN File Renamer v1.0.0 — Xem trước trực tiếp & Hoàn tác 1 chạm"));
 
