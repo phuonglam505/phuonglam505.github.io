@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiện ích Word &amp; Excel (v202611.05) — Chi tiết tính năng &amp; Tải về · phuonglam.io.vn</title>
-  <meta name="description" content="Bộ Add-in tiếng Việt miễn phí cho Microsoft Word và Excel bản Desktop: đọc số thành chữ VI/EN, tạo VietQR, mã vạch/QR, tách họ tên, tách CCCD, đối chiếu bảng và xuất PDF vùng chọn." />
-  <link rel="icon" type="image/png" href="assets/avatar-lamhp.png" />
+  <title>Tiện ích Word &amp; Excel (v202612.10) — Chi tiết tính năng, Hình ảnh &amp; Tải về · phuonglam.io.vn</title>
+  <meta name="description" content="Bộ Add-in tiếng Việt miễn phí phát triển đồng bộ bằng C# (.NET 4.8) cho Microsoft Word và Excel (XLL 15 công thức UDF + IntelliSense): đọc số thành chữ VI/EN, đổi bảng mã TCVN3/VNI, VietQR xem trước trực tiếp, tỷ giá Vietcombank, tra MST, CCCD, địa chỉ cũ–mới, đối chiếu bảng và xuất PDF vùng chọn." />
+  <link rel="icon" type="image/png" href="assets/logo-office.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -58,69 +58,153 @@
       <article class="detail-card theme-emerald">
         <div class="detail-header">
           <div class="sc-brand">
-            <img src="assets/avatar-lamhp.png" alt="Tiện ích Word &amp; Excel" width="54" height="54" />
+            <img src="assets/logo-office.png" alt="Logo Tiện ích Word &amp; Excel" width="54" height="54" />
             <div>
               <div class="sc-title-row">
                 <h1>Tiện ích Word &amp; Excel</h1>
-                <span class="ver-pill">v202611.05</span>
+                <span class="ver-pill">v202612.10 · C# .NET 4.8</span>
               </div>
-              <p class="sc-sub">Microsoft Office Add-in · Windows Desktop</p>
+              <p class="sc-sub">Microsoft Word (COM) &amp; Excel (XLL 32/64-bit) · Windows Desktop · Miễn phí</p>
             </div>
           </div>
 
           <div class="sc-actions">
             <a href="#tai-ve" class="btn btn-emerald">Tải bộ cài đặt ↓</a>
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/blob/main/docs/HUONG-DAN.md" target="_blank" rel="noopener" class="btn btn-glass">Hướng dẫn chi tiết ↗</a>
           </div>
         </div>
 
         <p class="sc-lead">
-          Bộ Add-in tiếng Việt tích hợp trực tiếp lên thanh Ribbon quen thuộc của Microsoft Word và Microsoft Excel bản Desktop — gom gọn những thao tác văn phòng thường gặp như đọc số thành chữ, chuẩn hóa văn bản, tạo VietQR, mã vạch và xử lý dữ liệu hành chính.
+          Phiên bản <strong>v2026.12.10</strong> được phát triển lại đồng bộ hoàn toàn trên nền <strong>C# (.NET Framework 4.8)</strong> từ bộ tính năng ổn định <code>v202611.05</code>: chuyển Excel từ VBA <code>.xlam</code> sang <strong>Excel-DNA <code>.xll</code></strong> hiệu năng cao với <strong>15 công thức UDF có IntelliSense</strong>, nâng cấp toàn bộ giao diện hỗ trợ DPI cao, xem trước VietQR sắc nét trực tiếp và trình cập nhật mới xác thực SHA-256.
         </p>
 
-        <h2 class="detail-sec-title">Tính năng trên Microsoft Word</h2>
-        <div class="feature-grid feature-grid-2">
-          <div class="feature-box">
-            <strong>Chuyển số thành chữ &amp; Chuẩn hóa văn bản</strong>
-            <p>Đọc số tiền bằng tiếng Việt hoặc tiếng Anh kèm tùy chọn đơn vị; chuyển hoa/thường, hoa đầu câu, hoa đầu từ, làm sạch định dạng và đổi bảng mã nhanh.</p>
-          </div>
-          <div class="feature-box">
-            <strong>VietQR, Mã vạch &amp; Dịch vùng chọn</strong>
-            <p>Tạo mã thanh toán VietQR, mã vạch, mã QR chèn trực tiếp vào hợp đồng/chứng từ và hỗ trợ dịch nhanh đoạn văn bản đang chọn.</p>
-          </div>
-        </div>
+        <!-- Visual Feature-by-Feature Showcase -->
+        <div class="story-list">
+          <!-- Visual 1: Word Ribbon -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">01 · Microsoft Word — Thanh Ribbon Tiện ích Word</span>
+                <h2>Đọc số, chuẩn hóa, đổi bảng mã TCVN3/VNI &amp; định dạng hành chính</h2>
+                <p>Tất cả thao tác xử lý văn bản giữ nguyên định dạng từng ký tự (in đậm, nghiêng, màu chữ) và hỗ trợ hoàn tác chuẩn <code>Ctrl+Z</code> của Word.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/office-word-ribbon.png" data-zoom-cap="Thanh Ribbon Tiện ích Word Việt Nam v202612.10 trên Microsoft Word Desktop">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/office-word-ribbon.png" alt="Thanh Ribbon Tiện ích Word Việt Nam" data-zoom-src="assets/office-word-ribbon.png" data-zoom-cap="Thanh Ribbon Tiện ích Word Việt Nam v202612.10 trên Microsoft Word Desktop" />
+            </div>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>Đọc số thành chữ VI / EN</strong>
+                <p>Hỗ trợ 3 đơn vị (<em>Chỉ đọc số, Đồng, Đô la Mỹ</em>), phạm vi ±999.999.999.999.999, chèn gọn trong ngoặc ngay sau số gốc.</p>
+              </div>
+              <div class="story-point">
+                <strong>Đổi bảng mã &amp; Chuẩn hóa văn bản</strong>
+                <p>Chuyển TCVN3 / VNI Windows sang Unicode (UniKey) có xem trước; làm sạch khoảng trắng ẩn, dấu câu và nối dòng copy từ PDF.</p>
+              </div>
+              <div class="story-point">
+                <strong>Định dạng tài liệu &amp; Dịch vùng chọn</strong>
+                <p>Đặt nhanh phông, cỡ chữ, giãn dòng, thụt đầu dòng và lề chuẩn; dịch trực tiếp 12 ngôn ngữ qua Tự động (MyMemory / Google web).</p>
+              </div>
+            </div>
+          </section>
 
-        <h2 class="detail-sec-title">Tính năng trên Microsoft Excel</h2>
-        <div class="feature-grid">
-          <div class="feature-box">
-            <strong>Số, Văn bản &amp; Tỷ giá</strong>
-            <p>Đọc số thành chữ VI/EN, xem tỷ giá, tách họ tên, xóa dấu tiếng Việt, đổi kiểu chữ và làm sạch dữ liệu bảng tính.</p>
-          </div>
-          <div class="feature-box">
-            <strong>Thanh toán &amp; Tra cứu hành chính</strong>
-            <p>Tạo VietQR, tra mã ngân hàng, tạo/xóa mã vạch và mã QR; hỗ trợ tách thông tin CCCD, tra cứu MST và địa chỉ cũ – mới.</p>
-          </div>
-          <div class="feature-box">
-            <strong>Đối chiếu &amp; Xuất báo cáo</strong>
-            <p>Đối chiếu dữ liệu giữa hai bảng tính, xuất PDF vùng chọn và in nhanh đúng vùng dữ liệu cần chia sẻ, kèm lệnh hoàn tác và dịch ngôn ngữ.</p>
-          </div>
+          <!-- Visual 2: Excel Ribbon + 15 UDFs -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">02 · Microsoft Excel — Excel-DNA XLL &amp; 15 hàm công thức UDF</span>
+                <h2>Hiệu năng native không còn phụ thuộc VBA, kèm gợi ý IntelliSense</h2>
+                <p>Thay thế hoàn toàn tệp VBA <code>.xlam</code> cũ bằng tệp <code>.xll</code> tự chứa cho cả Office 64-bit và 32-bit. Gõ <code>=DocSo</code>, <code>=DiaChiMoi</code>, <code>=Dich</code>, <code>=BoDau</code>, <code>=CCCD_TinhThanh</code>... trực tiếp ngay trong ô bảng tính.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/office-excel-ribbon.png" data-zoom-cap="Thanh Ribbon Tiện ích Excel v202612.10 cùng các công thức UDF gốc (=DocSo, =DiaChiMoi, =CCCD_TinhThanh, =BoDau)">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/office-excel-ribbon.png" alt="Thanh Ribbon Tiện ích Excel và công thức UDF" loading="lazy" data-zoom-src="assets/office-excel-ribbon.png" data-zoom-cap="Thanh Ribbon Tiện ích Excel v202612.10 cùng các công thức UDF gốc (=DocSo, =DiaChiMoi, =CCCD_TinhThanh, =BoDau)" />
+            </div>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>15 công thức UDF có IntelliSense</strong>
+                <p><code>DocSo</code>, <code>DocSoEN</code>, <code>DiaChiMoi</code>, <code>DiaChiMoiTrangThai</code>, <code>DiaChiMoiGoiY</code>, <code>Dich</code>, <code>DichTrangThai</code>, <code>KiemTraCCCD</code>, <code>CCCD_GioiTinh</code>, <code>CCCD_NamSinh</code>, <code>CCCD_TinhThanh</code>, <code>BoDau</code>, <code>LamSachText</code>, <code>TachHoDem</code>, <code>TachTen</code>.</p>
+              </div>
+              <div class="story-point">
+                <strong>Tra MST, Địa chỉ cũ–mới &amp; CCCD</strong>
+                <p>Chuyển địa chỉ hành chính ngoại tuyến siêu nhanh (dữ liệu 2026.10.8 + lịch sử 2024–2025); tra MST từ Thongtincongty.vn / MaSoThue có thanh tiến trình &amp; nút Dừng.</p>
+              </div>
+              <div class="story-point">
+                <strong>Đối chiếu hai bảng, Xuất PDF &amp; Hoàn tác</strong>
+                <p>Đối chiếu theo cột khóa (xuất báo cáo 5 sheet) hoặc tô màu ô lệch trực tiếp; xuất PDF/in đúng vùng chọn vừa 1 trang ngang; hoàn tác 20 bước.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Visual 3: VietQR Live Preview -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">03 · Thanh toán VietQR xem trước trực tiếp (SVG sắc nét)</span>
+                <h2>Tìm nhanh ngân hàng, xem trước mã QR, phóng to &amp; sao chép 1 chạm</h2>
+                <p>Dùng chung trên cả Word và Excel: nhập số tiền linh hoạt (<code>50000</code> hoặc <code>50.000</code>), tùy chọn tên chủ tài khoản, lưu tài khoản mặc định và tự động fallback PNG 2× cho Office đời cũ.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/office-vietqr.png" data-zoom-cap="Hộp thoại tạo và xem trước mã VietQR trực tiếp chuẩn Napas 247">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/office-vietqr.png" alt="Hộp thoại tạo và xem trước VietQR" loading="lazy" data-zoom-src="assets/office-vietqr.png" data-zoom-cap="Hộp thoại tạo và xem trước mã VietQR trực tiếp chuẩn Napas 247" />
+            </div>
+          </section>
+
+          <!-- Visual 4: Vietcombank FX Viewer -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">04 · Bảng tỷ giá ngoại tệ Vietcombank (Excel)</span>
+                <h2>Lọc nhanh ngoại tệ và sao chép chuẩn 5 cột vào bảng tính</h2>
+                <p>Tải XML chính thức từ Vietcombank (cache 5 phút), tự làm nổi bật các ngoại tệ chính và cho phép chép dòng chọn (<code>Ctrl+C</code>) hoặc toàn bảng kèm thời điểm công bố.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/office-currency.png" data-zoom-cap="Bảng tỷ giá ngoại tệ Vietcombank trên Tiện ích Excel v202612.10">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/office-currency.png" alt="Bảng tỷ giá ngoại tệ Vietcombank" loading="lazy" data-zoom-src="assets/office-currency.png" data-zoom-cap="Bảng tỷ giá ngoại tệ Vietcombank trên Tiện ích Excel v202612.10" />
+            </div>
+          </section>
+
+          <!-- Visual 5: Unified Setup & Auto-Updater -->
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">05 · Bộ cài tổng hợp &amp; Tự động cập nhật an toàn</span>
+                <h2>Cài 1 chạm không cần quyền Admin, tự nâng cấp từ bản cũ v202611.05</h2>
+                <p>Tự nhận diện Office 64-bit/32-bit, hiển thị trạng thái tiến trình Office theo thời gian thực, tự thay thế tệp <code>.xlam</code> cũ sang <code>.xll</code> và tích hợp kiểm tra cập nhật nền xác thực SHA-256.</p>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/office-setup.png" data-zoom-cap="Bộ cài tổng hợp Tiện ích Word &amp; Excel Việt Nam v202612.10">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/office-setup.png" alt="Bộ cài Tiện ích Word và Excel Việt Nam" loading="lazy" data-zoom-src="assets/office-setup.png" data-zoom-cap="Bộ cài tổng hợp Tiện ích Word &amp; Excel Việt Nam v202612.10" />
+            </div>
+          </section>
         </div>
 
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
-            <h2>Tải bộ cài đặt (v202611.05)</h2>
-            <p>Tải riêng bộ cài cho Excel hoặc Word tùy nhu cầu sử dụng.</p>
+            <h2>Tải bộ cài đặt (v202612.10)</h2>
+            <p>Khuyên dùng <strong>Bộ cài tổng hợp</strong> để chọn cài Word, Excel hoặc cả hai cùng lúc. Hỗ trợ Windows 10/11 (Office 32-bit &amp; 64-bit).</p>
           </div>
 
           <div class="dl-buttons">
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202611.05-Setup.exe" class="btn btn-emerald">
-              <span>Tải Add-in Excel (.exe)</span><small>8.2 MB</small>
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchOffice-202612.10-Setup.exe" class="btn btn-emerald">
+              <span>Tải bộ cài tổng hợp Word + Excel (.exe)</span><small>4.7 MB · Khuyên dùng</small>
             </a>
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202611.05-Setup.exe" class="btn btn-blue">
-              <span>Tải Add-in Word (.exe)</span><small>1.6 MB</small>
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202612.10-Setup.exe" class="btn btn-blue">
+              <span>Tải riêng Add-in Excel (.exe)</span><small>4.5 MB · XLL 32/64-bit</small>
             </a>
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell" target="_blank" rel="noopener" class="btn btn-glass">
-              Đến trang dự án GitHub ↗
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202612.10-Setup.exe" class="btn btn-blue">
+              <span>Tải riêng Add-in Word (.exe)</span><small>1.9 MB · COM AnyCPU</small>
+            </a>
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202612.10.zip" class="btn btn-glass">
+              <span>Mã nguồn C# (.zip)</span><small>1.9 MB</small>
+            </a>
+            <a href="https://github.com/phuonglam505/TienichWordvaExcell/blob/main/docs/HUONG-DAN.md" target="_blank" rel="noopener" class="btn btn-glass">
+              Hướng dẫn sử dụng ↗
             </a>
           </div>
         </div>
