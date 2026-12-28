@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Âm Lịch Việt Nam Online — Lịch Ngày, Lịch Tháng, Lịch Tuần &amp; Thời tiết · phuonglam.io.vn</title>
+  <meta name="description" content="Xem Âm Lịch Việt Nam Online chuẩn múi giờ UTC+7 tại phuonglam.io.vn: bên trái xem Lịch ngày (Dương – Âm, Can Chi, Giờ Hoàng đạo, Thời tiết hôm nay), bên phải xem Lịch tháng &amp; Lịch tuần trực quan." />
+  <meta name="theme-color" content="#f1f4f9" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phuonglam.io.vn/am-lich-online.html" />
+  <meta property="og:title" content="Âm Lịch Việt Nam Online — Lịch Ngày &amp; Lịch Tháng · phuonglam.io.vn" />
+  <meta property="og:description" content="Tra cứu nhanh Lịch Âm – Dương Việt Nam (UTC+7), Can Chi, Giờ Hoàng đạo, Lịch tháng, Lịch tuần và Thời tiết hôm nay." />
+  <meta property="og:image" content="https://phuonglam.io.vn/assets/thumb-amlich.png" />
+
+  <link rel="icon" type="image/png" href="assets/logo-amlich.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=20261228-8" />
+</head>
+<body data-cal-mode="split">
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand">
+        <img src="assets/avatar-lamhp.png" alt="Logo phuonglam.io.vn" width="34" height="34" />
+        <div class="brand-text">
+          <strong>phuonglam<em class="brand-tld">.io.vn</em></strong>
+          <span>Phần mềm nhỏ · Miễn phí</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="./" class="nav-link">Trang chủ</a>
+        <div class="nav-drop" id="navSoftwareDrop">
+          <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">
+            <span>Phần mềm</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="am-lich.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-amlich.png" alt="" width="24" height="24" />
+              <div><strong>Âm Lịch Việt Nam</strong><span>Lịch bloc Âm – Dương Desktop · v2.6.0</span></div>
+            </a>
+            <a href="excel-doctor.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-excel.png" alt="" width="24" height="24" />
+              <div><strong>Excel Doctor</strong><span>Chẩn đoán &amp; giảm dung lượng Excel · v5.0.0</span></div>
+            </a>
+            <a href="tien-ich-office.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-office.png" alt="" width="24" height="24" />
+              <div><strong>Tiện ích Word &amp; Excel</strong><span>Add-in Microsoft Office &amp; WPS · v202701.01</span></div>
+            </a>
+            <a href="vn-file-renamer.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-renamer.png" alt="" width="24" height="24" />
+              <div><strong>VN File Renamer</strong><span>Đổi tên tệp &amp; thư mục hàng loạt · v1.0.0</span></div>
+            </a>
+            <a href="netcanvas.html" class="drop-item" role="menuitem">
+              <span class="drop-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m0 0H5v5m7-5h7v5"/></svg></span>
+              <div><strong>NetCanvas</strong><span>Vẽ sơ đồ mạng &amp; ping LAN · v1.0.10</span></div>
+            </a>
+            <div class="drop-foot">
+              <a href="./#danh-sach">Xem tổng quan tất cả phần mềm →</a>
+            </div>
+          </div>
+        </div>
+        <a href="am-lich-online.html" class="nav-link active" aria-current="page">Âm lịch online</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+        <a href="https://github.com/phuonglam505" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="./">Trang chủ</a>
+      <details class="mob-drop">
+        <summary>
+          <span>Phần mềm</span>
+          <svg class="nav-caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="mob-drop-list">
+          <a href="am-lich.html">Âm Lịch Việt Nam</a>
+          <a href="excel-doctor.html">Excel Doctor</a>
+          <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
+          <a href="vn-file-renamer.html">VN File Renamer</a>
+          <a href="netcanvas.html">NetCanvas</a>
+        </div>
+      </details>
+      <a href="am-lich-online.html" class="active" aria-current="page">Âm lịch online</a>
+      <a href="https://github.com/phuonglam505" target="_blank" rel="noopener">GitHub @phuonglam505 ↗</a>
+    </div>
+  </header>
+
+  <main class="online-main">
+    <div class="container">
+      <!-- Compact Page Header -->
+      <div class="online-head">
+        <div class="online-title-group">
+          <img src="assets/logo-amlich.png" alt="Logo Âm Lịch Việt Nam" width="40" height="40" />
+          <div>
+            <h1>Âm Lịch Việt Nam Online</h1>
+            <p>Tra cứu ngày Âm – Dương chuẩn Việt Nam (UTC+7), Can Chi, Giờ Hoàng đạo &amp; Thời tiết hôm nay</p>
+          </div>
+        </div>
+        <div class="online-head-actions">
+          <div class="cal-clock-pill">
+            <span class="cal-dot"></span>
+            <span class="cal-clock" id="calClock">--:--:--</span>
+            <span class="cal-tz">UTC+7</span>
+          </div>
+          <a href="am-lich.html" class="btn btn-glass btn-sm">Tải bản Desktop →</a>
+        </div>
+      </div>
+
+      <!-- 2-Column Split Layout: Left = Lịch Ngày | Right = Lịch Tháng -->
+      <div class="online-grid">
+        <!-- LEFT COLUMN: Lịch Ngày -->
+        <section class="cal-card online-day-card" id="paneToday" aria-label="Lịch ngày Âm Dương">
+          <div class="online-panel-head">
+            <span class="online-panel-tag">Lịch ngày</span>
+            <div class="day-nav-controls">
+              <button type="button" class="m-btn" id="btnPrevDay" aria-label="Ngày trước" title="Ngày trước">‹</button>
+              <button type="button" class="cal-reset" id="btnBackToday" hidden>Về hôm nay</button>
+              <button type="button" class="m-btn" id="btnNextDay" aria-label="Ngày sau" title="Ngày sau">›</button>
+            </div>
+          </div>
+
+          <div class="cal-bar">
+            <span class="cal-weekday" id="selWeekday">Đang tải...</span>
+          </div>
+
+          <div class="cal-split online-split">
+            <div class="cal-box">
+              <span class="cal-label">Dương lịch</span>
+              <div class="cal-big" id="selSolarDay">--</div>
+              <div class="cal-sub" id="selSolarMY">Tháng -- / ----</div>
+            </div>
+            <div class="cal-divider" aria-hidden="true"></div>
+            <div class="cal-box">
+              <span class="cal-label">Âm lịch Việt Nam</span>
+              <div class="cal-big cal-gold" id="selLunarDay">--</div>
+              <div class="cal-sub" id="selLunarMY">Tháng -- năm ----</div>
+            </div>
+          </div>
+
+          <div class="cal-holiday" id="selHoliday" hidden></div>
+
+          <div class="cal-meta">
+            <div class="cal-row">
+              <span>Can Chi</span>
+              <strong id="selCanChi">—</strong>
+            </div>
+            <div class="cal-row">
+              <span>Giờ Hoàng đạo</span>
+              <strong id="selLucky">—</strong>
+            </div>
+          </div>
+
+          <!-- Live Today's Weather (Open-Meteo + Auto IP/GPS) -->
+          <div class="cal-weather" id="weatherBox" aria-label="Thời tiết hôm nay">
+            <div class="wx-head">
+              <span class="wx-label">Thời tiết hôm nay</span>
+              <div class="wx-controls">
+                <select class="wx-select" id="wxCitySelect" aria-label="Chọn thành phố xem thời tiết">
+                  <option value="hcm">TP. Hồ Chí Minh</option>
+                  <option value="hanoi">Hà Nội</option>
+                  <option value="danang">Đà Nẵng</option>
+                  <option value="haiphong">Hải Phòng</option>
+                  <option value="cantho">Cần Thơ</option>
+                  <option value="hue">Huế</option>
+                  <option value="nhatrang">Nha Trang</option>
+                  <option value="dalat">Đà Lạt</option>
+                  <option value="vungtau">Vũng Tàu</option>
+                  <option value="quynhon">Quy Nhơn</option>
+                  <option value="buonmathuot">Buôn Ma Thuột</option>
+                  <option value="halong">Hạ Long</option>
+                  <option value="vinh">Vinh</option>
+                  <option value="phuquoc">Phú Quốc</option>
+                </select>
+                <button type="button" class="wx-loc-btn" id="wxLocateBtn" title="Tự động định vị thời tiết tại vị trí của bạn" aria-label="Tự động định vị thời tiết tại vị trí của bạn">📍</button>
+              </div>
+            </div>
+            <div class="wx-body" id="wxBody">
+              <div class="wx-main">
+                <span class="wx-icon" id="wxIcon" aria-hidden="true">⛅</span>
+                <div class="wx-temp-wrap">
+                  <strong class="wx-temp" id="wxTemp">--°C</strong>
+                  <span class="wx-desc" id="wxDesc">Đang tải thời tiết...</span>
+                </div>
+              </div>
+              <div class="wx-range" id="wxRange">--° / --°</div>
+            </div>
+            <div class="wx-metrics" id="wxMetrics">
+              <span id="wxFeels">Cảm giác --°C</span>
+              <span id="wxHum">Ẩm --%</span>
+              <span id="wxWind">Gió -- km/h</span>
+              <span id="wxRain">Mưa --%</span>
+            </div>
+          </div>
+
+          <div class="cal-countdown">
+            <div class="cd-box">
+              <span id="cdTetLabel">Tết Nguyên Đán</span>
+              <strong id="cdTetVal">-- ngày</strong>
+              <small id="cdTetDate">—</small>
+            </div>
+            <div class="cd-box">
+              <span>Ngày Rằm tới</span>
+              <strong id="cdRamVal">-- ngày</strong>
+              <small id="cdRamDate">—</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Lịch Tháng + Lịch Tuần -->
+        <section class="cal-card online-month-card" id="paneMonth" aria-label="Lịch tháng Âm Dương">
+          <div class="online-month-top">
+            <div class="online-month-title">
+              <span class="online-panel-tag">Lịch tháng</span>
+              <strong id="monthHeading" class="sr-only">Tháng -- / ----</strong>
+            </div>
+
+            <div class="online-month-controls">
+              <button type="button" class="m-btn" id="btnPrevMonth" aria-label="Tháng trước" title="Tháng trước">‹</button>
+              <select class="cal-select" id="selMonthPick" aria-label="Chọn tháng">
+                <option value="1">Tháng 1</option>
+                <option value="2">Tháng 2</option>
+                <option value="3">Tháng 3</option>
+                <option value="4">Tháng 4</option>
+                <option value="5">Tháng 5</option>
+                <option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option>
+                <option value="8">Tháng 8</option>
+                <option value="9">Tháng 9</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+              <select class="cal-select cal-select-year" id="selYearPick" aria-label="Chọn năm"></select>
+              <button type="button" class="m-today" id="btnMonthToday">Hôm nay</button>
+              <button type="button" class="m-btn" id="btnNextMonth" aria-label="Tháng sau" title="Tháng sau">›</button>
+            </div>
+          </div>
+
+          <div class="cal-wk online-wk" aria-hidden="true">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun">CN</span>
+          </div>
+          <div class="cal-grid online-month-grid" id="monthGrid"></div>
+
+          <div class="cal-legend" aria-label="Chú thích màu">
+            <span><i class="lg-dot lg-today"></i>Hôm nay</span>
+            <span><i class="lg-dot lg-sel"></i>Đang chọn</span>
+            <span><i class="lg-dot lg-spec"></i>Mùng 1 / Rằm</span>
+            <span><i class="lg-dot lg-hol"></i>Ngày lễ</span>
+          </div>
+
+          <!-- Interactive 7-day Week Strip at bottom -->
+          <div class="cal-week-block" aria-label="Lịch tuần Âm Dương">
+            <div class="cal-week-head">
+              <span class="cal-week-title" id="weekLabel">Lịch tuần</span>
+              <div class="cal-week-nav">
+                <button type="button" class="w-btn" id="btnPrevWeek" aria-label="Tuần trước" title="Tuần trước">‹</button>
+                <button type="button" class="w-btn" id="btnNextWeek" aria-label="Tuần sau" title="Tuần sau">›</button>
+              </div>
+            </div>
+            <div class="week-strip" id="weekStrip"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>phuonglam.io.vn</strong> · <a href="mailto:hophuonglam@outlook.com">hophuonglam@outlook.com</a></p>
+      <a href="./">← Về trang chủ</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261228-8"></script>
+</body>
+</html>

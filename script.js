@@ -480,10 +480,29 @@
     }
 
     renderWeekStrip(target);
+    if (isSplitMode) {
+      viewYear = target.y;
+      viewMonth = target.m;
+      renderMonthGrid();
+    }
+  }
+
+  const isSplitMode = document.body.dataset.calMode === "split";
+  const selMonthPick = document.getElementById("selMonthPick");
+  const selYearPick = document.getElementById("selYearPick");
+  if (selYearPick) {
+    const yFrag = document.createDocumentFragment();
+    for (let y = 1900; y <= 2100; y++) {
+      const opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yFrag.appendChild(opt);
+    }
+    selYearPick.appendChild(yFrag);
   }
 
   // ------------------------------------------------------------------------
-  // 5b. Interactive 7-day Week Strip (T2 - CN) inside Hôm nay pane
+  // 5b. Interactive 7-day Week Strip (T2 - CN)
   // ------------------------------------------------------------------------
   const DOW_SHORT = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
@@ -537,6 +556,14 @@
     strip.appendChild(frag);
   }
 
+  function shiftDay(deltaDays) {
+    const dt = new Date(selected.y, selected.m - 1, selected.d + deltaDays);
+    const nextTarget = { d: dt.getDate(), m: dt.getMonth() + 1, y: dt.getFullYear() };
+    viewYear = nextTarget.y;
+    viewMonth = nextTarget.m;
+    renderDayDetail(nextTarget);
+  }
+
   function shiftWeek(deltaDays) {
     const dt = new Date(selected.y, selected.m - 1, selected.d + deltaDays);
     const nextTarget = { d: dt.getDate(), m: dt.getMonth() + 1, y: dt.getFullYear() };
@@ -548,19 +575,29 @@
     renderDayDetail(chosen);
   }
 
+  const btnPrevDay = document.getElementById("btnPrevDay");
+  const btnNextDay = document.getElementById("btnNextDay");
+  if (btnPrevDay) btnPrevDay.addEventListener("click", () => shiftDay(-1));
+  if (btnNextDay) btnNextDay.addEventListener("click", () => shiftDay(1));
+
   const btnPrevWeek = document.getElementById("btnPrevWeek");
   const btnNextWeek = document.getElementById("btnNextWeek");
   if (btnPrevWeek) btnPrevWeek.addEventListener("click", () => shiftWeek(-7));
   if (btnNextWeek) btnNextWeek.addEventListener("click", () => shiftWeek(7));
 
   function renderMonthGrid() {
-    document.getElementById("monthHeading").textContent = `Tháng ${viewMonth} / ${viewYear}`;
+    const heading = document.getElementById("monthHeading");
+    if (heading) heading.textContent = `Tháng ${viewMonth} / ${viewYear}`;
+    if (selMonthPick) selMonthPick.value = String(viewMonth);
+    if (selYearPick) selYearPick.value = String(viewYear);
+
     const first = new Date(viewYear, viewMonth - 1, 1);
     const startOffset = (first.getDay() + 6) % 7;
     const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
     const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
 
     const grid = document.getElementById("monthGrid");
+    if (!grid) return;
     const frag = document.createDocumentFragment();
 
     for (let idx = 0; idx < totalCells; idx++) {
@@ -570,6 +607,7 @@
       const y = cellDate.getFullYear();
       const lunar = solarToLunar(d, m, y);
       const lunarLabel = lunar.day === 1 ? `1/${lunar.month}${lunar.leap ? "N" : ""}` : String(lunar.day);
+      const hol = getHoliday(d, m, lunar.day, lunar.month, lunar.leap);
 
       const btn = document.createElement("button");
       btn.type = "button";
@@ -578,14 +616,16 @@
         m !== viewMonth ? "is-other" : "",
         cellDate.getDay() === 0 ? "is-sun" : "",
         lunar.day === 1 || lunar.day === 15 ? "is-special" : "",
+        hol ? "is-holiday" : "",
         isSameDay({ d, m, y }, todayObj) ? "is-today" : "",
         isSameDay({ d, m, y }, selected) ? "is-selected" : ""
       ].filter(Boolean).join(" ");
+      if (hol) btn.title = hol;
 
       btn.innerHTML = `<span class="d-sol">${d}</span><span class="d-lun">${lunarLabel}</span>`;
       btn.addEventListener("click", () => {
         renderDayDetail({ d, m, y });
-        switchCalTab("today");
+        if (!isSplitMode) switchCalTab("today");
       });
       frag.appendChild(btn);
     }
@@ -594,6 +634,7 @@
   }
 
   function switchCalTab(tab) {
+    if (isSplitMode) return;
     document.querySelectorAll(".seg-btn").forEach((b) => {
       const active = b.dataset.caltab === tab;
       b.classList.toggle("active", active);
@@ -602,6 +643,19 @@
     document.getElementById("paneToday").hidden = tab !== "today";
     document.getElementById("paneMonth").hidden = tab !== "month";
     if (tab === "month") renderMonthGrid();
+  }
+
+  if (selMonthPick) {
+    selMonthPick.addEventListener("change", () => {
+      viewMonth = Number(selMonthPick.value) || viewMonth;
+      renderMonthGrid();
+    });
+  }
+  if (selYearPick) {
+    selYearPick.addEventListener("change", () => {
+      viewYear = Number(selYearPick.value) || viewYear;
+      renderMonthGrid();
+    });
   }
 
   document.querySelectorAll(".seg-btn").forEach((b) => {
