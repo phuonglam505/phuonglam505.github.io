@@ -685,6 +685,212 @@
   setInterval(updateClock, 1000);
 
   // ------------------------------------------------------------------------
+  // 5c. Two-Way Lunar Date Lookup Modal (Solar <-> Lunar)
+  // ------------------------------------------------------------------------
+  const lookupModal = document.getElementById("lookupModal");
+  const btnOpenLookup = document.getElementById("btnOpenLookup");
+  if (lookupModal && btnOpenLookup) {
+    const lkClose = document.getElementById("lookupClose");
+    const lkForm = document.getElementById("lookupForm");
+    const lkDay = document.getElementById("lkDay");
+    const lkMonth = document.getElementById("lkMonth");
+    const lkYear = document.getElementById("lkYear");
+    const lkLeapWrap = document.getElementById("lkLeapWrap");
+    const lkLeap = document.getElementById("lkLeap");
+    const lkLeapHint = document.getElementById("lkLeapHint");
+    const lkError = document.getElementById("lkError");
+    const lkResult = document.getElementById("lkResult");
+    const btnLkToday = document.getElementById("btnLkToday");
+    const btnLkJump = document.getElementById("btnLkJump");
+
+    let lkMode = "s2l"; // "s2l" = Solar -> Lunar, "l2s" = Lunar -> Solar
+    let lkMatchedSolar = null;
+
+    function getLeapMonthOfLunarYear(ly) {
+      for (let m = 1; m <= 12; m++) {
+        const s = lunarToSolar(1, m, ly, true);
+        if (s) {
+          const chk = solarToLunar(s.day, s.month, s.year);
+          if (chk.leap && chk.month === m && chk.year === ly) return m;
+        }
+      }
+      return 0;
+    }
+
+    function updateLeapHint() {
+      if (lkMode !== "l2s") return;
+      const ly = parseInt(lkYear.value, 10);
+      if (Number.isNaN(ly) || ly < 1900 || ly > 2100) {
+        lkLeapHint.textContent = "";
+        return;
+      }
+      const lm = getLeapMonthOfLunarYear(ly);
+      lkLeapHint.textContent = lm > 0
+        ? `(Năm ${ly} nhuận tháng ${lm})`
+        : `(Năm ${ly} không nhuận)`;
+    }
+
+    function fillInputsFromSelected() {
+      if (lkMode === "s2l") {
+        lkDay.max = "31";
+        lkDay.value = String(selected.d);
+        lkMonth.value = String(selected.m);
+        lkYear.value = String(selected.y);
+      } else {
+        const l = solarToLunar(selected.d, selected.m, selected.y);
+        lkDay.max = "30";
+        lkDay.value = String(l.day);
+        lkMonth.value = String(l.month);
+        lkYear.value = String(l.year);
+        lkLeap.checked = Boolean(l.leap);
+        updateLeapHint();
+      }
+    }
+
+    function showLkError(msg) {
+      lkMatchedSolar = null;
+      lkResult.hidden = true;
+      lkError.textContent = msg;
+      lkError.hidden = false;
+    }
+
+    function renderLkResult(sd, sm, sy, lunar) {
+      lkMatchedSolar = { d: sd, m: sm, y: sy };
+      const dayCC = getDayCanChi(lunar.jd);
+      const monthCC = getMonthCanChi(lunar.month, lunar.year);
+      const yearCC = getYearCanChi(lunar.year);
+      const wd = WEEKDAYS[new Date(sy, sm - 1, sd).getDay()];
+      const hol = getHoliday(sd, sm, lunar.day, lunar.month, lunar.leap);
+
+      document.getElementById("lkOutSolar").textContent = `${pad2(sd)}/${pad2(sm)}/${sy}`;
+      document.getElementById("lkOutWeekday").textContent = wd;
+      document.getElementById("lkOutLunar").textContent = `${pad2(lunar.day)}/${pad2(lunar.month)}${lunar.leap ? " (Nhuận)" : ""}`;
+      document.getElementById("lkOutYear").textContent = `Năm ${yearCC} (${lunar.year})`;
+      document.getElementById("lkOutCanChi").textContent = `Ngày ${dayCC.text} · Tháng ${monthCC}`;
+      document.getElementById("lkOutLucky").textContent = getLuckyHours(dayCC.chiIdx);
+
+      const holRow = document.getElementById("lkOutHolRow");
+      if (hol) {
+        holRow.hidden = false;
+        document.getElementById("lkOutHol").textContent = hol;
+      } else {
+        holRow.hidden = true;
+      }
+
+      lkError.hidden = true;
+      lkResult.hidden = false;
+    }
+
+    function runLookup() {
+      const d = parseInt(lkDay.value, 10);
+      const m = parseInt(lkMonth.value, 10);
+      const y = parseInt(lkYear.value, 10);
+      if (Number.isNaN(d) || Number.isNaN(m) || Number.isNaN(y) || y < 1900 || y > 2100) {
+        showLkError("Vui lòng nhập ngày hợp lệ trong khoảng năm 1900 – 2100.");
+        return;
+      }
+
+      if (lkMode === "s2l") {
+        const maxD = new Date(y, m, 0).getDate();
+        if (d < 1 || d > maxD) {
+          showLkError(`Tháng ${m}/${y} Dương lịch chỉ có tối đa ${maxD} ngày.`);
+          return;
+        }
+        const lunar = solarToLunar(d, m, y);
+        renderLkResult(d, m, y, lunar);
+      } else {
+        updateLeapHint();
+        if (d < 1 || d > 30) {
+          showLkError("Ngày Âm lịch phải nằm trong khoảng từ 1 đến 30.");
+          return;
+        }
+        const leap = Boolean(lkLeap.checked);
+        const s = lunarToSolar(d, m, y, leap);
+        if (!s) {
+          const leapM = getLeapMonthOfLunarYear(y);
+          const extra = leapM > 0 ? ` (năm ${y} chỉ nhuận tháng ${leapM})` : ` (năm ${y} không có tháng nhuận)`;
+          showLkError(`Không có tháng ${m} nhuận Âm lịch trong năm ${y}${extra}.`);
+          return;
+        }
+        const chk = solarToLunar(s.day, s.month, s.year);
+        if (chk.day !== d || chk.month !== m || chk.year !== y || chk.leap !== leap) {
+          showLkError(`Tháng ${m}${leap ? " nhuận" : ""} Âm lịch năm ${y} là tháng thiếu (chỉ có 29 ngày).`);
+          return;
+        }
+        renderLkResult(s.day, s.month, s.year, chk);
+      }
+    }
+
+    function setLkMode(mode) {
+      lkMode = mode;
+      lookupModal.querySelectorAll("[data-lktab]").forEach((b) => {
+        const active = b.dataset.lktab === mode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      lkLeapWrap.hidden = mode !== "l2s";
+      fillInputsFromSelected();
+      runLookup();
+    }
+
+    function openLookup() {
+      lookupModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      fillInputsFromSelected();
+      runLookup();
+      lkDay.focus();
+    }
+
+    function closeLookup() {
+      lookupModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    btnOpenLookup.addEventListener("click", openLookup);
+    if (lkClose) lkClose.addEventListener("click", closeLookup);
+    lookupModal.addEventListener("click", (e) => { if (e.target === lookupModal) closeLookup(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lookupModal.hidden) closeLookup(); });
+
+    lookupModal.querySelectorAll("[data-lktab]").forEach((b) => {
+      b.addEventListener("click", () => setLkMode(b.dataset.lktab));
+    });
+
+    lkForm.addEventListener("submit", (e) => { e.preventDefault(); runLookup(); });
+    [lkDay, lkMonth, lkYear, lkLeap].forEach((el) => {
+      el.addEventListener("change", runLookup);
+    });
+    lkYear.addEventListener("input", updateLeapHint);
+
+    if (btnLkToday) {
+      btnLkToday.addEventListener("click", () => {
+        if (lkMode === "s2l") {
+          lkDay.value = String(todayObj.d);
+          lkMonth.value = String(todayObj.m);
+          lkYear.value = String(todayObj.y);
+        } else {
+          const l = solarToLunar(todayObj.d, todayObj.m, todayObj.y);
+          lkDay.value = String(l.day);
+          lkMonth.value = String(l.month);
+          lkYear.value = String(l.year);
+          lkLeap.checked = Boolean(l.leap);
+        }
+        runLookup();
+      });
+    }
+
+    if (btnLkJump) {
+      btnLkJump.addEventListener("click", () => {
+        if (!lkMatchedSolar) return;
+        viewYear = lkMatchedSolar.y;
+        viewMonth = lkMatchedSolar.m;
+        renderDayDetail(lkMatchedSolar);
+        if (!isSplitMode) switchCalTab("today");
+        closeLookup();
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------------
   // 6. Live Today's Weather Widget (Open-Meteo, no API key required)
   // ------------------------------------------------------------------------
   const wxSelect = document.getElementById("wxCitySelect");

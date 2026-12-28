@@ -505,6 +505,21 @@ code {
 #paneToday[hidden], #paneMonth[hidden] { display: none; }
 
 .cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.42rem; }
+.cal-bar-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+.cal-lookup-btn {
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.cal-lookup-btn:hover { background: var(--surface-hover); border-color: var(--gold); }
 .cal-weekday { font-size: 0.84rem; font-weight: 600; }
 .cal-reset { font-family: inherit; font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.58rem; border-radius: 999px; border: 1px solid rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.14); color: var(--sky); cursor: pointer; white-space: nowrap; }
 .cal-reset[hidden] { display: none; }
@@ -855,6 +870,133 @@ code {
 .lg-sel { background: transparent; border: 2px solid var(--gold); }
 .lg-spec { background: var(--gold); }
 .lg-hol { background: var(--red); }
+
+/* Lunar Date Lookup Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 8, 15, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.modal-backdrop[hidden] { display: none; }
+
+.lookup-dialog {
+  width: min(480px, 100%);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  position: relative;
+}
+.lookup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.lookup-head h2 { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+.lookup-head p { margin: 0.18rem 0 0; font-size: 0.77rem; color: var(--muted); }
+.lookup-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lookup-close:hover { background: var(--surface-hover); }
+
+.lookup-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0.85rem; }
+.lookup-tabs .seg-btn { padding: 0.42rem 0.5rem; font-size: 0.8rem; }
+
+.lookup-form { display: flex; flex-direction: column; gap: 0.7rem; }
+.lookup-fields { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.55rem; }
+.lk-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.lk-field span { font-size: 0.73rem; font-weight: 600; color: var(--muted); }
+.lk-field input, .lk-field select {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.6rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+.lk-field input:focus, .lk-field select:focus { outline: 2px solid rgba(59, 130, 246, 0.45); border-color: var(--sky); }
+
+.lookup-leap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.lookup-leap[hidden] { display: none; }
+.lookup-leap input { width: 16px; height: 16px; accent-color: var(--blue); }
+.lookup-leap small { font-size: 0.74rem; color: var(--muted); }
+
+.lookup-submit-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.lookup-submit-row .btn { flex: 1; min-height: 38px; }
+
+.lookup-error {
+  margin-top: 0.8rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 11px;
+  background: rgba(220, 38, 38, 0.11);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  color: var(--red);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.lookup-error[hidden] { display: none; }
+
+.lookup-result {
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: var(--panel-inset);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+.lookup-result[hidden] { display: none; }
+.lk-res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+.lk-res-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.58rem 0.68rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lk-res-box span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }
+.lk-res-box strong { font-size: 1.05rem; font-weight: 800; color: var(--text); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
+.lk-res-lunar strong { color: var(--gold); }
+.lk-res-box small { font-size: 0.74rem; color: var(--muted); }
+
+.lk-res-meta { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.79rem; line-height: 1.45; }
+.lk-res-meta span { color: var(--dim); }
+.lk-res-meta strong { font-weight: 500; color: var(--text); }
+.lk-jump-btn { width: 100%; min-height: 38px; }
 
 /* ==========================================================================
    Homepage Overview List

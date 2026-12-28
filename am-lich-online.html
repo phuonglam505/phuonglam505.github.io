@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-9" />
+  <link rel="stylesheet" href="style.css?v=20261228-10" />
 </head>
 <body data-cal-mode="split">
   <div class="ambient" aria-hidden="true">
@@ -120,6 +120,7 @@
             <span class="cal-clock" id="calClock">--:--:--</span>
             <span class="cal-tz">UTC+7</span>
           </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btnOpenLookup">🔍 Tra cứu ngày âm</button>
           <a href="am-lich.html" class="btn btn-glass btn-sm">Tải bản Desktop →</a>
         </div>
       </div>
@@ -277,6 +278,87 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261228-8"></script>
+  <div class="modal-backdrop" id="lookupModal" hidden role="dialog" aria-modal="true" aria-labelledby="lookupTitle">
+    <div class="lookup-dialog">
+      <div class="lookup-head">
+        <div>
+          <h2 id="lookupTitle">Tra cứu &amp; Đổi ngày Âm – Dương</h2>
+          <p>Tính toán chính xác theo lịch thiên văn Việt Nam (UTC+7 · 1900 – 2100)</p>
+        </div>
+        <button type="button" class="lookup-close" id="lookupClose" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="seg-control lookup-tabs" role="tablist" aria-label="Chiều đổi ngày">
+        <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-lktab="s2l">Dương → Âm lịch</button>
+        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-lktab="l2s">Âm → Dương lịch</button>
+      </div>
+
+      <form class="lookup-form" id="lookupForm">
+        <div class="lookup-fields">
+          <label class="lk-field">
+            <span>Ngày</span>
+            <input type="number" id="lkDay" min="1" max="31" required />
+          </label>
+          <label class="lk-field">
+            <span>Tháng</span>
+            <select id="lkMonth">
+              <option value="1">Tháng 1</option>
+              <option value="2">Tháng 2</option>
+              <option value="3">Tháng 3</option>
+              <option value="4">Tháng 4</option>
+              <option value="5">Tháng 5</option>
+              <option value="6">Tháng 6</option>
+              <option value="7">Tháng 7</option>
+              <option value="8">Tháng 8</option>
+              <option value="9">Tháng 9</option>
+              <option value="10">Tháng 10</option>
+              <option value="11">Tháng 11</option>
+              <option value="12">Tháng 12</option>
+            </select>
+          </label>
+          <label class="lk-field">
+            <span>Năm</span>
+            <input type="number" id="lkYear" min="1900" max="2100" required />
+          </label>
+        </div>
+
+        <label class="lookup-leap" id="lkLeapWrap" hidden>
+          <input type="checkbox" id="lkLeap" />
+          <span>Tháng nhuận (Âm lịch)</span>
+          <small id="lkLeapHint"></small>
+        </label>
+
+        <div class="lookup-submit-row">
+          <button type="submit" class="btn btn-blue btn-sm">Tra cứu ngay</button>
+          <button type="button" class="btn btn-glass btn-sm" id="btnLkToday">Điền hôm nay</button>
+        </div>
+      </form>
+
+      <div class="lookup-error" id="lkError" hidden></div>
+
+      <div class="lookup-result" id="lkResult" hidden>
+        <div class="lk-res-grid">
+          <div class="lk-res-box">
+            <span>Dương lịch</span>
+            <strong id="lkOutSolar">—</strong>
+            <small id="lkOutWeekday">—</small>
+          </div>
+          <div class="lk-res-box lk-res-lunar">
+            <span>Âm lịch Việt Nam</span>
+            <strong id="lkOutLunar">—</strong>
+            <small id="lkOutYear">—</small>
+          </div>
+        </div>
+        <div class="lk-res-meta">
+          <div><span>Can Chi:</span> <strong id="lkOutCanChi">—</strong></div>
+          <div><span>Giờ Hoàng đạo:</span> <strong id="lkOutLucky">—</strong></div>
+          <div id="lkOutHolRow" hidden><span>Ngày lễ:</span> <strong id="lkOutHol">—</strong></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm lk-jump-btn" id="btnLkJump">Xem ngày này trên lịch →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261228-10"></script>
 </body>
 </html>
