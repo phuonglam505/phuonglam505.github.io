@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Âm Lịch Việt Nam Online — Lịch Ngày, Lịch Tháng, Lịch Tuần &amp; Thời tiết · phuonglam.io.vn</title>
-  <meta name="description" content="Xem Âm Lịch Việt Nam Online chuẩn múi giờ UTC+7 tại phuonglam.io.vn: bên trái xem Lịch ngày (Dương – Âm, Can Chi, Giờ Hoàng đạo, Thời tiết hôm nay), bên phải xem Lịch tháng &amp; Lịch tuần trực quan." />
+  <title>Âm Lịch Việt Nam Online — Lịch Ngày, Lịch Tháng &amp; Thời tiết · phuonglam.io.vn</title>
+  <meta name="description" content="Xem Âm Lịch Việt Nam Online chuẩn múi giờ UTC+7 tại phuonglam.io.vn: bên trái xem Lịch ngày (Dương – Âm, Can Chi, Giờ Hoàng đạo, Thời tiết hôm nay), bên phải xem Lịch tháng trực quan." />
   <meta name="theme-color" content="#f1f4f9" />
 
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-8" />
+  <link rel="stylesheet" href="style.css?v=20261228-9" />
 </head>
 <body data-cal-mode="split">
   <div class="ambient" aria-hidden="true">
@@ -224,7 +224,7 @@
           </div>
         </section>
 
-        <!-- RIGHT COLUMN: Lịch Tháng + Lịch Tuần -->
+        <!-- RIGHT COLUMN: Lịch Tháng -->
         <section class="cal-card online-month-card" id="paneMonth" aria-label="Lịch tháng Âm Dương">
           <div class="online-month-top">
             <div class="online-month-title">
@@ -264,18 +264,6 @@
             <span><i class="lg-dot lg-sel"></i>Đang chọn</span>
             <span><i class="lg-dot lg-spec"></i>Mùng 1 / Rằm</span>
             <span><i class="lg-dot lg-hol"></i>Ngày lễ</span>
-          </div>
-
-          <!-- Interactive 7-day Week Strip at bottom -->
-          <div class="cal-week-block" aria-label="Lịch tuần Âm Dương">
-            <div class="cal-week-head">
-              <span class="cal-week-title" id="weekLabel">Lịch tuần</span>
-              <div class="cal-week-nav">
-                <button type="button" class="w-btn" id="btnPrevWeek" aria-label="Tuần trước" title="Tuần trước">‹</button>
-                <button type="button" class="w-btn" id="btnNextWeek" aria-label="Tuần sau" title="Tuần sau">›</button>
-              </div>
-            </div>
-            <div class="week-strip" id="weekStrip"></div>
           </div>
         </section>
       </div>
