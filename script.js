@@ -607,8 +607,64 @@
       phuquoc: { name: "Phú Quốc", lat: 10.2899, lon: 103.9840 }
     };
 
-    const WX_LOC_KEY = "pl-weather-loc-v1";
+    const WX_LOC_KEY = "pl-weather-loc-v2";
     const WX_CACHE_TTL = 15 * 60 * 1000;
+
+    async function fetchJson(url, timeoutMs = 6500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    function cleanPlaceName(raw) {
+      if (!raw || typeof raw !== "string") return "";
+      return raw
+        .trim()
+        .replace(/^Thành phố\s+/i, "TP. ")
+        .replace(/^Tỉnh\s+/i, "");
+    }
+
+    async function reverseGeocodeVi(lat, lon, fallback = "Vị trí của bạn") {
+      try {
+        const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=vi`;
+        const d = await fetchJson(url, 5000);
+        const picked = cleanPlaceName(d.city || d.principalSubdivision || d.locality || "");
+        if (picked) return picked;
+      } catch {}
+      return cleanPlaceName(fallback) || "Vị trí của bạn";
+    }
+
+    async function detectLocationByIp() {
+      // Provider 1: ipwho.is
+      try {
+        const d = await fetchJson("https://ipwho.is/", 5000);
+        if (d && d.success !== false && typeof d.latitude === "number" && typeof d.longitude === "number") {
+          const lat = Number(d.latitude.toFixed(4));
+          const lon = Number(d.longitude.toFixed(4));
+          const name = await reverseGeocodeVi(lat, lon, d.city || d.region || "Vị trí của bạn");
+          return { id: "auto", name, lat, lon, source: "ip" };
+        }
+      } catch {}
+      // Provider 2: geojs.io
+      try {
+        const d = await fetchJson("https://get.geojs.io/v1/ip/geo.json", 5000);
+        const lat = Number(parseFloat(d && d.latitude).toFixed(4));
+        const lon = Number(parseFloat(d && d.longitude).toFixed(4));
+        if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+          const name = await reverseGeocodeVi(lat, lon, (d && (d.city || d.region)) || "Vị trí của bạn");
+          return { id: "auto", name, lat, lon, source: "ip" };
+        }
+      } catch {}
+      return null;
+    }
 
     function describeWmo(code, isDay) {
       const sun = isDay ? "☀️" : "🌙";
@@ -628,14 +684,14 @@
       return { icon: "⛅", text: "Thời tiết ổn định" };
     }
 
-    function ensureGpsOption() {
-      let opt = wxSelect.querySelector('option[value="gps"]');
+    function ensureAutoOption(label) {
+      let opt = wxSelect.querySelector('option[value="auto"]');
       if (!opt) {
         opt = document.createElement("option");
-        opt.value = "gps";
-        opt.textContent = "Vị trí của bạn";
+        opt.value = "auto";
         wxSelect.insertBefore(opt, wxSelect.firstChild);
       }
+      opt.textContent = `📍 ${label || "Vị trí của bạn"}`;
       return opt;
     }
 
@@ -649,7 +705,7 @@
           }
         }
       } catch {}
-      return { id: "hcm", ...CITIES.hcm };
+      return null;
     }
 
     function saveLoc(loc) {
@@ -657,14 +713,18 @@
     }
 
     let currentLoc = loadSavedLoc();
-    if (currentLoc.id === "gps") {
-      ensureGpsOption();
-      wxSelect.value = "gps";
-    } else if (CITIES[currentLoc.id]) {
-      wxSelect.value = currentLoc.id;
-    } else {
-      currentLoc = { id: "hcm", ...CITIES.hcm };
-      wxSelect.value = "hcm";
+    let autoLocSaved = currentLoc && currentLoc.id === "auto" ? currentLoc : null;
+
+    if (currentLoc) {
+      if (currentLoc.id === "auto") {
+        ensureAutoOption(currentLoc.name);
+        wxSelect.value = "auto";
+      } else if (CITIES[currentLoc.id]) {
+        wxSelect.value = currentLoc.id;
+      } else {
+        currentLoc = { id: "hcm", ...CITIES.hcm };
+        wxSelect.value = "hcm";
+      }
     }
 
     function renderWeatherData(data) {
@@ -712,17 +772,11 @@
       document.getElementById("wxDesc").textContent = "Đang cập nhật...";
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=1`;
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        const data = await fetchJson(url, 8000);
         renderWeatherData(data);
         try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch {}
       } catch {
-        clearTimeout(timer);
         document.getElementById("wxIcon").textContent = "☁️";
         document.getElementById("wxTemp").textContent = "--°C";
         document.getElementById("wxDesc").textContent = "Không tải được thời tiết";
@@ -733,9 +787,55 @@
       }
     }
 
+    async function applyAutoLocation(loc) {
+      currentLoc = loc;
+      autoLocSaved = loc;
+      ensureAutoOption(loc.name);
+      wxSelect.value = "auto";
+      saveLoc(loc);
+      await fetchWeather(loc, true);
+    }
+
+    async function locateUser() {
+      if (wxLocateBtn) wxLocateBtn.disabled = true;
+      document.getElementById("wxDesc").textContent = "Đang định vị...";
+
+      const tryBrowserGps = () =>
+        new Promise((resolve, reject) => {
+          if (!navigator.geolocation) { reject(new Error("no-gps")); return; }
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: false,
+            timeout: 5500,
+            maximumAge: 300000
+          });
+        });
+
+      try {
+        const pos = await tryBrowserGps();
+        const lat = Number(pos.coords.latitude.toFixed(4));
+        const lon = Number(pos.coords.longitude.toFixed(4));
+        const name = await reverseGeocodeVi(lat, lon, "Vị trí của bạn");
+        await applyAutoLocation({ id: "auto", name, lat, lon, source: "gps" });
+      } catch {
+        // Automatic fallback to IP geolocation (works even when Windows/browser blocks GPS)
+        const ipLoc = await detectLocationByIp();
+        if (ipLoc) {
+          await applyAutoLocation(ipLoc);
+        } else {
+          if (!currentLoc) currentLoc = { id: "hcm", ...CITIES.hcm };
+          document.getElementById("wxDesc").textContent = "Không lấy được vị trí";
+          setTimeout(() => fetchWeather(currentLoc), 1600);
+        }
+      } finally {
+        if (wxLocateBtn) wxLocateBtn.disabled = false;
+      }
+    }
+
     wxSelect.addEventListener("change", () => {
       const id = wxSelect.value;
-      if (id === "gps" && currentLoc.id === "gps") {
+      if (id === "auto" && autoLocSaved) {
+        currentLoc = autoLocSaved;
+        saveLoc(currentLoc);
         fetchWeather(currentLoc);
         return;
       }
@@ -747,37 +847,24 @@
     });
 
     if (wxLocateBtn) {
-      wxLocateBtn.addEventListener("click", () => {
-        if (!navigator.geolocation) {
-          document.getElementById("wxDesc").textContent = "Trình duyệt không hỗ trợ GPS";
-          return;
-        }
-        wxLocateBtn.disabled = true;
-        document.getElementById("wxDesc").textContent = "Đang xác định vị trí...";
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            wxLocateBtn.disabled = false;
-            currentLoc = {
-              id: "gps",
-              name: "Vị trí của bạn",
-              lat: Number(pos.coords.latitude.toFixed(4)),
-              lon: Number(pos.coords.longitude.toFixed(4))
-            };
-            ensureGpsOption();
-            wxSelect.value = "gps";
-            saveLoc(currentLoc);
-            fetchWeather(currentLoc, true);
-          },
-          () => {
-            wxLocateBtn.disabled = false;
-            document.getElementById("wxDesc").textContent = "Chưa được cấp quyền vị trí";
-            setTimeout(() => fetchWeather(currentLoc), 1800);
-          },
-          { timeout: 8000, maximumAge: 300000 }
-        );
-      });
+      wxLocateBtn.addEventListener("click", locateUser);
     }
 
-    fetchWeather(currentLoc);
+    // Initial load: use saved choice, or auto-detect via IP on first visit
+    if (currentLoc) {
+      fetchWeather(currentLoc);
+    } else {
+      (async () => {
+        document.getElementById("wxDesc").textContent = "Đang định vị...";
+        const ipLoc = await detectLocationByIp();
+        if (ipLoc) {
+          await applyAutoLocation(ipLoc);
+        } else {
+          currentLoc = { id: "hcm", ...CITIES.hcm };
+          wxSelect.value = "hcm";
+          fetchWeather(currentLoc);
+        }
+      })();
+    }
   }
 })();

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-1" />
+  <link rel="stylesheet" href="style.css?v=20261228-2" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -165,18 +165,6 @@
 
             <div class="cal-holiday" id="selHoliday" hidden></div>
 
-            <!-- Interactive 7-day Week Strip (T2 - CN) -->
-            <div class="cal-week-block" aria-label="Lịch tuần Âm Dương">
-              <div class="cal-week-head">
-                <span class="cal-week-title" id="weekLabel">Lịch tuần</span>
-                <div class="cal-week-nav">
-                  <button type="button" class="w-btn" id="btnPrevWeek" aria-label="Tuần trước" title="Tuần trước">‹</button>
-                  <button type="button" class="w-btn" id="btnNextWeek" aria-label="Tuần sau" title="Tuần sau">›</button>
-                </div>
-              </div>
-              <div class="week-strip" id="weekStrip"></div>
-            </div>
-
             <div class="cal-meta">
               <div class="cal-row">
                 <span>Can Chi</span>
@@ -209,7 +197,7 @@
                     <option value="vinh">Vinh</option>
                     <option value="phuquoc">Phú Quốc</option>
                   </select>
-                  <button type="button" class="wx-loc-btn" id="wxLocateBtn" title="Lấy thời tiết tại vị trí hiện tại" aria-label="Lấy thời tiết tại vị trí hiện tại">📍</button>
+                  <button type="button" class="wx-loc-btn" id="wxLocateBtn" title="Tự động định vị thời tiết tại vị trí của bạn" aria-label="Tự động định vị thời tiết tại vị trí của bạn">📍</button>
                 </div>
               </div>
               <div class="wx-body" id="wxBody">
@@ -241,6 +229,18 @@
                 <strong id="cdRamVal">-- ngày</strong>
                 <small id="cdRamDate">—</small>
               </div>
+            </div>
+
+            <!-- Interactive 7-day Week Strip (T2 - CN) at bottom of calendar -->
+            <div class="cal-week-block" aria-label="Lịch tuần Âm Dương">
+              <div class="cal-week-head">
+                <span class="cal-week-title" id="weekLabel">Lịch tuần</span>
+                <div class="cal-week-nav">
+                  <button type="button" class="w-btn" id="btnPrevWeek" aria-label="Tuần trước" title="Tuần trước">‹</button>
+                  <button type="button" class="w-btn" id="btnNextWeek" aria-label="Tuần sau" title="Tuần sau">›</button>
+                </div>
+              </div>
+              <div class="week-strip" id="weekStrip"></div>
             </div>
           </div>
 
@@ -375,6 +375,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261228-1"></script>
+  <script src="script.js?v=20261228-2"></script>
 </body>
 </html>

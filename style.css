@@ -347,9 +347,10 @@ code {
 .cal-holiday { font-size: 0.81rem; font-weight: 600; color: var(--gold); background: rgba(230, 194, 101, 0.12); border: 1px solid rgba(230, 194, 101, 0.26); border-radius: 10px; padding: 0.44rem 0.75rem; margin-bottom: 0.85rem; }
 .cal-holiday[hidden] { display: none; }
 
-/* Interactive 7-day Week Strip (T2 - CN) */
+/* Interactive 7-day Week Strip (T2 - CN) at bottom of calendar */
 .cal-week-block {
-  margin-bottom: 0.85rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0;
   padding: 0.65rem 0.65rem 0.68rem;
   border-radius: 13px;
   background: var(--panel-inset);
@@ -455,7 +456,7 @@ code {
   border-radius: 8px;
   padding: 0.24rem 0.5rem;
   cursor: pointer;
-  max-width: 150px;
+  max-width: 175px;
 }
 .wx-loc-btn {
   width: 28px;
@@ -883,7 +884,7 @@ code {
   .week-cell .w-sol { font-size: 0.78rem; }
   .week-cell .w-lun { font-size: 0.59rem; }
   .cal-weather { padding: 0.65rem 0.68rem; }
-  .wx-select { max-width: 132px; font-size: 0.73rem; }
+  .wx-select { max-width: 148px; font-size: 0.73rem; }
   .wx-temp { font-size: 1.15rem; }
   .wx-metrics { gap: 0.25rem 0.5rem; font-size: 0.71rem; }
   .day-cell { min-height: 38px; padding: 0.28rem 0.05rem; }
