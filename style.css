@@ -1448,5 +1448,10 @@ code {
   .day-cell { min-height: 34px; padding: 0.22rem 0.04rem; }
   .day-cell .d-sol { font-size: 0.76rem; }
   .day-cell .d-lun { font-size: 0.58rem; }
+  .lookup-dialog { padding: 1rem; }
+  .lookup-fields { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.38fr) minmax(0, 0.9fr); gap: 0.4rem; }
+  .lk-field input, .lk-field select { font-size: 0.82rem; padding: 0 0.42rem; }
+  .lk-res-box { padding: 0.48rem 0.52rem; }
+  .lk-res-box strong { font-size: 0.9rem; }
   .sc-actions .btn small, .dl-buttons .btn small { border-left: none; padding-left: 0; font-size: 0.72rem; }
 }
