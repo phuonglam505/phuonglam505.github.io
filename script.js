@@ -32,7 +32,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 1. Mobile Menu (shared across homepage & all detail pages)
+  // 1. Mobile Menu & Software Dropdown (shared across all 6 pages)
   // ------------------------------------------------------------------------
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
@@ -48,6 +48,52 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+  }
+
+  const navDrop = document.getElementById("navSoftwareDrop");
+  if (navDrop) {
+    const dropBtn = navDrop.querySelector(".nav-drop-btn");
+    const setDropOpen = (open) => {
+      navDrop.classList.toggle("is-open", open);
+      if (dropBtn) dropBtn.setAttribute("aria-expanded", String(open));
+    };
+    if (dropBtn) {
+      dropBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setDropOpen(!navDrop.classList.contains("is-open"));
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (navDrop.classList.contains("is-open") && !navDrop.contains(e.target)) {
+        setDropOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navDrop.classList.contains("is-open")) {
+        setDropOpen(false);
+      }
+    });
+  }
+
+  const lunarCard = document.getElementById("lich-am");
+  function pulseLunarCard() {
+    if (!lunarCard) return;
+    lunarCard.classList.remove("cal-pulse");
+    void lunarCard.offsetWidth;
+    lunarCard.classList.add("cal-pulse");
+    setTimeout(() => lunarCard.classList.remove("cal-pulse"), 1300);
+  }
+  if (lunarCard) {
+    document.querySelectorAll("[data-lunar-jump]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        lunarCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        pulseLunarCard();
+      });
+    });
+    if (window.location.hash === "#lich-am") {
+      setTimeout(pulseLunarCard, 250);
+    }
   }
 
   // ------------------------------------------------------------------------

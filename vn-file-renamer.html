@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-5" />
+  <link rel="stylesheet" href="style.css?v=20261228-7" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -27,12 +27,39 @@
         </div>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="./">Trang chủ</a>
-        <a href="am-lich.html">Âm Lịch</a>
-        <a href="excel-doctor.html">Excel Doctor</a>
-        <a href="tien-ich-office.html">Word &amp; Excel</a>
-        <a href="vn-file-renamer.html" class="active" aria-current="page">File Renamer</a>
-        <a href="netcanvas.html">NetCanvas</a>
+        <a href="./" class="nav-link">Trang chủ</a>
+        <div class="nav-drop" id="navSoftwareDrop">
+          <button type="button" class="nav-link nav-drop-btn active" aria-haspopup="true" aria-expanded="false">
+            <span>Phần mềm</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="am-lich.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-amlich.png" alt="" width="24" height="24" />
+              <div><strong>Âm Lịch Việt Nam</strong><span>Lịch bloc Âm – Dương Desktop · v2.6.0</span></div>
+            </a>
+            <a href="excel-doctor.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-excel.png" alt="" width="24" height="24" />
+              <div><strong>Excel Doctor</strong><span>Chẩn đoán &amp; giảm dung lượng Excel · v5.0.0</span></div>
+            </a>
+            <a href="tien-ich-office.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-office.png" alt="" width="24" height="24" />
+              <div><strong>Tiện ích Word &amp; Excel</strong><span>Add-in Microsoft Office &amp; WPS · v202701.01</span></div>
+            </a>
+            <a href="vn-file-renamer.html" class="drop-item active" aria-current="page" role="menuitem">
+              <img src="assets/logo-renamer.png" alt="" width="24" height="24" />
+              <div><strong>VN File Renamer</strong><span>Đổi tên tệp &amp; thư mục hàng loạt · v1.0.0</span></div>
+            </a>
+            <a href="netcanvas.html" class="drop-item" role="menuitem">
+              <span class="drop-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m0 0H5v5m7-5h7v5"/></svg></span>
+              <div><strong>NetCanvas</strong><span>Vẽ sơ đồ mạng &amp; ping LAN · v1.0.10</span></div>
+            </a>
+            <div class="drop-foot">
+              <a href="./#danh-sach">Xem tổng quan tất cả phần mềm →</a>
+            </div>
+          </div>
+        </div>
+        <a href="./#lich-am" class="nav-link">Âm lịch online</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"><span id="themeIcon" aria-hidden="true">🌙</span></button>
@@ -44,12 +71,21 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="./">Trang chủ · Lịch Âm &amp; Thời tiết</a>
-      <a href="am-lich.html">Âm Lịch Việt Nam</a>
-      <a href="excel-doctor.html">Excel Doctor</a>
-      <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
-      <a href="vn-file-renamer.html" class="active" aria-current="page">VN File Renamer</a>
-      <a href="netcanvas.html">NetCanvas</a>
+      <a href="./">Trang chủ</a>
+      <details class="mob-drop" open>
+        <summary class="active">
+          <span>Phần mềm</span>
+          <svg class="nav-caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="mob-drop-list">
+          <a href="am-lich.html">Âm Lịch Việt Nam</a>
+          <a href="excel-doctor.html">Excel Doctor</a>
+          <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
+          <a href="vn-file-renamer.html" class="active" aria-current="page">VN File Renamer</a>
+          <a href="netcanvas.html">NetCanvas</a>
+        </div>
+      </details>
+      <a href="./#lich-am">Âm lịch online</a>
       <a href="https://github.com/phuonglam505" target="_blank" rel="noopener">GitHub @phuonglam505 ↗</a>
     </div>
   </header>
@@ -212,6 +248,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228-2"></script>
+  <script src="script.js?v=20261228-7"></script>
 </body>
 </html>
