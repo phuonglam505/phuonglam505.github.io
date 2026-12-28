@@ -386,7 +386,10 @@ code {
 /* Hero Bento */
 .hero { padding: clamp(2rem, 4.5vw, 3.6rem) 0 clamp(1.8rem, 3.5vw, 2.8rem); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.hero-grid-home { align-items: center; }
 .hero-grid > *, .overview-grid > *, .other-grid > *, .story-points > *, .feature-grid > * { min-width: 0; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.quick-panel { min-width: 0; }
 
 .author-pill {
   display: inline-flex;
@@ -1393,8 +1396,8 @@ code {
   .sc-lead { font-size: 0.9rem; margin-bottom: 1.1rem; }
 
   /* Full-width touch-friendly buttons on small screens — NEVER overflow! */
-  .sc-actions, .dl-buttons { width: 100%; flex-direction: column; align-items: stretch; gap: 0.5rem; }
-  .sc-actions .btn, .dl-buttons .btn {
+  .sc-actions, .dl-buttons, .hero-cta { width: 100%; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .sc-actions .btn, .dl-buttons .btn, .hero-cta .btn {
     width: 100%;
     min-height: 44px;
     padding: 0.66rem 0.92rem;
