@@ -881,6 +881,51 @@ code {
 .dl-panel-head h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
 .dl-panel-head p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .dl-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.dl-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+.dl-group {
+  background: var(--card-bg, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+[data-theme="dark"] .dl-group { background: rgba(15, 23, 42, 0.55); }
+.dl-group-ms { border-top: 3px solid #2563eb; }
+.dl-group-wps { border-top: 3px solid #10b981; }
+.dl-group-head { display: flex; flex-direction: column; gap: 0.25rem; }
+.dl-group-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+}
+.dl-group-ms .dl-group-badge { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.dl-group-wps .dl-group-badge { background: rgba(16, 185, 129, 0.14); color: #059669; }
+[data-theme="dark"] .dl-group-ms .dl-group-badge { color: #60a5fa; }
+[data-theme="dark"] .dl-group-wps .dl-group-badge { color: #34d399; }
+.dl-group-head h3 { margin: 0.15rem 0 0; font-size: 1rem; }
+.dl-group-head p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+.dl-group .dl-buttons { flex-direction: column; align-items: stretch; }
+.dl-group .dl-buttons .btn { width: 100%; justify-content: space-between; }
+.dl-shared {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+@media (max-width: 780px) {
+  .dl-split { grid-template-columns: 1fr; }
+}
 
 .cmd-box { margin-top: 1rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #0f172a; color: #e2e8f0; }
 .cmd-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.48rem 0.85rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.76rem; color: #94a3b8; }
