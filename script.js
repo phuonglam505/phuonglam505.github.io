@@ -432,7 +432,80 @@
         break;
       }
     }
+
+    renderWeekStrip(target);
   }
+
+  // ------------------------------------------------------------------------
+  // 5b. Interactive 7-day Week Strip (T2 - CN) inside Hôm nay pane
+  // ------------------------------------------------------------------------
+  const DOW_SHORT = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+  function getMondayOf(target) {
+    const dt = new Date(target.y, target.m - 1, target.d);
+    const offset = (dt.getDay() + 6) % 7; // Mon=0 .. Sun=6
+    return new Date(target.y, target.m - 1, target.d - offset);
+  }
+
+  function renderWeekStrip(anchor) {
+    const strip = document.getElementById("weekStrip");
+    const labelEl = document.getElementById("weekLabel");
+    if (!strip) return;
+
+    const mon = getMondayOf(anchor);
+    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+    if (labelEl) {
+      labelEl.textContent = `Lịch tuần · ${pad2(mon.getDate())}/${pad2(mon.getMonth() + 1)} – ${pad2(sun.getDate())}/${pad2(sun.getMonth() + 1)}`;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 7; i++) {
+      const cellDate = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+      const d = cellDate.getDate();
+      const m = cellDate.getMonth() + 1;
+      const y = cellDate.getFullYear();
+      const lunar = solarToLunar(d, m, y);
+      const lunarLabel = lunar.day === 1 ? `1/${lunar.month}${lunar.leap ? "N" : ""}` : String(lunar.day);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = [
+        "week-cell",
+        i === 6 ? "is-sun" : "",
+        lunar.day === 1 || lunar.day === 15 ? "is-special" : "",
+        isSameDay({ d, m, y }, todayObj) ? "is-today" : "",
+        isSameDay({ d, m, y }, selected) ? "is-selected" : ""
+      ].filter(Boolean).join(" ");
+      btn.setAttribute("aria-label", `${WEEKDAYS[cellDate.getDay()]} ${pad2(d)}/${pad2(m)}/${y} (${lunar.day}/${lunar.month} Âm lịch)`);
+
+      btn.innerHTML = `<span class="w-dow">${DOW_SHORT[i]}</span><span class="w-sol">${pad2(d)}</span><span class="w-lun">${lunarLabel}</span>`;
+      btn.addEventListener("click", () => {
+        viewYear = y;
+        viewMonth = m;
+        renderDayDetail({ d, m, y });
+      });
+      frag.appendChild(btn);
+    }
+
+    strip.innerHTML = "";
+    strip.appendChild(frag);
+  }
+
+  function shiftWeek(deltaDays) {
+    const dt = new Date(selected.y, selected.m - 1, selected.d + deltaDays);
+    const nextTarget = { d: dt.getDate(), m: dt.getMonth() + 1, y: dt.getFullYear() };
+    const monNext = getMondayOf(nextTarget);
+    const monToday = getMondayOf(todayObj);
+    const chosen = monNext.getTime() === monToday.getTime() ? todayObj : nextTarget;
+    viewYear = chosen.y;
+    viewMonth = chosen.m;
+    renderDayDetail(chosen);
+  }
+
+  const btnPrevWeek = document.getElementById("btnPrevWeek");
+  const btnNextWeek = document.getElementById("btnNextWeek");
+  if (btnPrevWeek) btnPrevWeek.addEventListener("click", () => shiftWeek(-7));
+  if (btnNextWeek) btnNextWeek.addEventListener("click", () => shiftWeek(7));
 
   function renderMonthGrid() {
     document.getElementById("monthHeading").textContent = `Tháng ${viewMonth} / ${viewYear}`;
@@ -510,4 +583,201 @@
   renderDayDetail(todayObj);
   updateClock();
   setInterval(updateClock, 1000);
+
+  // ------------------------------------------------------------------------
+  // 6. Live Today's Weather Widget (Open-Meteo, no API key required)
+  // ------------------------------------------------------------------------
+  const wxSelect = document.getElementById("wxCitySelect");
+  const wxLocateBtn = document.getElementById("wxLocateBtn");
+  if (wxSelect) {
+    const CITIES = {
+      hcm: { name: "TP. Hồ Chí Minh", lat: 10.8231, lon: 106.6297 },
+      hanoi: { name: "Hà Nội", lat: 21.0285, lon: 105.8542 },
+      danang: { name: "Đà Nẵng", lat: 16.0544, lon: 108.2022 },
+      haiphong: { name: "Hải Phòng", lat: 20.8449, lon: 106.6881 },
+      cantho: { name: "Cần Thơ", lat: 10.0452, lon: 105.7469 },
+      hue: { name: "Huế", lat: 16.4637, lon: 107.5909 },
+      nhatrang: { name: "Nha Trang", lat: 12.2388, lon: 109.1967 },
+      dalat: { name: "Đà Lạt", lat: 11.9404, lon: 108.4583 },
+      vungtau: { name: "Vũng Tàu", lat: 10.3460, lon: 107.0843 },
+      quynhon: { name: "Quy Nhơn", lat: 13.7830, lon: 109.2197 },
+      buonmathuot: { name: "Buôn Ma Thuột", lat: 12.6667, lon: 108.0500 },
+      halong: { name: "Hạ Long", lat: 20.9599, lon: 107.0425 },
+      vinh: { name: "Vinh", lat: 18.6796, lon: 105.6813 },
+      phuquoc: { name: "Phú Quốc", lat: 10.2899, lon: 103.9840 }
+    };
+
+    const WX_LOC_KEY = "pl-weather-loc-v1";
+    const WX_CACHE_TTL = 15 * 60 * 1000;
+
+    function describeWmo(code, isDay) {
+      const sun = isDay ? "☀️" : "🌙";
+      const partSun = isDay ? "🌤️" : "☁️";
+      if (code === 0) return { icon: sun, text: isDay ? "Trời quang nắng đẹp" : "Trời quang mây tạnh" };
+      if (code === 1) return { icon: partSun, text: "Ít mây" };
+      if (code === 2) return { icon: "⛅", text: "Có mây rải rác" };
+      if (code === 3) return { icon: "☁️", text: "Nhiều mây" };
+      if (code === 45 || code === 48) return { icon: "🌫️", text: "Có sương mù" };
+      if (code >= 51 && code <= 57) return { icon: "🌦️", text: "Mưa phùn nhẹ" };
+      if (code === 61 || code === 80) return { icon: "🌦️", text: "Mưa rào nhẹ" };
+      if (code === 63 || code === 81) return { icon: "🌧️", text: "Có mưa vừa" };
+      if (code === 65 || code === 82) return { icon: "🌧️", text: "Mưa to" };
+      if (code >= 66 && code <= 67) return { icon: "🌧️", text: "Mưa lạnh" };
+      if (code >= 71 && code <= 77) return { icon: "❄️", text: "Mưa tuyết" };
+      if (code >= 95) return { icon: "⛈️", text: "Mưa dông" };
+      return { icon: "⛅", text: "Thời tiết ổn định" };
+    }
+
+    function ensureGpsOption() {
+      let opt = wxSelect.querySelector('option[value="gps"]');
+      if (!opt) {
+        opt = document.createElement("option");
+        opt.value = "gps";
+        opt.textContent = "Vị trí của bạn";
+        wxSelect.insertBefore(opt, wxSelect.firstChild);
+      }
+      return opt;
+    }
+
+    function loadSavedLoc() {
+      try {
+        const raw = localStorage.getItem(WX_LOC_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.lat === "number" && typeof parsed.lon === "number") {
+            return parsed;
+          }
+        }
+      } catch {}
+      return { id: "hcm", ...CITIES.hcm };
+    }
+
+    function saveLoc(loc) {
+      try { localStorage.setItem(WX_LOC_KEY, JSON.stringify(loc)); } catch {}
+    }
+
+    let currentLoc = loadSavedLoc();
+    if (currentLoc.id === "gps") {
+      ensureGpsOption();
+      wxSelect.value = "gps";
+    } else if (CITIES[currentLoc.id]) {
+      wxSelect.value = currentLoc.id;
+    } else {
+      currentLoc = { id: "hcm", ...CITIES.hcm };
+      wxSelect.value = "hcm";
+    }
+
+    function renderWeatherData(data) {
+      const cur = data.current || {};
+      const daily = data.daily || {};
+      const info = describeWmo(cur.weather_code, cur.is_day !== 0);
+
+      document.getElementById("wxIcon").textContent = info.icon;
+      document.getElementById("wxTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+      document.getElementById("wxDesc").textContent = info.text;
+
+      const tMin = Array.isArray(daily.temperature_2m_min) ? Math.round(daily.temperature_2m_min[0]) : "--";
+      const tMax = Array.isArray(daily.temperature_2m_max) ? Math.round(daily.temperature_2m_max[0]) : "--";
+      document.getElementById("wxRange").textContent = `${tMin}° / ${tMax}°`;
+
+      const feels = typeof cur.apparent_temperature === "number" ? Math.round(cur.apparent_temperature) : "--";
+      const hum = typeof cur.relative_humidity_2m === "number" ? Math.round(cur.relative_humidity_2m) : "--";
+      const wind = typeof cur.wind_speed_10m === "number" ? Math.round(cur.wind_speed_10m) : "--";
+      const rain = Array.isArray(daily.precipitation_probability_max) && daily.precipitation_probability_max[0] != null
+        ? Math.round(daily.precipitation_probability_max[0])
+        : 0;
+
+      document.getElementById("wxMetrics").innerHTML =
+        `<span>Cảm giác ${feels}°C</span>` +
+        `<span>Ẩm ${hum}%</span>` +
+        `<span>Gió ${wind} km/h</span>` +
+        `<span>Mưa ${rain}%</span>`;
+    }
+
+    async function fetchWeather(loc, force = false) {
+      const cacheKey = `pl-wx-${loc.lat.toFixed(2)}-${loc.lon.toFixed(2)}`;
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && Date.now() - parsed.ts < WX_CACHE_TTL) {
+              renderWeatherData(parsed.data);
+              return;
+            }
+          }
+        } catch {}
+      }
+
+      document.getElementById("wxDesc").textContent = "Đang cập nhật...";
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=1`;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderWeatherData(data);
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch {}
+      } catch {
+        clearTimeout(timer);
+        document.getElementById("wxIcon").textContent = "☁️";
+        document.getElementById("wxTemp").textContent = "--°C";
+        document.getElementById("wxDesc").textContent = "Không tải được thời tiết";
+        document.getElementById("wxMetrics").innerHTML =
+          `<span>Kiểm tra kết nối mạng</span> <button type="button" class="wx-retry" id="wxRetryBtn">Thử lại</button>`;
+        const retry = document.getElementById("wxRetryBtn");
+        if (retry) retry.addEventListener("click", () => fetchWeather(currentLoc, true));
+      }
+    }
+
+    wxSelect.addEventListener("change", () => {
+      const id = wxSelect.value;
+      if (id === "gps" && currentLoc.id === "gps") {
+        fetchWeather(currentLoc);
+        return;
+      }
+      const city = CITIES[id];
+      if (!city) return;
+      currentLoc = { id, ...city };
+      saveLoc(currentLoc);
+      fetchWeather(currentLoc);
+    });
+
+    if (wxLocateBtn) {
+      wxLocateBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          document.getElementById("wxDesc").textContent = "Trình duyệt không hỗ trợ GPS";
+          return;
+        }
+        wxLocateBtn.disabled = true;
+        document.getElementById("wxDesc").textContent = "Đang xác định vị trí...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            wxLocateBtn.disabled = false;
+            currentLoc = {
+              id: "gps",
+              name: "Vị trí của bạn",
+              lat: Number(pos.coords.latitude.toFixed(4)),
+              lon: Number(pos.coords.longitude.toFixed(4))
+            };
+            ensureGpsOption();
+            wxSelect.value = "gps";
+            saveLoc(currentLoc);
+            fetchWeather(currentLoc, true);
+          },
+          () => {
+            wxLocateBtn.disabled = false;
+            document.getElementById("wxDesc").textContent = "Chưa được cấp quyền vị trí";
+            setTimeout(() => fetchWeather(currentLoc), 1800);
+          },
+          { timeout: 8000, maximumAge: 300000 }
+        );
+      });
+    }
+
+    fetchWeather(currentLoc);
+  }
 })();

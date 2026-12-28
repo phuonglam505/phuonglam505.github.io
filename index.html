@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>phuonglam.io.vn — Phần mềm tiện ích nhỏ &amp; Lịch Âm Việt Nam</title>
-  <meta name="description" content="Góc chia sẻ một vài phần mềm miễn phí cho Windows &amp; Ubuntu tại phuonglam.io.vn (Hồ Phương Lâm): Âm Lịch Việt Nam, Excel Doctor, VN File Renamer, Tiện ích Word &amp; Excel và NetCanvas — tích hợp xem Lịch Âm Dương hôm nay." />
-  <meta name="author" content="Hồ Phương Lâm" />
+  <meta name="description" content="Góc chia sẻ một vài phần mềm miễn phí cho Windows &amp; Ubuntu tại phuonglam.io.vn: Âm Lịch Việt Nam, Excel Doctor, VN File Renamer, Tiện ích Word &amp; Excel và NetCanvas — tích hợp xem Lịch Âm Dương, lịch tuần và thời tiết hôm nay." />
+  <meta name="author" content="phuonglam.io.vn" />
   <meta name="theme-color" content="#f1f4f9" />
 
   <meta property="og:type" content="website" />
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261226-12" />
+  <link rel="stylesheet" href="style.css?v=20261228-1" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -77,7 +77,7 @@
         <div class="intro-col">
           <div class="author-pill">
             <img src="assets/avatar-lamhp.png" alt="" width="22" height="22" />
-            <span>Hồ Phương Lâm · phuonglam.io.vn</span>
+            <span>phuonglam.io.vn · Phần mềm miễn phí</span>
           </div>
 
           <h1>Một vài phần mềm nhỏ<br />cho công việc hằng ngày</h1>
@@ -165,6 +165,18 @@
 
             <div class="cal-holiday" id="selHoliday" hidden></div>
 
+            <!-- Interactive 7-day Week Strip (T2 - CN) -->
+            <div class="cal-week-block" aria-label="Lịch tuần Âm Dương">
+              <div class="cal-week-head">
+                <span class="cal-week-title" id="weekLabel">Lịch tuần</span>
+                <div class="cal-week-nav">
+                  <button type="button" class="w-btn" id="btnPrevWeek" aria-label="Tuần trước" title="Tuần trước">‹</button>
+                  <button type="button" class="w-btn" id="btnNextWeek" aria-label="Tuần sau" title="Tuần sau">›</button>
+                </div>
+              </div>
+              <div class="week-strip" id="weekStrip"></div>
+            </div>
+
             <div class="cal-meta">
               <div class="cal-row">
                 <span>Can Chi</span>
@@ -173,6 +185,48 @@
               <div class="cal-row">
                 <span>Giờ Hoàng đạo</span>
                 <strong id="selLucky">—</strong>
+              </div>
+            </div>
+
+            <!-- Live Today's Weather (Open-Meteo) -->
+            <div class="cal-weather" id="weatherBox" aria-label="Thời tiết hôm nay">
+              <div class="wx-head">
+                <span class="wx-label">Thời tiết hôm nay</span>
+                <div class="wx-controls">
+                  <select class="wx-select" id="wxCitySelect" aria-label="Chọn thành phố xem thời tiết">
+                    <option value="hcm">TP. Hồ Chí Minh</option>
+                    <option value="hanoi">Hà Nội</option>
+                    <option value="danang">Đà Nẵng</option>
+                    <option value="haiphong">Hải Phòng</option>
+                    <option value="cantho">Cần Thơ</option>
+                    <option value="hue">Huế</option>
+                    <option value="nhatrang">Nha Trang</option>
+                    <option value="dalat">Đà Lạt</option>
+                    <option value="vungtau">Vũng Tàu</option>
+                    <option value="quynhon">Quy Nhơn</option>
+                    <option value="buonmathuot">Buôn Ma Thuột</option>
+                    <option value="halong">Hạ Long</option>
+                    <option value="vinh">Vinh</option>
+                    <option value="phuquoc">Phú Quốc</option>
+                  </select>
+                  <button type="button" class="wx-loc-btn" id="wxLocateBtn" title="Lấy thời tiết tại vị trí hiện tại" aria-label="Lấy thời tiết tại vị trí hiện tại">📍</button>
+                </div>
+              </div>
+              <div class="wx-body" id="wxBody">
+                <div class="wx-main">
+                  <span class="wx-icon" id="wxIcon" aria-hidden="true">⛅</span>
+                  <div class="wx-temp-wrap">
+                    <strong class="wx-temp" id="wxTemp">--°C</strong>
+                    <span class="wx-desc" id="wxDesc">Đang tải thời tiết...</span>
+                  </div>
+                </div>
+                <div class="wx-range" id="wxRange">--° / --°</div>
+              </div>
+              <div class="wx-metrics" id="wxMetrics">
+                <span id="wxFeels">Cảm giác --°C</span>
+                <span id="wxHum">Ẩm --%</span>
+                <span id="wxWind">Gió -- km/h</span>
+                <span id="wxRain">Mưa --%</span>
               </div>
             </div>
 
@@ -314,13 +368,13 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>
-        <strong>Hồ Phương Lâm · phuonglam.io.vn</strong> · Góp ý hoặc báo lỗi xin gửi về
+        <strong>phuonglam.io.vn</strong> · Góp ý hoặc báo lỗi xin gửi về
         <a href="mailto:hophuonglam@outlook.com">hophuonglam@outlook.com</a>
       </p>
       <a href="https://github.com/phuonglam505" target="_blank" rel="noopener">GitHub @phuonglam505</a>
     </div>
   </footer>
 
-  <script src="script.js?v=20261226-10"></script>
+  <script src="script.js?v=20261228-1"></script>
 </body>
 </html>
