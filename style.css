@@ -1001,6 +1001,28 @@ code {
 .lk-res-meta strong { font-weight: 500; color: var(--text); }
 .lk-jump-btn { width: 100%; min-height: 38px; }
 
+/* WebApp (PWA) Standalone Desktop Mode & Install Guide */
+.pwa-only-btn { display: none; }
+.pwa-help-body { font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 0.9rem; }
+.pwa-help-body p { margin: 0 0 0.65rem; }
+.pwa-steps { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.48rem; }
+.pwa-steps strong { color: var(--text); }
+
+@media (display-mode: standalone) {
+  body[data-cal-mode="split"] .navbar,
+  body[data-cal-mode="split"] .footer,
+  body[data-cal-mode="split"] .online-desktop-link,
+  body[data-cal-mode="split"] #btnInstallPwa { display: none !important; }
+  body[data-cal-mode="split"] .pwa-only-btn { display: grid; }
+  body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.4rem; }
+}
+html.is-pwa-standalone body[data-cal-mode="split"] .navbar,
+html.is-pwa-standalone body[data-cal-mode="split"] .footer,
+html.is-pwa-standalone body[data-cal-mode="split"] .online-desktop-link,
+html.is-pwa-standalone body[data-cal-mode="split"] #btnInstallPwa { display: none !important; }
+html.is-pwa-standalone body[data-cal-mode="split"] .pwa-only-btn { display: grid; }
+html.is-pwa-standalone body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.4rem; }
+
 /* ==========================================================================
    Homepage Overview List
    ========================================================================== */

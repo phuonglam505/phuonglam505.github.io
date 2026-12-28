@@ -6,6 +6,10 @@
   <title>Âm Lịch Việt Nam Online — Lịch Ngày, Lịch Tháng &amp; Thời tiết · phuonglam.io.vn</title>
   <meta name="description" content="Xem Âm Lịch Việt Nam Online chuẩn múi giờ UTC+7 tại phuonglam.io.vn: bên trái xem Lịch ngày (Dương – Âm, Can Chi, Giờ Hoàng đạo, Thời tiết hôm nay), bên phải xem Lịch tháng trực quan." />
   <meta name="theme-color" content="#f1f4f9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Âm Lịch VN" />
+  <link rel="manifest" href="manifest-amlich.json?v=20261228-13" />
+  <link rel="apple-touch-icon" href="assets/icon-amlich-192.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://phuonglam.io.vn/am-lich-online.html" />
@@ -18,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-11" />
+  <link rel="stylesheet" href="style.css?v=20261228-13" />
 </head>
 <body data-cal-mode="split">
   <div class="ambient" aria-hidden="true">
@@ -121,7 +125,9 @@
             <span class="cal-tz">UTC+7</span>
           </div>
           <button type="button" class="btn btn-gold btn-sm" id="btnOpenLookup">🔍 Tra cứu ngày âm</button>
-          <a href="am-lich.html" class="btn btn-glass btn-sm">Tải bản Desktop →</a>
+          <button type="button" class="btn btn-emerald btn-sm" id="btnInstallPwa" title="Cài Âm Lịch Online thành ứng dụng trên Desktop / Điện thoại">📲 Cài WebApp</button>
+          <a href="am-lich.html" class="btn btn-glass btn-sm online-desktop-link">Tải bản Desktop →</a>
+          <button type="button" class="theme-btn pwa-only-btn" id="pwaThemeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"><span class="theme-icon-sync" aria-hidden="true">🌙</span></button>
         </div>
       </div>
 
@@ -359,6 +365,29 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228-10"></script>
+  <div class="modal-backdrop" id="pwaHelpModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaHelpTitle">
+    <div class="lookup-dialog pwa-help-dialog">
+      <div class="lookup-head">
+        <div>
+          <h2 id="pwaHelpTitle">Cài Âm Lịch Online ra Desktop</h2>
+          <p>Tạo biểu tượng ứng dụng độc lập (Lịch ngày, Lịch tháng, Tra cứu &amp; Giờ)</p>
+        </div>
+        <button type="button" class="lookup-close" id="pwaHelpClose" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="pwa-help-body">
+        <p id="pwaHelpMsg">Trình duyệt chưa bật hộp thoại cài đặt tự động. Bạn chỉ cần 1 thao tác nhanh:</p>
+        <ul class="pwa-steps">
+          <li><strong>Chrome / Edge (Windows, Mac, Linux):</strong> Nhấn biểu tượng cài ứng dụng <strong>⊕ / 📲</strong> ở góc phải thanh địa chỉ, hoặc mở menu trình duyệt (<code>⋮</code> / <code>⋯</code>) → <strong>Ứng dụng</strong> → <strong>Cài đặt Âm Lịch Việt Nam Online</strong>.</li>
+          <li><strong>Safari (iPhone / iPad):</strong> Nhấn nút <strong>Chia sẻ (↑)</strong> → chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+          <li><strong>Đã cài sẵn?</strong> Mở trực tiếp biểu tượng <strong>Âm Lịch VN</strong> trên màn hình Desktop hoặc trong Start Menu.</li>
+        </ul>
+      </div>
+      <div class="lookup-submit-row">
+        <button type="button" class="btn btn-blue btn-sm" id="pwaHelpOk">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261228-13"></script>
 </body>
 </html>

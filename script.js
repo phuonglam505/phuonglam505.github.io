@@ -10,10 +10,15 @@
 
   function setTheme(theme) {
     rootEl.setAttribute("data-theme", theme);
-    if (themeIcon) themeIcon.textContent = theme === "light" ? "🌙" : "☀️";
-    if (themeBtn) {
-      themeBtn.title = theme === "light" ? "Chuyển sang giao diện Tối" : "Chuyển sang giao diện Sáng";
-    }
+    const icon = theme === "light" ? "🌙" : "☀️";
+    const tip = theme === "light" ? "Chuyển sang giao diện Tối" : "Chuyển sang giao diện Sáng";
+    if (themeIcon) themeIcon.textContent = icon;
+    document.querySelectorAll(".theme-icon-sync").forEach((el) => { el.textContent = icon; });
+    [themeBtn, document.getElementById("pwaThemeToggle")].forEach((b) => {
+      if (b) b.title = tip;
+    });
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#f1f4f9" : "#090c12");
     try { localStorage.setItem("pl-theme-v2", theme); } catch {}
   }
 
@@ -24,12 +29,13 @@
   } catch {}
   setTheme(initialTheme);
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
-      setTheme(next);
-    });
-  }
+  const toggleTheme = () => {
+    const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+    setTheme(next);
+  };
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+  const pwaThemeBtn = document.getElementById("pwaThemeToggle");
+  if (pwaThemeBtn) pwaThemeBtn.addEventListener("click", toggleTheme);
 
   // ------------------------------------------------------------------------
   // 1. Mobile Menu & Software Dropdown (shared across all 6 pages)
@@ -888,6 +894,76 @@
         closeLookup();
       });
     }
+  }
+
+  // ------------------------------------------------------------------------
+  // 5d. PWA WebApp Install Button & Standalone Desktop Mode (am-lich-online)
+  // ------------------------------------------------------------------------
+  const btnInstallPwa = document.getElementById("btnInstallPwa");
+  if (btnInstallPwa) {
+    const isStandalone =
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(window.location.search).get("source") === "pwa";
+
+    if (isStandalone) {
+      rootEl.classList.add("is-pwa-standalone");
+      btnInstallPwa.hidden = true;
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw-amlich.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const pwaHelpModal = document.getElementById("pwaHelpModal");
+    const pwaHelpClose = document.getElementById("pwaHelpClose");
+    const pwaHelpOk = document.getElementById("pwaHelpOk");
+
+    function openPwaHelp() {
+      if (!pwaHelpModal) return;
+      pwaHelpModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closePwaHelp() {
+      if (!pwaHelpModal) return;
+      pwaHelpModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    if (pwaHelpClose) pwaHelpClose.addEventListener("click", closePwaHelp);
+    if (pwaHelpOk) pwaHelpOk.addEventListener("click", closePwaHelp);
+    if (pwaHelpModal) {
+      pwaHelpModal.addEventListener("click", (e) => { if (e.target === pwaHelpModal) closePwaHelp(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pwaHelpModal.hidden) closePwaHelp(); });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstallPwa.hidden = false;
+      btnInstallPwa.textContent = "📲 Cài WebApp";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      btnInstallPwa.hidden = true;
+    });
+
+    btnInstallPwa.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            btnInstallPwa.hidden = true;
+          }
+        } catch {}
+        deferredPrompt = null;
+      } else {
+        openPwaHelp();
+      }
+    });
   }
 
   // ------------------------------------------------------------------------
