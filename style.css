@@ -1012,18 +1012,18 @@ code {
   body[data-cal-mode="split"] .navbar,
   body[data-cal-mode="split"] .footer,
   body[data-cal-mode="split"] .online-desktop-link,
-  body[data-cal-mode="split"] #btnInstallPwa,
-  body[data-cal-mode="split"] .soft-promo { display: none !important; }
+  body[data-cal-mode="split"] #btnInstallPwa { display: none !important; }
   body[data-cal-mode="split"] .pwa-only-btn { display: grid; }
-  body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.4rem; }
+  body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.25rem; }
+  body[data-cal-mode="split"] .soft-promo { margin-top: 0.9rem; }
 }
 html.is-pwa-standalone body[data-cal-mode="split"] .navbar,
 html.is-pwa-standalone body[data-cal-mode="split"] .footer,
 html.is-pwa-standalone body[data-cal-mode="split"] .online-desktop-link,
-html.is-pwa-standalone body[data-cal-mode="split"] #btnInstallPwa,
-html.is-pwa-standalone body[data-cal-mode="split"] .soft-promo { display: none !important; }
+html.is-pwa-standalone body[data-cal-mode="split"] #btnInstallPwa { display: none !important; }
 html.is-pwa-standalone body[data-cal-mode="split"] .pwa-only-btn { display: grid; }
-html.is-pwa-standalone body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.4rem; }
+html.is-pwa-standalone body[data-cal-mode="split"] .online-main { padding: 1rem 0 1.25rem; }
+html.is-pwa-standalone body[data-cal-mode="split"] .soft-promo { margin-top: 0.9rem; }
 
 /* Gentle, Unobtrusive Rotating Software Showcase below Online Calendar */
 .soft-promo {

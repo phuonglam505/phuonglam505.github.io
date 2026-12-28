@@ -1059,6 +1059,13 @@
         descEl.textContent = app.desc;
         linkEl.href = app.href;
 
+        if (rootEl.classList.contains("is-pwa-standalone")) {
+          titleEl.target = "_blank";
+          titleEl.rel = "noopener";
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener";
+        }
+
         if (app.svg) {
           iconWrap.classList.add("is-svg");
           iconWrap.innerHTML = app.svg;

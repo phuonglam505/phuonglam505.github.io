@@ -1,4 +1,4 @@
-const CACHE_NAME = "amlich-online-v20261228-13";
+const CACHE_NAME = "amlich-online-v20261228-15";
 const CORE_ASSETS = [
   "/am-lich-online.html",
   "/am-lich-online.html?source=pwa",
