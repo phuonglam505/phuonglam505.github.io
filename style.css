@@ -382,6 +382,8 @@ code {
 
 .btn-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3); }
 .btn-blue:hover { color: #fff; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42); }
+.btn-ubuntu { background: linear-gradient(135deg, #e95420, #c23f12); color: #fff; box-shadow: 0 8px 22px rgba(233, 84, 32, 0.28); }
+.btn-ubuntu:hover { color: #fff; box-shadow: 0 12px 28px rgba(233, 84, 32, 0.4); }
 
 /* Hero Bento */
 .hero { padding: clamp(2rem, 4.5vw, 3.6rem) 0 clamp(1.8rem, 3.5vw, 2.8rem); }
@@ -1317,6 +1319,7 @@ html.is-pwa-standalone body[data-cal-mode="split"] .online-main { padding: 1rem 
 [data-theme="dark"] .dl-group { background: rgba(15, 23, 42, 0.55); }
 .dl-group-ms { border-top: 3px solid #2563eb; }
 .dl-group-wps { border-top: 3px solid #10b981; }
+.dl-group-ubuntu { border-top: 3px solid #e95420; }
 .dl-group-head { display: flex; flex-direction: column; gap: 0.25rem; }
 .dl-group-badge {
   display: inline-flex;
@@ -1330,12 +1333,17 @@ html.is-pwa-standalone body[data-cal-mode="split"] .online-main { padding: 1rem 
 }
 .dl-group-ms .dl-group-badge { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
 .dl-group-wps .dl-group-badge { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.dl-group-ubuntu .dl-group-badge { background: rgba(233, 84, 32, 0.14); color: #c23f12; }
 [data-theme="dark"] .dl-group-ms .dl-group-badge { color: #60a5fa; }
 [data-theme="dark"] .dl-group-wps .dl-group-badge { color: #34d399; }
+[data-theme="dark"] .dl-group-ubuntu .dl-group-badge { color: #fb923c; }
 .dl-group-head h3 { margin: 0.15rem 0 0; font-size: 1rem; }
 .dl-group-head p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 .dl-group .dl-buttons { flex-direction: column; align-items: stretch; }
 .dl-group .dl-buttons .btn { width: 100%; justify-content: space-between; }
+.dl-group .btn-label { display: inline-flex; align-items: center; gap: 0.45rem; }
+.dl-group .cmd-box { margin-top: 0.15rem; }
+.dl-group .dl-note { margin-top: auto; padding-top: 0.25rem; font-size: 0.78rem; line-height: 1.5; }
 .dl-shared {
   margin-top: 1rem;
   padding-top: 0.9rem;

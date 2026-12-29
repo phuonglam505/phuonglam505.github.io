@@ -273,39 +273,74 @@
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
             <h2>Tải file cài đặt chính thức (v2.6.2)</h2>
-            <p>Miễn phí 100%, không quảng cáo — cài đặt trực tiếp từ Microsoft Store hoặc tải file rời trên GitHub Releases (tự động cập nhật 1 chạm khi có phiên bản mới).</p>
+            <p>Miễn phí 100%, không quảng cáo · Chọn đúng hệ điều hành bên dưới (ứng dụng có sẵn tính năng tự động cập nhật khi có bản mới).</p>
           </div>
 
-          <div class="dl-buttons">
-            <a href="https://apps.microsoft.com/detail/9p6r279mzptl" target="_blank" rel="noopener" class="btn btn-blue">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><rect x="1" y="1" width="6.5" height="6.5" rx="0.8"/><rect x="8.5" y="1" width="6.5" height="6.5" rx="0.8"/><rect x="1" y="8.5" width="6.5" height="6.5" rx="0.8"/><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="0.8"/></svg>
-              <span>Tải từ Microsoft Store</span><small>Windows 10/11 · Tự cập nhật</small>
-            </a>
-            <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Windows-x64.exe" class="btn btn-gold">
-              <span>Tải Windows gọn (.exe)</span><small>4.9 MB · Cần .NET 9</small>
-            </a>
-            <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Windows-Standalone-x64.exe" class="btn btn-glass">
-              <span>Tải Windows độc lập (.exe)</span><small>75.6 MB · Chạy ngay</small>
-            </a>
-            <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Ubuntu-amd64.deb" class="btn btn-emerald">
-              <span>Tải bản Ubuntu 64-bit (.deb)</span><small>44.8 MB</small>
-            </a>
-            <a href="https://github.com/phuonglam505/AmLichVietNam/releases/tag/v2.6.2" target="_blank" rel="noopener" class="btn btn-glass">
-              Chi tiết bản v2.6.2 ↗
-            </a>
-          </div>
-
-          <div class="cmd-box">
-            <div class="cmd-top">
-              <span>Cài đặt mới hoặc cập nhật nhanh 1 lệnh trên Ubuntu Linux (Terminal · Ctrl + Alt + T)</span>
-              <button type="button" class="copy-btn" data-copy="cmdUbuntu">Sao chép</button>
+          <div class="dl-split">
+            <!-- Group 1: Windows 10 / 11 -->
+            <div class="dl-group dl-group-ms">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 10 / 11 · 64-bit</span>
+                <h3>Bản dành cho Windows</h3>
+                <p>Khuyên cài từ Microsoft Store để cài nhanh và tự cập nhật an toàn, hoặc chọn file chạy rời <code>.exe</code>.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://apps.microsoft.com/detail/9p6r279mzptl" target="_blank" rel="noopener" class="btn btn-blue">
+                  <span class="btn-label">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.5" height="6.5" rx="0.8"/><rect x="8.5" y="1" width="6.5" height="6.5" rx="0.8"/><rect x="1" y="8.5" width="6.5" height="6.5" rx="0.8"/><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="0.8"/></svg>
+                    <span>Tải từ Microsoft Store ↗</span>
+                  </span>
+                  <small>Khuyên dùng · Tự cập nhật</small>
+                </a>
+                <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Windows-Standalone-x64.exe" class="btn btn-glass">
+                  <span>Bản độc lập (.exe)</span><small>75.6 MB · Mở là chạy ngay</small>
+                </a>
+                <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Windows-x64.exe" class="btn btn-glass">
+                  <span>Bản gọn (.exe)</span><small>4.9 MB · Cần .NET 9</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý Windows:</strong> Bản <strong>Microsoft Store</strong> và <strong>Độc lập</strong> không cần cài thêm thành phần phụ. Bản <strong>Gọn</strong> yêu cầu máy có sẵn <a href="https://dotnet.microsoft.com/en-us/download/dotnet/9.0" target="_blank" rel="noopener">.NET 9 Desktop Runtime</a>.
+              </p>
             </div>
-            <pre><code id="cmdUbuntu">pkill -f AmLichUbuntu 2&gt;/dev/null || true; curl -fSL -o /tmp/amlich.deb https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Ubuntu-amd64.deb &amp;&amp; sudo apt install -y --reinstall /tmp/amlich.deb &amp;&amp; rm -f /tmp/amlich.deb</code></pre>
+
+            <!-- Group 2: Ubuntu Linux -->
+            <div class="dl-group dl-group-ubuntu">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Ubuntu Linux · 64-bit</span>
+                <h3>Bản dành cho Ubuntu (22.04 / 24.04 / 26.04)</h3>
+                <p>Đóng gói chuẩn <code>.deb</code> (Avalonia UI), hỗ trợ đầy đủ 7 hình dáng, nhắc việc và hiệu ứng lễ hội.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Ubuntu-amd64.deb" class="btn btn-ubuntu">
+                  <span>Tải gói cài đặt (.deb)</span><small>44.8 MB · amd64</small>
+                </a>
+              </div>
+
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Cài mới / cập nhật 1 lệnh (Terminal · Ctrl + Alt + T)</span>
+                  <button type="button" class="copy-btn" data-copy="cmdUbuntu">Sao chép</button>
+                </div>
+                <pre><code id="cmdUbuntu">pkill -f AmLichUbuntu 2&gt;/dev/null || true; curl -fSL -o /tmp/amlich.deb https://github.com/phuonglam505/AmLichVietNam/releases/download/v2.6.2/AmLichVietNam-2.6.2-Ubuntu-amd64.deb &amp;&amp; sudo apt install -y --reinstall /tmp/amlich.deb &amp;&amp; rm -f /tmp/amlich.deb</code></pre>
+              </div>
+
+              <p class="dl-note">
+                <strong>Lưu ý Ubuntu:</strong> Cài thêm <code>sudo apt install -y ffmpeg</code> để phát đủ nhạc MP3 lễ hội; gỡ ứng dụng bằng <code>sudo apt purge -y amlich-vietnam</code>.
+              </p>
+            </div>
           </div>
 
-          <p class="dl-note">
-            <strong>Lưu ý:</strong> Khuyên dùng bản chính thức trên <a href="https://apps.microsoft.com/detail/9p6r279mzptl" target="_blank" rel="noopener"><strong>Microsoft Store (Âm lịch - Việt Nam)</strong></a> để cài nhanh và tự cập nhật an toàn trên Windows 10/11. Nếu tải file rời: bản <strong>Windows gọn</strong> (4.9 MB) cần cài sẵn <a href="https://dotnet.microsoft.com/en-us/download/dotnet/9.0" target="_blank" rel="noopener">.NET 9 Desktop Runtime</a>; bản <strong>Windows độc lập</strong> (75.6 MB) mở là chạy ngay. Trên Ubuntu: cài thêm <code>sudo apt install -y ffmpeg</code> để phát đủ nhạc MP3 Trung Thu &amp; Giáng Sinh; gỡ cài đặt bằng <code>sudo apt purge -y amlich-vietnam</code>.
-          </p>
+          <div class="dl-shared">
+            <div class="dl-buttons">
+              <a href="https://github.com/phuonglam505/AmLichVietNam/releases/tag/v2.6.2" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành v2.6.2 ↗
+              </a>
+              <a href="https://github.com/phuonglam505/AmLichVietNam" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Trang dự án trên GitHub ↗
+              </a>
+            </div>
+          </div>
         </div>
       </article>
     </div>
