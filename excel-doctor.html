@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-8" />
+  <link rel="stylesheet" href="style.css?v=20261229-9" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -108,11 +108,6 @@
               </div>
               <p class="sc-sub">Windows 7 / 8 / 10 / 11 · Rust + Slint &amp; .NET WPF · 8 ngôn ngữ · 100% Offline</p>
             </div>
-          </div>
-
-          <div class="sc-actions">
-            <a href="#tai-ve" class="btn btn-emerald">Tải file chạy ngay ↓</a>
-            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
           </div>
         </div>
 
@@ -254,20 +249,55 @@
         <!-- Download Section -->
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
-            <h2>Tải file chạy trực tiếp (Portable — không cần cài đặt)</h2>
-            <p>100% offline, không thu thập dữ liệu, tải về nhấp đúp chạy ngay.</p>
+            <h2>Tải file chạy trực tiếp chính thức (v5.0.0)</h2>
+            <p>Miễn phí 100%, không quảng cáo, 100% offline · Chọn đúng phiên bản Windows bên dưới (Portable 1 tệp, tải về mở là chạy ngay).</p>
           </div>
 
-          <div class="dl-buttons">
-            <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v5.0-Rust-Win10-11.exe" class="btn btn-emerald">
-              <span>Tải bản Rust v5.0 (Win 10/11)</span><small>18.1 MB</small>
-            </a>
-            <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v4.0-NET-Win7-11.exe" class="btn btn-blue">
-              <span>Tải bản Win 7–11 (.NET v4.0)</span><small>66.6 MB</small>
-            </a>
-            <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass">
-              Đến trang dự án GitHub ↗
-            </a>
+          <div class="dl-split">
+            <!-- Group 1: Rust + Slint Win 10/11 -->
+            <div class="dl-group dl-group-wps">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 10 / 11 · 64-bit</span>
+                <h3>Bản Rust + Slint (v5.0 — Khuyên dùng)</h3>
+                <p>Siêu nhẹ, khởi chạy tức thì và tối ưu đa luồng nhanh gấp 3 lần (~0.23 giây), không cần cài thêm thư viện.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v5.0-Rust-Win10-11.exe" class="btn btn-emerald">
+                  <span>Tải bản Rust v5.0 (.exe)</span><small>18.1 MB · Khuyên dùng</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý:</strong> Chạy trực tiếp 1 tệp <code>.exe</code> độc lập, không ghi đè file Excel gốc (xuất ra file mới <code>_fixed</code>).
+              </p>
+            </div>
+
+            <!-- Group 2: .NET WPF Win 7-11 -->
+            <div class="dl-group dl-group-ms">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 7 / 8 / 10 / 11 · 64-bit</span>
+                <h3>Bản .NET WPF (v4.0 — Hỗ trợ Win 7)</h3>
+                <p>Tương thích đầy đủ các máy văn phòng chạy Windows 7 SP1 &amp; Windows 8, chữ ClearType sắc nét.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/excel-doctor/releases/download/v5.0.0/ExcelDoctor-v4.0-NET-Win7-11.exe" class="btn btn-blue">
+                  <span>Tải bản Win 7–11 (.exe)</span><small>66.6 MB · Gói sẵn .NET 6</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý:</strong> Đóng gói sẵn .NET 6 Self-Contained, không cần cài đặt thêm Runtime trên Windows 7 SP1 trở lên.
+              </p>
+            </div>
+          </div>
+
+          <div class="dl-shared">
+            <div class="dl-buttons">
+              <a href="https://github.com/phuonglam505/excel-doctor/releases/tag/v5.0.0" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành v5.0.0 ↗
+              </a>
+              <a href="https://github.com/phuonglam505/excel-doctor" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Trang dự án trên GitHub ↗
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -289,6 +319,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228-8"></script>
+  <script src="script.js?v=20261228-16"></script>
 </body>
 </html>

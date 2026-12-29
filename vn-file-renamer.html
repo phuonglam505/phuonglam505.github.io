@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-8" />
+  <link rel="stylesheet" href="style.css?v=20261229-9" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -107,11 +107,6 @@
               </div>
               <p class="sc-sub">Windows Server 2008 / Windows 7 / Windows 10 &amp; 11 · C++ Win32 API thuần</p>
             </div>
-          </div>
-
-          <div class="sc-actions">
-            <a href="#tai-ve" class="btn btn-blue">Tải file chạy ngay ↓</a>
-            <a href="https://github.com/phuonglam505/vn-file-renamer" target="_blank" rel="noopener" class="btn btn-glass">Đến trang dự án ↗</a>
           </div>
         </div>
 
@@ -213,20 +208,55 @@
         <!-- Download Section -->
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
-            <h2>Tải file chạy trực tiếp (v1.0.0)</h2>
-            <p>Portable 1 tệp duy nhất (~420 KB) — chạy ngay trên mọi máy Windows từ Server 2008 / Win 7 đến Win 11 không cần .NET.</p>
+            <h2>Tải file chạy trực tiếp chính thức (v1.0.0)</h2>
+            <p>Miễn phí 100%, không quảng cáo · Portable 1 tệp duy nhất (~420 KB), chạy ngay không cần cài đặt .NET hay VC++ Runtime.</p>
           </div>
 
-          <div class="dl-buttons">
-            <a href="https://github.com/phuonglam505/vn-file-renamer/releases/download/v1.0.0/RenameFile.exe" class="btn btn-blue">
-              <span>Tải bản 32-bit phổ thông (Mọi Windows)</span><small>420 KB</small>
-            </a>
-            <a href="https://github.com/phuonglam505/vn-file-renamer/releases/download/v1.0.0/RenameFile_x64.exe" class="btn btn-glass">
-              <span>Tải bản 64-bit thuần</span><small>488 KB</small>
-            </a>
-            <a href="https://github.com/phuonglam505/vn-file-renamer" target="_blank" rel="noopener" class="btn btn-glass">
-              Đến trang dự án GitHub ↗
-            </a>
+          <div class="dl-split">
+            <!-- Group 1: 32-bit Universal -->
+            <div class="dl-group dl-group-ms">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 32-bit &amp; 64-bit</span>
+                <h3>Bản 32-bit phổ thông (Khuyên dùng)</h3>
+                <p>Chạy mượt trên mọi máy Windows từ Windows Server 2008 / Windows 7 đến Windows 11 (32-bit &amp; 64-bit).</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/vn-file-renamer/releases/download/v1.0.0/RenameFile.exe" class="btn btn-blue">
+                  <span>Tải RenameFile.exe (32-bit)</span><small>420 KB · Mọi Windows</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý:</strong> Biên dịch C++ Win32 tĩnh (<code>/MT</code>), tải về mở chạy ngay kể cả trên máy chủ Windows Server cũ.
+              </p>
+            </div>
+
+            <!-- Group 2: 64-bit Native -->
+            <div class="dl-group dl-group-wps">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 64-bit thuần</span>
+                <h3>Bản 64-bit thuần (x64)</h3>
+                <p>Dành riêng cho hệ điều hành Windows 64-bit hiện đại, xử lý nhanh danh sách hàng nghìn tệp và thư mục.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/vn-file-renamer/releases/download/v1.0.0/RenameFile_x64.exe" class="btn btn-glass">
+                  <span>Tải RenameFile_x64.exe (64-bit)</span><small>488 KB · Native x64</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý:</strong> Đầy đủ tính năng xem trước phân loại màu, chống trùng tên (<code>_1</code>) và Hoàn tác (Undo) 1 chạm.
+              </p>
+            </div>
+          </div>
+
+          <div class="dl-shared">
+            <div class="dl-buttons">
+              <a href="https://github.com/phuonglam505/vn-file-renamer/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành v1.0.0 ↗
+              </a>
+              <a href="https://github.com/phuonglam505/vn-file-renamer" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Trang dự án trên GitHub ↗
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -248,6 +278,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261228-8"></script>
+  <script src="script.js?v=20261228-16"></script>
 </body>
 </html>

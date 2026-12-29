@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261228-8" />
+  <link rel="stylesheet" href="style.css?v=20261229-9" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -108,11 +108,6 @@
               </div>
               <p class="sc-sub">Microsoft Word (COM) · Microsoft Excel (XLL 32/64-bit) · WPS Spreadsheets (JS Add-in) · Miễn phí</p>
             </div>
-          </div>
-
-          <div class="sc-actions">
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell" target="_blank" rel="noopener" class="btn btn-glass">Trang dự án GitHub ↗</a>
-            <a href="https://github.com/phuonglam505/TienichWordvaExcell/blob/main/docs/HUONG-DAN.md" target="_blank" rel="noopener" class="btn btn-glass">Hướng dẫn chi tiết ↗</a>
           </div>
         </div>
 
@@ -327,14 +322,17 @@
 
           <div class="dl-shared">
             <div class="dl-buttons">
-              <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202701.01.zip" class="btn btn-glass">
-                <span>Mã nguồn đầy đủ Microsoft Office + WPS (.zip)</span><small>1.95 MB</small>
+              <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202701.01.zip" class="btn btn-glass btn-sm">
+                <span>Mã nguồn Microsoft Office + WPS (.zip)</span><small>1.95 MB</small>
               </a>
-              <a href="https://github.com/phuonglam505/TienichWordvaExcell/blob/main/docs/HUONG-DAN.md" target="_blank" rel="noopener" class="btn btn-glass">
+              <a href="https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành ↗
+              </a>
+              <a href="https://github.com/phuonglam505/TienichWordvaExcell/blob/main/docs/HUONG-DAN.md" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
                 Hướng dẫn sử dụng ↗
               </a>
-              <a href="https://github.com/phuonglam505/TienichWordvaExcell" target="_blank" rel="noopener" class="btn btn-glass">
-                Trang dự án GitHub ↗
+              <a href="https://github.com/phuonglam505/TienichWordvaExcell" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Trang dự án trên GitHub ↗
               </a>
             </div>
           </div>
@@ -350,6 +348,14 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261228-8"></script>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261228-16"></script>
 </body>
 </html>
