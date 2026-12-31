@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinZ Archiver (v1.0.0) — Nén &amp; Giải nén lõi 7-Zip, Giao diện WinRAR · phuonglam.io.vn</title>
+  <meta name="description" content="WinZ Archiver v1.0.0 — Phần mềm nén &amp; giải nén mã nguồn mở dùng lõi 7-Zip với giao diện phong cách WinRAR, 22 icon định dạng tự đặt lại khi cài, menu chuột phải Windows 10/11 và 16 ngôn ngữ." />
+  <link rel="icon" type="image/png" href="assets/logo-winz.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=20261229-9" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand">
+        <img src="assets/avatar-lamhp.png" alt="Logo phuonglam.io.vn" width="34" height="34" />
+        <div class="brand-text">
+          <strong>phuonglam<em class="brand-tld">.io.vn</em></strong>
+          <span>Phần mềm nhỏ · Miễn phí</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="./" class="nav-link">Trang chủ</a>
+        <div class="nav-drop" id="navSoftwareDrop">
+          <button type="button" class="nav-link nav-drop-btn active" aria-haspopup="true" aria-expanded="false">
+            <span>Phần mềm</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="am-lich.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-amlich.png" alt="" width="24" height="24" />
+              <div><strong>Âm Lịch Việt Nam</strong><span>Lịch bloc Âm – Dương Desktop · v2.6.3</span></div>
+            </a>
+            <a href="excel-doctor.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-excel.png" alt="" width="24" height="24" />
+              <div><strong>Excel Doctor</strong><span>Chẩn đoán &amp; giảm dung lượng Excel · v5.0.0</span></div>
+            </a>
+            <a href="tien-ich-office.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-office.png" alt="" width="24" height="24" />
+              <div><strong>Tiện ích Word &amp; Excel</strong><span>Add-in Microsoft Office &amp; WPS · v202701.01</span></div>
+            </a>
+            <a href="vn-file-renamer.html" class="drop-item" role="menuitem">
+              <img src="assets/logo-renamer.png" alt="" width="24" height="24" />
+              <div><strong>VN File Renamer</strong><span>Đổi tên tệp &amp; thư mục hàng loạt · v1.0.0</span></div>
+            </a>
+            <a href="winz.html" class="drop-item active" aria-current="page" role="menuitem">
+              <img src="assets/logo-winz.png" alt="" width="24" height="24" />
+              <div><strong>WinZ Archiver</strong><span>Nén &amp; giải nén lõi 7-Zip · Giao diện WinRAR · v1.0.0</span></div>
+            </a>
+            <a href="netcanvas.html" class="drop-item" role="menuitem">
+              <span class="drop-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m0 0H5v5m7-5h7v5"/></svg></span>
+              <div><strong>NetCanvas</strong><span>Vẽ sơ đồ mạng &amp; ping LAN · v1.0.10</span></div>
+            </a>
+            <div class="drop-foot">
+              <a href="./#danh-sach">Xem tổng quan tất cả phần mềm →</a>
+            </div>
+          </div>
+        </div>
+        <a href="am-lich-online.html" class="nav-link">Âm lịch online</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+        <a href="https://github.com/phuonglam505" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="./">Trang chủ</a>
+      <details class="mob-drop" open>
+        <summary class="active">
+          <span>Phần mềm</span>
+          <svg class="nav-caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="mob-drop-list">
+          <a href="am-lich.html">Âm Lịch Việt Nam</a>
+          <a href="excel-doctor.html">Excel Doctor</a>
+          <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
+          <a href="vn-file-renamer.html">VN File Renamer</a>
+          <a href="winz.html" class="active" aria-current="page">WinZ Archiver</a>
+          <a href="netcanvas.html">NetCanvas</a>
+        </div>
+      </details>
+      <a href="am-lich-online.html">Âm lịch online</a>
+      <a href="https://github.com/phuonglam505" target="_blank" rel="noopener">GitHub @phuonglam505 ↗</a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="container">
+      <div class="back-bar">
+        <a href="./" class="back-link">← Về trang chính</a>
+      </div>
+
+      <article class="detail-card theme-blue">
+        <div class="detail-header">
+          <div class="sc-brand">
+            <img src="assets/logo-winz.png" alt="Logo WinZ Archiver" width="54" height="54" />
+            <div>
+              <div class="sc-title-row">
+                <h1>WinZ Archiver</h1>
+                <span class="ver-pill">v1.0.0 · 1.88 MB · 16 Ngôn ngữ</span>
+              </div>
+              <p class="sc-sub">Windows 10 &amp; Windows 11 (64-bit) · Lõi mã nguồn mở 7-Zip (LGPL) · Giao diện WinRAR</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="sc-lead">
+          Phần mềm nén và giải nén miễn phí, mã nguồn mở dành cho Windows kết hợp sức mạnh của <strong>lõi 7-Zip (LGPL)</strong> với <strong>giao diện phong cách WinRAR cổ điển</strong> trực quan, đi kèm bộ <strong>22 icon đa độ phân giải</strong> tự động đặt lại cho mọi tệp nén khi cài đặt, tùy chỉnh <strong>menu chuột phải Windows 10 &amp; Windows 11</strong> và hỗ trợ <strong>16 ngôn ngữ phổ biến</strong>.
+        </p>
+
+        <div class="story-list">
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">01 · Giao diện WinRAR &amp; Lõi mã nguồn mở 7-Zip</span>
+                <h2>Quen thuộc, tốc độ cao &amp; hỗ trợ đầy đủ 20+ định dạng nén</h2>
+                <p>Thanh công cụ biểu tượng lớn (Nén, Giải nén, Kiểm tra, Xem tệp, Xóa, Tìm kiếm, Wizard, Thông tin, Cài đặt), cây thư mục bên trái, danh sách chi tiết bên phải, hỗ trợ kéo thả (Drag &amp; Drop) và đầy đủ phím tắt.</p>
+              </div>
+            </div>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>Tạo tệp nén linh hoạt</strong>
+                <p>Hỗ trợ nén <code>.7z</code>, <code>.zip</code>, <code>.tar</code>, <code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.wim</code> với mức nén từ <em>Store</em> đến <em>Ultra</em>, chia nhỏ tệp (Split volumes), nén khối Solid và mã hóa AES-256.</p>
+              </div>
+              <div class="story-point">
+                <strong>Mở &amp; giải nén mọi định dạng phổ biến</strong>
+                <p>Đọc và giải nén mượt mà <code>.zip</code>, <code>.rar</code>, <code>.7z</code>, <code>.tar</code>, <code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.tgz</code>, <code>.iso</code>, <code>.cab</code>, <code>.wim</code>, <code>.zst</code>, <code>.lzma</code>, <code>.arj</code>, <code>.lzh</code>, <code>.jar</code>, <code>.apk</code>, <code>.dmg</code>, <code>.deb</code>, <code>.rpm</code>.</p>
+              </div>
+              <div class="story-point">
+                <strong>22 Icon `.ico` tự động đặt lại khi cài đặt</strong>
+                <p>Mỗi định dạng có biểu tượng phân màu riêng sắc nét (16px–256px). Khi cài đặt, WinZ tự động liên kết định dạng và làm mới Windows Explorer để hiển thị icon mới ngay lập tức.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="story-block">
+            <div class="story-head">
+              <div>
+                <span class="story-num">02 · Tùy chỉnh Menu chuột phải Windows 10 &amp; Windows 11 + 16 Ngôn ngữ</span>
+                <h2>Linh hoạt giữa menu truyền thống Windows 10 và kiểu mới Windows 11</h2>
+                <p>Tích hợp sẵn trong bộ cài đặt <code>WinZ-Setup.exe</code> và mục <strong>Cài đặt → Tích hợp Windows</strong> ngay trong ứng dụng.</p>
+              </div>
+            </div>
+            <div class="story-points">
+              <div class="story-point">
+                <strong>Menu chuột phải truyền thống (Windows 10)</strong>
+                <p>Hỗ trợ gộp gọn thành menu con <code>WinZ ►</code> giống WinRAR (Nén nhanh <code>.7z</code>/<code>.zip</code>, Thêm vào tệp nén, Giải nén tại đây, Giải nén vào thư mục riêng) hoặc hiển thị trực tiếp.</p>
+              </div>
+              <div class="story-point">
+                <strong>Tùy chọn Menu kiểu mới Windows 11</strong>
+                <p>Cho phép giữ nguyên menu hiện đại mặc định của Windows 11 hoặc bật chế độ hiển thị trực tiếp menu đầy đủ ngay khi chuột phải (kèm nút khởi động lại Explorer 1 chạm).</p>
+              </div>
+              <div class="story-point">
+                <strong>Hỗ trợ 16 ngôn ngữ phổ biến</strong>
+                <p>Tiếng Việt, English, 中文 (简体/繁體), 日本語, 한국어, Français, Deutsch, Español, Português, Русский, Italiano, ภาษาไทย, Bahasa Indonesia, العربية và हिन्दी.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Download Section -->
+        <div class="dl-panel" id="tai-ve">
+          <div class="dl-panel-head">
+            <h2>Tải bộ cài đặt chính thức WinZ Archiver (v1.0.0)</h2>
+            <p>Miễn phí 100%, không quảng cáo, không pop-up nhắc mua bản quyền · Đã tích hợp sẵn lõi 7-Zip và bộ 22 Icon.</p>
+          </div>
+
+          <div class="dl-split">
+            <div class="dl-group dl-group-ms">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 10 &amp; 11 (64-bit)</span>
+                <h3>Bộ cài đặt đồ họa trọn gói (Khuyên dùng)</h3>
+                <p>Tự động cài đặt WinZ, lõi 7-Zip, đặt lại 22 icon tệp nén, chọn ngôn ngữ và cấu hình menu chuột phải Win 10 / Win 11.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/WinZ/releases/download/v1.0.0/WinZ-Setup.exe" class="btn btn-blue">
+                  <span>Tải WinZ-Setup.exe (v1.0.0)</span><small>1.88 MB · Windows x64</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Yêu cầu:</strong> Windows 10 / 11 với .NET 9 Desktop Runtime. Hỗ trợ gỡ cài đặt sạch qua Windows Apps &amp; Features.
+              </p>
+            </div>
+
+            <div class="dl-group dl-group-wps">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Mã nguồn mở</span>
+                <h3>Xem mã nguồn &amp; Tự biên dịch</h3>
+                <p>Toàn bộ mã nguồn C# WinForms, trình tạo 22 icon và trình cài đặt được công khai trên GitHub.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/WinZ" target="_blank" rel="noopener" class="btn btn-glass">
+                  <span>Mã nguồn trên GitHub ↗</span><small>phuonglam505/WinZ</small>
+                </a>
+              </div>
+              <p class="dl-note">
+                <strong>Lưu ý:</strong> Sử dụng engine nén/giải nén mã nguồn mở 7-Zip (giấy phép LGPL).
+              </p>
+            </div>
+          </div>
+
+          <div class="dl-shared">
+            <div class="dl-buttons">
+              <a href="https://github.com/phuonglam505/WinZ/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành v1.0.0 ↗
+              </a>
+              <a href="https://github.com/phuonglam505/WinZ" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Trang dự án trên GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>phuonglam.io.vn</strong> · <a href="mailto:hophuonglam@outlook.com">hophuonglam@outlook.com</a></p>
+      <a href="./">← Về trang chính</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261228-16"></script>
+</body>
+</html>
