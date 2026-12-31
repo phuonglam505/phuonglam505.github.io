@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://phuonglam505.github.io/antdisk" />
   <meta property="og:title" content="AntDisk — Phân tích ổ đĩa &amp; Dọn dẹp hệ thống an toàn" />
   <meta property="og:description" content="Phân tích ổ đĩa Treemap, 220+ quy tắc dọn dẹp an toàn, tìm tệp trùng lặp chính xác, gỡ ứng dụng sạch sẽ và giám sát CPU/GPU/RAM/Ổ đĩa/Mạng." />
-  <meta property="og:image" content="https://phuonglam.io.vn/assets/logo-antdisk.png" />
+  <meta property="og:image" content="https://phuonglam.io.vn/assets/antdisk-analysis.jpg" />
   <link rel="icon" type="image/png" href="../assets/logo-antdisk.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +24,7 @@
     .antdisk-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
     .antdisk-badge { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(249, 120, 3, 0.14); color: #c85a00; }
     [data-theme="dark"] .antdisk-badge { background: rgba(255, 148, 8, 0.18); color: #ffb35c; }
+    .antdisk-license { margin-top: 24px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border, rgba(128,128,128,.18)); font-size: 0.9rem; line-height: 1.65; opacity: 0.9; }
   </style>
 </head>
 <body>
@@ -142,15 +143,52 @@
           <span class="antdisk-badge">Cập nhật tự động qua GitHub Releases</span>
         </div>
 
+        <!-- Visual Showcase -->
+        <div class="story-list">
+          <section class="story-block">
+            <div class="story-head">
+              <span class="story-num">01</span>
+              <div>
+                <h2>Phân tích dung lượng ổ đĩa trực quan (Treemap)</h2>
+                <p>Quét nhanh từng thư mục và phân vùng, hiển thị bản đồ khối màu sắc dễ nhận diện đâu là nơi chiếm nhiều dung lượng nhất, hỗ trợ loại trừ thư mục tùy chọn và xuất báo cáo JSON.</p>
+              </div>
+            </div>
+            <figure class="story-fig" data-zoom="../assets/antdisk-analysis.jpg" data-cap="AntDisk — Giao diện Phân tích ổ đĩa trực quan bằng Tiếng Việt">
+              <img src="../assets/antdisk-analysis.jpg" alt="AntDisk — Phân tích ổ đĩa trực quan" loading="lazy" />
+              <figcaption>Biểu đồ Treemap cùng danh sách tỷ trọng dung lượng từng thư mục trên ổ đĩa</figcaption>
+            </figure>
+          </section>
+
+          <section class="story-block">
+            <div class="story-head">
+              <span class="story-num">02</span>
+              <div>
+                <h2>Dọn dẹp sâu an toàn với hơn 220+ quy tắc</h2>
+                <p>Phát hiện bộ nhớ đệm hệ thống, trình duyệt, ứng dụng và công cụ lập trình (npm, Cargo, Docker, JetBrains...). Mọi thao tác đều có bước xem trước an toàn và xác nhận rõ ràng trước khi xóa.</p>
+              </div>
+            </div>
+            <figure class="story-fig" data-zoom="../assets/antdisk-cleanup.jpg" data-cap="AntDisk — Giao diện Dọn dẹp sâu an toàn">
+              <img src="../assets/antdisk-cleanup.jpg" alt="AntDisk — Dọn dẹp sâu an toàn" loading="lazy" />
+              <figcaption>Phân loại rõ ràng từng nhóm tệp rác cùng dung lượng có thể giải phóng</figcaption>
+            </figure>
+          </section>
+
+          <section class="story-block">
+            <div class="story-head">
+              <span class="story-num">03</span>
+              <div>
+                <h2>Giám sát phần cứng trên khay hệ thống &amp; cửa sổ nổi</h2>
+                <p>Theo dõi CPU, GPU, RAM, nhiệt độ SSD, tốc độ mạng và giải phóng bộ nhớ nhanh ngay từ khay hệ thống hoặc thanh nổi gọn nhẹ trên màn hình Windows.</p>
+              </div>
+            </div>
+            <figure class="story-fig" data-zoom="../assets/antdisk-monitor.jpg" data-cap="AntDisk — Bảng giám sát phần cứng &amp; thanh nổi theo thời gian thực">
+              <img src="../assets/antdisk-monitor.jpg" alt="AntDisk — Giám sát phần cứng theo thời gian thực" loading="lazy" />
+              <figcaption>Bảng điều khiển khay hệ thống kèm thanh giám sát nổi gọn nhẹ</figcaption>
+            </figure>
+          </section>
+        </div>
+
         <div class="antdisk-grid">
-          <section class="antdisk-card">
-            <h3>📊 Phân tích ổ đĩa trực quan</h3>
-            <p>Quét nhanh dung lượng từng thư mục và phân vùng, hiển thị biểu đồ Treemap rõ ràng, hỗ trợ loại trừ thư mục/tên tệp và xuất báo cáo JSON chi tiết.</p>
-          </section>
-          <section class="antdisk-card">
-            <h3>🧹 Dọn dẹp sâu an toàn</h3>
-            <p>Hơn 220+ quy tắc dọn bộ nhớ đệm hệ thống, trình duyệt, ứng dụng và công cụ lập trình (Node.js, Rust, Python, Docker, JetBrains...), luôn có bước kiểm tra và xác nhận trước khi thực thi.</p>
-          </section>
           <section class="antdisk-card">
             <h3>🔍 Tìm tệp lớn &amp; tệp trùng lặp</h3>
             <p>Phát hiện ngay các tệp chiếm nhiều dung lượng và các tệp trùng lặp 100% theo mã băm nội dung, hỗ trợ quy tắc tự động giữ lại bản sao phù hợp nhất.</p>
@@ -163,33 +201,33 @@
             <h3>🛡️ Quyền riêng tư &amp; Khởi động</h3>
             <p>Dọn dấu vết trình duyệt, clipboard, lịch sử truy cập gần đây và quản lý danh sách chương trình khởi động cùng hệ thống một cách minh bạch.</p>
           </section>
-          <section class="antdisk-card">
-            <h3>⚡ Giám sát phần cứng &amp; Tối ưu</h3>
-            <p>Theo dõi CPU, GPU, RAM, tốc độ ổ đĩa, lưu lượng mạng, nhiệt độ, quạt và pin ngay trên thanh tác vụ (Taskbar) hoặc cửa sổ nổi gọn nhẹ.</p>
-          </section>
         </div>
 
         <div class="dl-box">
           <div class="dl-groups">
             <div class="dl-group">
               <div class="dl-group-head">
-                <span class="dl-group-badge">Windows 10 / 11 · 64-bit (x64)</span>
+                <span class="dl-group-badge">Windows 10 / 11 · 64-bit (x64) · v3.0.3</span>
                 <h3>Bộ cài đặt AntDisk cho Windows</h3>
-                <p>Hỗ trợ ngôn ngữ Tiếng Việt &amp; English ngay từ trình cài đặt, tự động kiểm tra phiên bản mới qua GitHub Releases.</p>
+                <p>Hỗ trợ ngôn ngữ Tiếng Việt &amp; English ngay từ trình cài đặt, tự động kiểm tra và cập nhật phiên bản mới qua GitHub Releases.</p>
               </div>
               <div class="dl-buttons">
-                <a href="https://github.com/phuonglam505/antdisk/releases/latest" target="_blank" rel="noopener" class="btn btn-blue">
-                  <span>Tải AntDisk mới nhất trên GitHub ↗</span>
+                <a href="https://github.com/phuonglam505/antdisk/releases/download/v3.0.3/AntDisk_3.0.3_x64-setup.exe" class="btn btn-blue">
+                  <span>Tải AntDisk v3.0.3 (.exe)</span>
+                </a>
+                <a href="https://github.com/phuonglam505/antdisk/releases/latest" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                  Xem bản phát hành trên GitHub ↗
                 </a>
                 <a href="https://github.com/phuonglam505/antdisk" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
-                  Mã nguồn &amp; Tài liệu trên GitHub ↗
-                </a>
-                <a href="https://github.com/phuonglam505/antdisk/issues" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
-                  Báo lỗi &amp; Góp ý ↗
+                  Mã nguồn &amp; Giấy phép GPL-3.0 ↗
                 </a>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="antdisk-license">
+          <strong>Giấy phép &amp; Ghi nhận mã nguồn gốc (GPL-3.0):</strong> AntDisk là phần mềm mã nguồn mở phát hành theo giấy phép <a href="https://github.com/phuonglam505/antdisk/blob/main/LICENSE" target="_blank" rel="noopener">GNU GPL v3.0</a>, phát triển phái sinh từ dự án gốc <a href="https://github.com/harry0703/MangoDisk" target="_blank" rel="noopener">MangoDisk</a> (Copyright © harry0703). Các sửa đổi năm 2026 bởi <strong>phuonglam505</strong> gồm bổ sung đầy đủ Tiếng Việt, thương hiệu/logo AntDisk và cập nhật tự động qua GitHub Releases — xem chi tiết tại tệp <a href="https://github.com/phuonglam505/antdisk/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a>.
         </div>
       </article>
     </div>
@@ -201,6 +239,14 @@
       <a href="../">← Về trang chính</a>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
 
   <script src="../script.js?v=20261228-16"></script>
 </body>
