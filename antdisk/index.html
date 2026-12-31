@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntDisk (v3.0.3) — Phân tích ổ đĩa, Dọn dẹp an toàn &amp; Giám sát hệ thống · phuonglam.io.vn</title>
+  <meta name="description" content="AntDisk — Phần mềm phân tích dung lượng ổ đĩa, dọn dẹp hệ thống an toàn, tìm tệp lớn &amp; tệp trùng lặp, gỡ cài đặt ứng dụng và giám sát phần cứng cho Windows &amp; macOS. Ưu tiên Tiếng Việt &amp; English." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phuonglam505.github.io/antdisk" />
+  <meta property="og:title" content="AntDisk — Phân tích ổ đĩa &amp; Dọn dẹp hệ thống an toàn" />
+  <meta property="og:description" content="Phân tích ổ đĩa Treemap, 220+ quy tắc dọn dẹp an toàn, tìm tệp trùng lặp chính xác, gỡ ứng dụng sạch sẽ và giám sát CPU/GPU/RAM/Ổ đĩa/Mạng." />
+  <meta property="og:image" content="https://phuonglam.io.vn/assets/logo-antdisk.png" />
+  <link rel="icon" type="image/png" href="../assets/logo-antdisk.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css?v=20261229-9" />
+  <style>
+    .antdisk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .antdisk-card { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border, rgba(128,128,128,.18)); background: var(--card-bg, rgba(255,255,255,.55)); }
+    .antdisk-card h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+    .antdisk-card p { margin: 0; font-size: 0.92rem; line-height: 1.6; opacity: 0.88; }
+    .antdisk-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+    .antdisk-badge { font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(249, 120, 3, 0.14); color: #c85a00; }
+    [data-theme="dark"] .antdisk-badge { background: rgba(255, 148, 8, 0.18); color: #ffb35c; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="brand">
+        <img src="../assets/avatar-lamhp.png" alt="Logo phuonglam.io.vn" width="34" height="34" />
+        <div class="brand-text">
+          <strong>phuonglam<em class="brand-tld">.io.vn</em></strong>
+          <span>Phần mềm nhỏ · Miễn phí</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="../" class="nav-link">Trang chủ</a>
+        <div class="nav-drop" id="navSoftwareDrop">
+          <button type="button" class="nav-link nav-drop-btn active" aria-haspopup="true" aria-expanded="false">
+            <span>Phần mềm</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="../antdisk/" class="drop-item active" aria-current="page" role="menuitem">
+              <img src="../assets/logo-antdisk.png" alt="" width="24" height="24" />
+              <div><strong>AntDisk</strong><span>Phân tích ổ đĩa &amp; dọn dẹp an toàn · v3.0.3</span></div>
+            </a>
+            <a href="../am-lich.html" class="drop-item" role="menuitem">
+              <img src="../assets/logo-amlich.png" alt="" width="24" height="24" />
+              <div><strong>Âm Lịch Việt Nam</strong><span>Lịch bloc Âm – Dương Desktop · v2.6.3</span></div>
+            </a>
+            <a href="../excel-doctor.html" class="drop-item" role="menuitem">
+              <img src="../assets/logo-excel.png" alt="" width="24" height="24" />
+              <div><strong>Excel Doctor</strong><span>Chẩn đoán &amp; giảm dung lượng Excel · v5.0.0</span></div>
+            </a>
+            <a href="../tien-ich-office.html" class="drop-item" role="menuitem">
+              <img src="../assets/logo-office.png" alt="" width="24" height="24" />
+              <div><strong>Tiện ích Word &amp; Excel</strong><span>Add-in Microsoft Office &amp; WPS · v202701.01</span></div>
+            </a>
+            <a href="../vn-file-renamer.html" class="drop-item" role="menuitem">
+              <img src="../assets/logo-renamer.png" alt="" width="24" height="24" />
+              <div><strong>VN File Renamer</strong><span>Đổi tên tệp &amp; thư mục hàng loạt · v1.0.0</span></div>
+            </a>
+            <a href="../netcanvas.html" class="drop-item" role="menuitem">
+              <span class="drop-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m0 0H5v5m7-5h7v5"/></svg></span>
+              <div><strong>NetCanvas</strong><span>Vẽ sơ đồ mạng &amp; ping LAN · v1.0.10</span></div>
+            </a>
+            <div class="drop-foot">
+              <a href="../#danh-sach">Xem tổng quan tất cả phần mềm →</a>
+            </div>
+          </div>
+        </div>
+        <a href="../am-lich-online.html" class="nav-link">Âm lịch online</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+        <a href="https://github.com/phuonglam505/antdisk" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="../">Trang chủ</a>
+      <details class="mob-drop" open>
+        <summary class="active">
+          <span>Phần mềm</span>
+          <svg class="nav-caret" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
+        <div class="mob-drop-list">
+          <a href="../antdisk/" class="active" aria-current="page">AntDisk</a>
+          <a href="../am-lich.html">Âm Lịch Việt Nam</a>
+          <a href="../excel-doctor.html">Excel Doctor</a>
+          <a href="../tien-ich-office.html">Tiện ích Word &amp; Excel</a>
+          <a href="../vn-file-renamer.html">VN File Renamer</a>
+          <a href="../netcanvas.html">NetCanvas</a>
+        </div>
+      </details>
+      <a href="../am-lich-online.html">Âm lịch online</a>
+      <a href="https://github.com/phuonglam505/antdisk" target="_blank" rel="noopener">GitHub @phuonglam505 ↗</a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="container">
+      <div class="back-bar">
+        <a href="../" class="back-link">← Về trang chính</a>
+      </div>
+
+      <article class="detail-card">
+        <div class="detail-header">
+          <div class="sc-brand">
+            <img src="../assets/logo-antdisk.png" alt="Logo AntDisk" width="58" height="58" />
+            <div>
+              <div class="sc-title-row">
+                <h1>AntDisk</h1>
+                <span class="ver-pill">v3.0.3 · GPL-3.0</span>
+              </div>
+              <p class="sc-sub">Windows 10 / 11 &amp; macOS · Rust + Tauri 2 + Vue 3 · 12 ngôn ngữ (Ưu tiên Tiếng Việt &amp; English)</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="sc-lead">
+          <strong>AntDisk</strong> là phần mềm phân tích dung lượng ổ đĩa, dọn dẹp hệ thống an toàn và giám sát phần cứng theo thời gian thực dành cho người dùng Windows &amp; macOS. Được xây dựng trên lõi <strong>Rust</strong> tốc độ cao cùng giao diện <strong>Tauri 2 + Vue 3</strong> hiện đại, nhẹ nhàng và luôn đặt <strong>an toàn dữ liệu</strong> lên hàng đầu.
+        </p>
+
+        <div class="antdisk-badges">
+          <span class="antdisk-badge">Tiếng Việt &amp; English ưu tiên</span>
+          <span class="antdisk-badge">220+ quy tắc dọn dẹp an toàn</span>
+          <span class="antdisk-badge">Xem trước trước khi xóa</span>
+          <span class="antdisk-badge">Giám sát CPU / GPU / RAM / Ổ đĩa / Mạng</span>
+          <span class="antdisk-badge">Cập nhật tự động qua GitHub Releases</span>
+        </div>
+
+        <div class="antdisk-grid">
+          <section class="antdisk-card">
+            <h3>📊 Phân tích ổ đĩa trực quan</h3>
+            <p>Quét nhanh dung lượng từng thư mục và phân vùng, hiển thị biểu đồ Treemap rõ ràng, hỗ trợ loại trừ thư mục/tên tệp và xuất báo cáo JSON chi tiết.</p>
+          </section>
+          <section class="antdisk-card">
+            <h3>🧹 Dọn dẹp sâu an toàn</h3>
+            <p>Hơn 220+ quy tắc dọn bộ nhớ đệm hệ thống, trình duyệt, ứng dụng và công cụ lập trình (Node.js, Rust, Python, Docker, JetBrains...), luôn có bước kiểm tra và xác nhận trước khi thực thi.</p>
+          </section>
+          <section class="antdisk-card">
+            <h3>🔍 Tìm tệp lớn &amp; tệp trùng lặp</h3>
+            <p>Phát hiện ngay các tệp chiếm nhiều dung lượng và các tệp trùng lặp 100% theo mã băm nội dung, hỗ trợ quy tắc tự động giữ lại bản sao phù hợp nhất.</p>
+          </section>
+          <section class="antdisk-card">
+            <h3>🗑️ Gỡ cài đặt ứng dụng &amp; dọn tàn dư</h3>
+            <p>Gỡ bỏ ứng dụng kèm các tệp cấu hình, bộ nhớ đệm, nhật ký và dữ liệu còn sót lại, đồng thời hiển thị rõ mức độ rủi ro của từng thành phần.</p>
+          </section>
+          <section class="antdisk-card">
+            <h3>🛡️ Quyền riêng tư &amp; Khởi động</h3>
+            <p>Dọn dấu vết trình duyệt, clipboard, lịch sử truy cập gần đây và quản lý danh sách chương trình khởi động cùng hệ thống một cách minh bạch.</p>
+          </section>
+          <section class="antdisk-card">
+            <h3>⚡ Giám sát phần cứng &amp; Tối ưu</h3>
+            <p>Theo dõi CPU, GPU, RAM, tốc độ ổ đĩa, lưu lượng mạng, nhiệt độ, quạt và pin ngay trên thanh tác vụ (Taskbar) hoặc cửa sổ nổi gọn nhẹ.</p>
+          </section>
+        </div>
+
+        <div class="dl-box">
+          <div class="dl-groups">
+            <div class="dl-group">
+              <div class="dl-group-head">
+                <span class="dl-group-badge">Windows 10 / 11 · 64-bit (x64)</span>
+                <h3>Bộ cài đặt AntDisk cho Windows</h3>
+                <p>Hỗ trợ ngôn ngữ Tiếng Việt &amp; English ngay từ trình cài đặt, tự động kiểm tra phiên bản mới qua GitHub Releases.</p>
+              </div>
+              <div class="dl-buttons">
+                <a href="https://github.com/phuonglam505/antdisk/releases/latest" target="_blank" rel="noopener" class="btn btn-blue">
+                  <span>Tải AntDisk mới nhất trên GitHub ↗</span>
+                </a>
+                <a href="https://github.com/phuonglam505/antdisk" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                  Mã nguồn &amp; Tài liệu trên GitHub ↗
+                </a>
+                <a href="https://github.com/phuonglam505/antdisk/issues" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                  Báo lỗi &amp; Góp ý ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>phuonglam.io.vn</strong> · <a href="mailto:hophuonglam@outlook.com">hophuonglam@outlook.com</a></p>
+      <a href="../">← Về trang chính</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261228-16"></script>
+</body>
+</html>
