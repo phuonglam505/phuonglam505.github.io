@@ -1163,7 +1163,7 @@ html.is-pwa-standalone body[data-cal-mode="split"] .cal-clock-pill { padding: 0.
 .other-card:hover { border-color: var(--border-strong); transform: translateY(-2px); background: var(--surface-hover); }
 .other-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.5rem; }
 .other-top h3 { margin: 0; font-size: 1.04rem; }
-.ver-pill { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; padding: 0.18rem 0.56rem; border-radius: 999px; background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.ver-pill { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; padding: 0.18rem 0.56rem; border-radius: 999px; background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .other-card p { margin: 0 0 1rem; font-size: 0.87rem; color: var(--muted); flex: 1; }
 .other-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.78rem; border-top: 1px solid var(--border); font-size: 0.83rem; }
 .other-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--dim); }
@@ -1367,7 +1367,7 @@ html.is-pwa-standalone body[data-cal-mode="split"] .cal-clock-pill { padding: 0.
 .dl-group-head h3 { margin: 0.15rem 0 0; font-size: 1rem; }
 .dl-group-head p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 .dl-group .dl-buttons { flex-direction: column; align-items: stretch; }
-.dl-group .dl-buttons .btn { width: 100%; justify-content: space-between; }
+.dl-group .dl-buttons .btn { width: 100%; justify-content: space-between; flex-wrap: wrap; white-space: normal; text-align: left; }
 .dl-group .btn-label { display: inline-flex; align-items: center; gap: 0.45rem; }
 .dl-group .cmd-box { margin-top: 0.15rem; }
 .dl-group .dl-note { margin-top: auto; padding-top: 0.25rem; font-size: 0.78rem; line-height: 1.5; }

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinZ (v5.0.0 C++ Win32 · libarchive) — Nén &amp; Giải nén Siêu nhẹ · phuonglam.io.vn</title>
-  <meta name="description" content="WinZ Archiver v1.0.0 — Phần mềm nén &amp; giải nén mã nguồn mở dùng lõi 7-Zip với giao diện phong cách WinRAR, 22 icon định dạng tự đặt lại khi cài, menu chuột phải Windows 10/11 và 16 ngôn ngữ." />
+  <title>WinZ (v5.0.1 · C++ Win32 · libarchive) — Nén &amp; Giải nén Siêu nhẹ · phuonglam.io.vn</title>
+  <meta name="description" content="WinZ v5.0.1 — Phần mềm nén &amp; giải nén miễn phí viết thuần C++20 Win32 API liên kết tĩnh libarchive 3.7.7 (không cần .NET hay 7z.exe), 60 biểu tượng định dạng, menu chuột phải 0ms, 16 ngôn ngữ và tự động cập nhật." />
   <link rel="icon" type="image/png" href="assets/logo-winz.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>try{var t=localStorage.getItem("pl-theme-v2");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=20261229-9" />
+  <link rel="stylesheet" href="style.css?v=20261231-10" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -53,7 +53,7 @@
             </a>
             <a href="winz.html" class="drop-item active" aria-current="page" role="menuitem">
               <img src="assets/logo-winz.png" alt="" width="24" height="24" />
-              <div><strong>WinZ Archiver</strong><span>Nén &amp; giải nén lõi 7-Zip · Giao diện WinRAR · v1.0.0</span></div>
+              <div><strong>WinZ</strong><span>Nén &amp; giải nén lõi libarchive · C++ Win32 · v5.0.1</span></div>
             </a>
             <a href="netcanvas.html" class="drop-item" role="menuitem">
               <span class="drop-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m0 0H5v5m7-5h7v5"/></svg></span>
@@ -87,7 +87,7 @@
           <a href="excel-doctor.html">Excel Doctor</a>
           <a href="tien-ich-office.html">Tiện ích Word &amp; Excel</a>
           <a href="vn-file-renamer.html">VN File Renamer</a>
-          <a href="winz.html" class="active" aria-current="page">WinZ Archiver</a>
+          <a href="winz.html" class="active" aria-current="page">WinZ</a>
           <a href="netcanvas.html">NetCanvas</a>
         </div>
       </details>
@@ -105,42 +105,46 @@
       <article class="detail-card theme-blue">
         <div class="detail-header">
           <div class="sc-brand">
-            <img src="assets/logo-winz.png" alt="Logo WinZ Archiver" width="54" height="54" />
+            <img src="assets/logo-winz.png" alt="Logo WinZ" width="54" height="54" />
             <div>
               <div class="sc-title-row">
                 <h1>WinZ</h1>
-                <span class="ver-pill">v5.0.0 · C++ Win32 · libarchive 3.7.7 · 60 Icon</span>
+                <span class="ver-pill">v5.0.1 · libarchive · 60 Icon</span>
               </div>
-              <p class="sc-sub">Windows 10 &amp; Windows 11 (64-bit) · Thuần C++20 Win32 API (Liên kết tĩnh libarchive, không cần .NET, không cần 7z.exe)</p>
+              <p class="sc-sub">Windows 10 &amp; 11 (64-bit) · Thuần C++20 Win32 API · Liên kết tĩnh libarchive 3.7.7</p>
             </div>
           </div>
         </div>
 
         <p class="sc-lead">
-          Phần mềm nén và giải nén miễn phí, mã nguồn mở dành cho Windows kết hợp sức mạnh của <strong>lõi 7-Zip (LGPL)</strong> với <strong>giao diện phong cách WinRAR cổ điển</strong> trực quan, đi kèm bộ <strong>22 icon đa độ phân giải</strong> tự động đặt lại cho mọi tệp nén khi cài đặt, tùy chỉnh <strong>menu chuột phải Windows 10 &amp; Windows 11</strong> và hỗ trợ <strong>16 ngôn ngữ phổ biến</strong>.
+          Phần mềm nén và giải nén miễn phí, mã nguồn mở viết thuần <strong>C++20 Win32 API</strong> và liên kết tĩnh lõi <strong>libarchive 3.7.7</strong> (<code>zlib</code>, <code>liblzma</code>, <code>zstd</code>, <code>bcrypt</code>) — chỉ một tệp <code>WinZ.exe</code> duy nhất <strong>1.78 MB</strong> (~19 MB RAM), không cần <code>.NET</code> hay <code>7z.exe</code> bên ngoài, đi kèm <strong>60 biểu tượng đa độ phân giải</strong>, menu chuột phải 0ms, <strong>16 ngôn ngữ</strong> và tự động cập nhật từ GitHub.
         </p>
 
         <div class="story-list">
           <section class="story-block">
             <div class="story-head">
               <div>
-                <span class="story-num">01 · Giao diện WinRAR &amp; Lõi mã nguồn mở 7-Zip</span>
-                <h2>Quen thuộc, tốc độ cao &amp; hỗ trợ đầy đủ 20+ định dạng nén</h2>
-                <p>Thanh công cụ biểu tượng lớn (Nén, Giải nén, Kiểm tra, Xem tệp, Xóa, Tìm kiếm, Wizard, Thông tin, Cài đặt), cây thư mục bên trái, danh sách chi tiết bên phải, hỗ trợ kéo thả (Drag &amp; Drop) và đầy đủ phím tắt.</p>
+                <span class="story-num">01 · Giao diện Win32 gọn nhẹ &amp; Lõi libarchive tích hợp</span>
+                <h2>Quen thuộc, siêu nhẹ (~19 MB RAM) &amp; hỗ trợ đa định dạng</h2>
+                <p>Thanh công cụ tối giản (Mở tệp, Nén, Giải nén, Kiểm tra, Xóa, Thông tin · Cài đặt, Giới thiệu), lọc nhanh tệp trực tiếp, hỗ trợ kéo thả (Drag &amp; Drop) và phím tắt đầy đủ.</p>
               </div>
+              <button type="button" class="zoom-btn" data-zoom-src="assets/thumb-winz.png" data-zoom-cap="Giao diện chính WinZ v5.0.1 (Pure C++20 Win32 + libarchive)">⤢ Phóng to</button>
+            </div>
+            <div class="story-frame">
+              <img src="assets/thumb-winz.png" alt="Giao diện chính WinZ v5.0.1 trên Windows" data-zoom-src="assets/thumb-winz.png" data-zoom-cap="Giao diện chính WinZ v5.0.1 (Pure C++20 Win32 + libarchive)" />
             </div>
             <div class="story-points">
               <div class="story-point">
-                <strong>Tạo tệp nén linh hoạt</strong>
-                <p>Hỗ trợ nén <code>.7z</code>, <code>.zip</code>, <code>.tar</code>, <code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.wim</code> với mức nén từ <em>Store</em> đến <em>Ultra</em>, chia nhỏ tệp (Split volumes), nén khối Solid và mã hóa AES-256.</p>
+                <strong>Lõi libarchive 3.7.7 (BSD-2-Clause)</strong>
+                <p>Biên dịch tĩnh cùng <code>zlib</code>, <code>liblzma (xz)</code> và <code>zstd</code> ngay trong <code>WinZ.exe</code>. Đọc/giải nén <code>.zip</code>, <code>.rar</code> (RAR4/5), <code>.7z</code>, <code>.tar</code>, <code>.gz</code>, <code>.xz</code>, <code>.zst</code>, <code>.iso</code>, <code>.cab</code>, <code>.deb</code>, <code>.rpm</code>, <code>.jar</code>, <code>.apk</code> và nén <code>.7z</code>/<code>.zip</code>/<code>.tar.*</code>.</p>
               </div>
               <div class="story-point">
-                <strong>Mở &amp; giải nén mọi định dạng phổ biến</strong>
-                <p>Đọc và giải nén mượt mà <code>.zip</code>, <code>.rar</code>, <code>.7z</code>, <code>.tar</code>, <code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.tgz</code>, <code>.iso</code>, <code>.cab</code>, <code>.wim</code>, <code>.zst</code>, <code>.lzma</code>, <code>.arj</code>, <code>.lzh</code>, <code>.jar</code>, <code>.apk</code>, <code>.dmg</code>, <code>.deb</code>, <code>.rpm</code>.</p>
+                <strong>Tiến trình trực tiếp &amp; Bảo mật</strong>
+                <p>Hiển thị tốc độ <code>MB/s</code>, thời gian còn lại (ETA), Tạm dừng/Hủy tức thì. Tự động chặn Zip Slip / symlink độc hại và hỗ trợ đường dẫn dài <code>\\?\</code>.</p>
               </div>
               <div class="story-point">
-                <strong>22 Icon `.ico` tự động đặt lại khi cài đặt</strong>
-                <p>Mỗi định dạng có biểu tượng phân màu riêng sắc nét (16px–256px). Khi cài đặt, WinZ tự động liên kết định dạng và làm mới Windows Explorer để hiển thị icon mới ngay lập tức.</p>
+                <strong>60 Biểu tượng `.ico` đa độ phân giải</strong>
+                <p>Thiết kế riêng cho 65+ định dạng tệp nén, ảnh đĩa ISO và đĩa máy ảo (16px–256px), tự động gắn lại biểu tượng chỉ với 1 chạm trong Cài đặt.</p>
               </div>
             </div>
           </section>
@@ -148,23 +152,23 @@
           <section class="story-block">
             <div class="story-head">
               <div>
-                <span class="story-num">02 · Tùy chỉnh Menu chuột phải Windows 10 &amp; Windows 11 + 16 Ngôn ngữ</span>
-                <h2>Linh hoạt giữa menu truyền thống Windows 10 và kiểu mới Windows 11</h2>
-                <p>Tích hợp sẵn trong bộ cài đặt <code>WinZ-Setup.exe</code> và mục <strong>Cài đặt → Tích hợp Windows</strong> ngay trong ứng dụng.</p>
+                <span class="story-num">02 · Menu chuột phải 0ms, 16 Ngôn ngữ &amp; Tự động cập nhật</span>
+                <h2>Tích hợp mượt Windows 10/11 &amp; kiểm tra bản mới tự động</h2>
+                <p>Tích hợp gọn gàng cả trong trình cài đặt <code>WinZ-Setup.exe</code> (thuần Win32 COM) lẫn mục <strong>Cài đặt</strong> và <strong>Giới thiệu</strong> trong ứng dụng.</p>
               </div>
             </div>
             <div class="story-points">
               <div class="story-point">
-                <strong>Menu chuột phải truyền thống (Windows 10)</strong>
-                <p>Hỗ trợ gộp gọn thành menu con <code>WinZ ►</code> giống WinRAR (Nén nhanh <code>.7z</code>/<code>.zip</code>, Thêm vào tệp nén, Giải nén tại đây, Giải nén vào thư mục riêng) hoặc hiển thị trực tiếp.</p>
+                <strong>Menu chuột phải hợp nhất <code>WinZ ►</code> (0ms)</strong>
+                <p>Hiện tức thì không độ trễ trên mọi tệp kể cả file ISO lớn, gộp Giải nén &amp; Nén nhanh trong một menu con duy nhất, kèm tùy chọn bật menu đầy đủ trên Windows 11.</p>
               </div>
               <div class="story-point">
-                <strong>Tùy chọn Menu kiểu mới Windows 11</strong>
-                <p>Cho phép giữ nguyên menu hiện đại mặc định của Windows 11 hoặc bật chế độ hiển thị trực tiếp menu đầy đủ ngay khi chuột phải (kèm nút khởi động lại Explorer 1 chạm).</p>
+                <strong>16 ngôn ngữ chuẩn Windows</strong>
+                <p>Mặc định English (đồng bộ giữa bộ cài và ứng dụng), hỗ trợ Tiếng Việt, 中文 (简体/繁體), 日本語, 한국어, ภาษาไทย, हिन्दी, Français, Deutsch, Español, Português, Русский, Italiano, Bahasa Indonesia, العربية.</p>
               </div>
               <div class="story-point">
-                <strong>Hỗ trợ 16 ngôn ngữ phổ biến</strong>
-                <p>Tiếng Việt, English, 中文 (简体/繁體), 日本語, 한국어, Français, Deutsch, Español, Português, Русский, Italiano, ภาษาไทย, Bahasa Indonesia, العربية và हिन्दी.</p>
+                <strong>Form Giới thiệu &amp; Tự động cập nhật</strong>
+                <p>Tự động kiểm tra phiên bản mới từ GitHub khi khởi động, hỗ trợ tải trực tiếp và cài đặt ngay trong hộp thoại Giới thiệu.</p>
               </div>
             </div>
           </section>
@@ -173,27 +177,27 @@
         <!-- Download Section -->
         <div class="dl-panel" id="tai-ve">
           <div class="dl-panel-head">
-            <h2>Tải bộ cài đặt chính thức WinZ (v5.0.0 — Pure C++ Win32 + libarchive)</h2>
-            <p>Miễn phí 100%, không quảng cáo, không cần 7z.exe bên ngoài · Đã biên dịch tĩnh lõi libarchive (zlib, liblzma, zstd) và bộ 60 Icon.</p>
+            <h2>Tải WinZ chính thức (v5.0.1 — Pure C++20 + libarchive)</h2>
+            <p>Miễn phí 100%, không quảng cáo, không cần .NET hay 7z.exe · Kèm 60 biểu tượng và mã kiểm tra SHA-256.</p>
           </div>
 
           <div class="dl-split">
             <div class="dl-group dl-group-ms">
               <div class="dl-group-head">
                 <span class="dl-group-badge">Windows 10 &amp; 11 (64-bit)</span>
-                <h3>Bộ cài đặt đồ họa trọn gói (Khuyên dùng)</h3>
-                <p>Tự động cài đặt WinZ, lõi 7-Zip, đặt lại 22 icon tệp nén, chọn ngôn ngữ và cấu hình menu chuột phải Win 10 / Win 11.</p>
+                <h3>Tải về &amp; Cài đặt</h3>
+                <p>Chọn bản Portable ZIP (giải nén chạy ngay, không bị trình duyệt cảnh báo) hoặc bộ cài đơn tệp Win32 COM.</p>
               </div>
               <div class="dl-buttons">
-                <a href="https://github.com/phuonglam505/WinZ/releases/download/v5.0.0/WinZ-v5.0.0-Portable.zip" class="btn btn-blue">
-                  <span>Tải bản Portable ZIP (v5.0.0 — Khuyên dùng)</span><small>1.94 MB · Không bị trình duyệt chặn · Giải nén dùng ngay</small>
+                <a href="https://github.com/phuonglam505/WinZ/releases/download/v5.0.1/WinZ-v5.0.1-Portable.zip" class="btn btn-blue">
+                  <span>Tải Portable ZIP (v5.0.1)</span><small>1.94 MB · Khuyên dùng</small>
                 </a>
-                <a href="https://github.com/phuonglam505/WinZ/releases/download/v5.0.0/WinZ-Setup.exe" class="btn btn-glass">
-                  <span>Tải WinZ-Setup.exe (v5.0.0)</span><small>2.28 MB · Bộ cài đơn tệp thuần Win32 COM</small>
+                <a href="https://github.com/phuonglam505/WinZ/releases/download/v5.0.1/WinZ-Setup.exe" class="btn btn-glass">
+                  <span>Tải WinZ-Setup.exe (v5.0.1)</span><small>2.28 MB · Bộ cài đơn tệp</small>
                 </a>
               </div>
               <p class="dl-note">
-                <strong>Lưu ý SmartScreen:</strong> Vì dự án miễn phí chưa mua chứng chỉ ký số EV thương mại, trình duyệt có thể cảnh báo file <code>.exe</code> mới phát hành. Bạn nên tải bản <strong>Portable ZIP</strong> ở trên (giải nén rồi mở <code>WinZ.exe</code> → <em>Settings → Apply &amp; Reset Icons</em> để gắn 60 icon &amp; menu chuột phải 1 chạm), hoặc kiểm tra mã băm <code>SHA256SUMS.txt</code> trên GitHub.
+                <strong>Mẹo:</strong> Với bản Portable ZIP, chỉ cần giải nén rồi mở <code>WinZ.exe</code> → <em>Cài đặt → Áp dụng &amp; Đặt lại biểu tượng</em> để gắn đủ 60 icon và menu chuột phải 1 chạm.
               </p>
             </div>
 
@@ -201,23 +205,26 @@
               <div class="dl-group-head">
                 <span class="dl-group-badge">Mã nguồn mở</span>
                 <h3>Xem mã nguồn &amp; Tự biên dịch</h3>
-                <p>Toàn bộ mã nguồn C# WinForms, trình tạo 22 icon và trình cài đặt được công khai trên GitHub.</p>
+                <p>Toàn bộ mã nguồn C++20 Win32, script biên dịch libarchive và trình tạo 60 icon được công khai sạch sẽ trên GitHub.</p>
               </div>
               <div class="dl-buttons">
                 <a href="https://github.com/phuonglam505/WinZ" target="_blank" rel="noopener" class="btn btn-glass">
                   <span>Mã nguồn trên GitHub ↗</span><small>phuonglam505/WinZ</small>
                 </a>
+                <a href="https://github.com/phuonglam505/WinZ/releases/download/v5.0.1/SHA256SUMS.txt" target="_blank" rel="noopener" class="btn btn-glass">
+                  <span>Mã băm SHA256SUMS.txt</span><small>Kiểm tra toàn vẹn</small>
+                </a>
               </div>
               <p class="dl-note">
-                <strong>Lưu ý:</strong> Sử dụng engine nén/giải nén mã nguồn mở 7-Zip (giấy phép LGPL).
+                <strong>Giấy phép:</strong> Lõi nén/giải nén dùng <code>libarchive 3.7.7</code> (BSD-2-Clause), <code>zlib</code>, <code>liblzma</code> và <code>zstd</code>.
               </p>
             </div>
           </div>
 
           <div class="dl-shared">
             <div class="dl-buttons">
-              <a href="https://github.com/phuonglam505/WinZ/releases/tag/v5.0.0" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
-                Xem chi tiết bản phát hành v5.0.0 &amp; SHA256 ↗
+              <a href="https://github.com/phuonglam505/WinZ/releases/tag/v5.0.1" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+                Xem chi tiết bản phát hành v5.0.1 ↗
               </a>
               <a href="https://github.com/phuonglam505/WinZ" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
                 Trang dự án trên GitHub ↗
@@ -235,6 +242,14 @@
       <a href="./">← Về trang chính</a>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
 
   <script src="script.js?v=20261228-16"></script>
 </body>
